@@ -83,6 +83,7 @@ Panels ignore the mouse while OffBeat is locked, so clicks and camera drags go t
 | `/ob bars` | Show this spec's bar layout; `/ob bars apply` puts the spells on your bars (out of combat); `/ob bars raid` / `mythic` for specs with both |
 | `/ob sheet` | Show or hide this spec's rotation cheat sheet |
 | `/ob gear` | Check your enchants and gems against what top players of your spec use |
+| `/ob pi` | Priests: who Power Infusion is pointed at; `/ob pi <name>` locks an assignment, `/ob pi auto` goes back to picking |
 | `/ob specs` | Rotation complexity (1-5) of every installed spec, simplest first, with the reason |
 | `/ob idledebug` | What the idle cooldown check sees right now for each tracked cooldown (ready or not, and whether it read the cooldown or fell back on your last cast) |
 | `/ob mode` | Raid or Mythic+ advice: `auto` (by instance, the default), `raid` or `mythic` (everywhere, e.g. on a dummy before a key) |
@@ -275,6 +276,12 @@ prep = {
 ```
 
 It shows from `lead` seconds before the spell is ready until you cast it. Time left comes from the cooldown when the game reveals it, otherwise from your last cast plus `cooldown`. On/off and the number of seconds are on your spec's Alerts tab; unlock frames to move it. Filled in for Frost Death Knight (Pillar of Frost), Augmentation Evoker (Breath of Eons, with Fire Breath and Upheaval ready) Elemental Shaman (Ascendance, with Stormkeeper and Ancestral Swiftness ready), Fire Mage (Combustion, with Meteor and Fire Blast ready), Arcane Mage (Arcane Surge, with Touch of the Magi ready), Havoc Demon Hunter (Metamorphosis, with Eye Beam and Vengeful Retreat ready) and Windwalker Monk (Invoke Xuen, with Zenith ready).
+
+## Power Infusion target (Priests)
+
+Discipline and Holy point their `OB PI` macro (Shift-2 in their bar layouts) at a DPS for you. After every pull and on a ready check, OffBeat reads Blizzard's damage meter and picks by damage, weighted by how often top priests Power Infuse that spec when it's in the group: the top 40 heroic parses per boss for raid, the top 40 timed runs per dungeon for M+ (Warcraft Logs, November 2026; Enhancement, Marksmanship and the Warlocks lead, Shadow and Augmentation are almost never picked). The macro becomes `/cast [@mouseover,help,nodead][@Name,help,nodead][] Power Infusion`, so mouseover still wins, and chat says who and which of their cooldowns top priests pair it with ("Zap (Arcane Mage, #2 in damage; with Arcane Surge / Touch of the Magi)").
+
+The game hides other players' damage in combat and macros can't change in combat, so the pick is made between pulls and holds for the whole pull. `/ob pi <name>` locks an assignment, `/ob pi auto` goes back to picking; the toggle is on the spec's Overview tab. About half of top priests' Power Infusions go on themselves; OffBeat leaves that call to you.
 
 ## Rotation complexity
 

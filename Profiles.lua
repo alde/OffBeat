@@ -14,7 +14,7 @@ local VALID_SECTIONS = {
     "trackedBuffs", "alerts", "castWarnings",
     "rotationSpells", "mistakes", "trackedAuras",
     "keyCooldown", "idleCooldowns", "procTracking",
-    "statPriority", "heroStatPriorities", "contentStatPriorities", "keyLayout", "windows", "benchmarks", "pet", "movingCasts", "barLayout", "rotationSheet", "prep", "failNudges", "castAuras",
+    "statPriority", "heroStatPriorities", "contentStatPriorities", "keyLayout", "windows", "benchmarks", "pet", "movingCasts", "barLayout", "rotationSheet", "prep", "failNudges", "castAuras", "powerInfusion",
 }
 
 
@@ -94,6 +94,16 @@ function OffBeat:ValidateProfile(profile)
     if profile.benchmarks then
         local ok, err = self:ValidateBenchmarks(profile.benchmarks)
         if not ok then return false, err end
+    end
+
+    if profile.powerInfusion ~= nil then
+        local pi = profile.powerInfusion
+        if type(pi) ~= "table" or type(pi.spellId) ~= "number" then
+            return false, "powerInfusion needs a spellId"
+        end
+        if pi.macro ~= nil and (type(pi.macro) ~= "string" or #pi.macro < 1 or #pi.macro > 16) then
+            return false, "powerInfusion.macro needs a name of 1-16 characters"
+        end
     end
 
     if profile.complexity ~= nil then

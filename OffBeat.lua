@@ -32,6 +32,7 @@ local FEATURE_MODULES = {
     prep           = { "Prep" },
     failNudges     = { "FailNudge" },
     rotationSheet  = { "Sheet" },
+    powerInfusion  = { "PowerInfusion" },
 }
 
 local ALL_FEATURE_MODULE_NAMES = {}
@@ -471,6 +472,9 @@ function OffBeat:OnSlashCommand(input)
         self:PrintGearCheck()
     elseif cmd == "specs" then
         self:PrintSpecComplexity()
+    elseif cmd == "pi" then
+        local _, arg = self:GetArgs(input, 2)
+        self:PowerInfusionCommand(arg)
     elseif cmd == "mode" then
         local _, arg = self:GetArgs(input, 2)
         arg = arg and arg:lower()
@@ -515,6 +519,7 @@ function OffBeat:OnSlashCommand(input)
         self:Print("  /ob sheet        — Show/hide this spec's rotation cheat sheet")
         self:Print("  /ob gear         — Check your enchants and gems against top players")
         self:Print("  /ob specs        — Rotation complexity of every spec, simplest first")
+        self:Print("  /ob pi           — Power Infusion pick (/ob pi <name> to lock, /ob pi auto)")
         self:Print("  /ob mode         — Raid or Mythic+ advice: auto | raid | mythic")
     end
 

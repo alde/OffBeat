@@ -194,6 +194,11 @@ OffBeat:RegisterProfile({
         } },
     },
 
+    -- Power Infusion: OffBeat points the OB PI macro (Shift-2) at the best
+    -- DPS between pulls, by the damage meter and how often top priests pick
+    -- that spec (PowerInfusion.lua).
+    powerInfusion = { spellId = 10060, macro = "OB PI" },
+
     -- Stats: Method: Haste > Mastery > Crit > Versatility (Voidweaver wants
     -- Haste up to ~1800, Oracle ~1300).
     statPriority = { HASTE = 1, MASTERY = 2, CRIT = 3, VERS = 4 },

@@ -216,6 +216,20 @@ tabBuilders.overview = function(L)
         end)
     end
 
+    if profile and profile.powerInfusion then
+        L:Card("Power Infusion target", function(p, y)
+            local ss = GetSpecSettings(profile.meta.specId)
+            y = SpecToggle(p, y, "Pick It Between Pulls", ss, "piAuto")
+            local m = Module("PowerInfusion")
+            local pick = m and m.state and m.state.pick
+            y = Para(p, y, pick and ("Now: " .. pick.name .. " (" .. pick.why .. ")") or "Now: no pick yet.")
+            return Para(p, y, "After each pull and on a ready check, the " .. (profile.powerInfusion.macro or "OB PI")
+                .. " macro is pointed at the DPS who did the most damage, weighted by how often top priests "
+                .. "Power Infuse that spec. Mouseover still wins. Macros can't change in combat, so the pick "
+                .. "holds for the pull. /ob pi shows it, /ob pi <name> locks an assignment, /ob pi auto undoes it.")
+        end)
+    end
+
     if profile and profile.rotationSheet then
         L:Card("Rotation sheet", function(p, y)
             local ss = GetSpecSettings(profile.meta.specId)

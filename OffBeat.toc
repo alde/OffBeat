@@ -47,6 +47,7 @@ Moving.lua
 Prep.lua
 FailNudge.lua
 BarLayout.lua
+PowerInfusion.lua
 Sheet.lua
 Gear.lua
 GearData.lua

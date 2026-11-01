@@ -289,8 +289,8 @@ tabBuilders.alerts = function(L)
                 y = SpecSound(p, y, "Sound", ss, "mistakeSound")
             end
             if profile.procTracking and #profile.procTracking > 0 then
-                y = SpecToggle(p, y, "Proc Expiring Warning", ss, "procExpireAlert")
-                y = SpecSound(p, y, "Expire Sound", ss, "procExpireSound")
+                y = SpecToggle(p, y, "Wasted Proc Warning", ss, "procExpireAlert")
+                y = SpecSound(p, y, "Wasted Proc Sound", ss, "procExpireSound")
             end
             if profile.failNudges then
                 y = SpecToggle(p, y, "Failed Press: What Instead", ss, "failNudge")

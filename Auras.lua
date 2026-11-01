@@ -83,7 +83,21 @@ local function ExtractAuraRecord(aura, info)
         duration = duration,
         expirationTime = expirationTime,
         stacks = stacks,
+        -- the game gave us the real expiry, not a guess from baseDuration
+        exact = d > 0,
     }
+end
+
+-- How far a real expiry has to move later before it counts as a refresh.
+-- Expiries read back from the game wobble by a frame or so; a refreshed
+-- proc moves by most of its duration (Rime: 15s).
+local REFRESH_MIN_SHIFT = 0.5
+
+-- A proc that doesn't stack (Rime) gets its timer reset when it procs
+-- again while up: no gain, no loss, just a later expiry.
+local function IsRefreshed(before, now)
+    return before.exact and now.exact
+        and now.expirationTime > before.expirationTime + REFRESH_MIN_SHIFT
 end
 
 function Auras:ScanPlayer()
@@ -163,8 +177,20 @@ function Auras:UNIT_AURA(_, unit)
     local previous = OffBeat.state.auras or {}
     local current = self:ScanPlayer()
     -- the game refused the walk: keep what we had rather than "lose" it
-    if not self.readable and next(previous) and not next(current) then return end
+    if not self.readable and next(previous) and not next(current) then
+        self.stale = true
+        return
+    end
+    -- what we kept may have ended meanwhile, so its expiry proves nothing
+    local trustExpiries = not self.stale
+    self.stale = false
 
+    self:AnnounceChanges(previous, current, trustExpiries)
+    OffBeat.state.auras = current
+    self:SendMessage("OFFBEAT_AURAS_UPDATED")
+end
+
+function Auras:AnnounceChanges(previous, current, trustExpiries)
     for spellId, aura in pairs(current) do
         if not previous[spellId] then
             OffBeat:Debug("Aura gained:", aura.name, "stacks:", aura.stacks)
@@ -172,6 +198,9 @@ function Auras:UNIT_AURA(_, unit)
         elseif aura.stacks ~= previous[spellId].stacks then
             OffBeat:Debug("Aura stacks:", aura.name, previous[spellId].stacks, "->", aura.stacks)
             self:SendMessage("OFFBEAT_AURA_STACKS", spellId, aura)
+        elseif trustExpiries and IsRefreshed(previous[spellId], aura) then
+            OffBeat:Debug("Aura refreshed:", aura.name)
+            self:SendMessage("OFFBEAT_AURA_REFRESHED", spellId, aura)
         end
     end
 
@@ -182,9 +211,6 @@ function Auras:UNIT_AURA(_, unit)
             self:SendMessage("OFFBEAT_AURA_LOST", spellId)
         end
     end
-
-    OffBeat.state.auras = current
-    self:SendMessage("OFFBEAT_AURAS_UPDATED")
 end
 
 function Auras:GetAura(spellId)

@@ -608,8 +608,8 @@ function RotationDisplay:OnFailNudge(_, text)
     self:ShowWarning(text, "warning", 1.5)
 end
 
-function RotationDisplay:OnProcExpired(_, spellId, procName)
-    self:ShowWarning((procName or "Proc") .. " expired!", "warning", 2)
+function RotationDisplay:OnProcExpired(_, spellId, procName, how)
+    self:ShowWarning((procName or "Proc") .. " " .. (how or "expired") .. "!", "warning", 2)
 end
 
 -- Idle cooldown nag: several cooldowns can be idle at once (e.g. Dancing Rune

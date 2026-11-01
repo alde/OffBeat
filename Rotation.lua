@@ -183,6 +183,7 @@ function Rotation:OnEnable()
     if OffBeat.activeProfile and OffBeat.activeProfile.procTracking then
         self:RegisterMessage("OFFBEAT_AURA_GAINED", "OnAuraGained")
         self:RegisterMessage("OFFBEAT_AURA_LOST", "OnAuraLost")
+        self:RegisterMessage("OFFBEAT_AURA_REFRESHED", "OnAuraRefreshed")
     end
 end
 
@@ -462,48 +463,66 @@ end
 
 -- Proc tracking (e.g., Rime)
 
-function Rotation:OnAuraGained(_, spellId)
+local function TrackedProc(spellId)
     local profile = OffBeat.activeProfile
-    if not profile or not profile.procTracking then return end
-
-    if not self.procState then self.procState = {} end
-
+    if not profile or not profile.procTracking then return nil end
     for _, pt in ipairs(profile.procTracking) do
-        if spellId == pt.procAura then
-            self.procState[spellId] = { gained = GetTime() }
-            if OffBeat.state.combat then
-                OffBeat.state.combat.procsGained = (OffBeat.state.combat.procsGained or 0) + 1
-            end
+        if spellId == pt.procAura then return pt end
+    end
+    return nil
+end
+
+local function CountProc(field)
+    local combat = OffBeat.state.combat
+    if combat then combat[field] = (combat[field] or 0) + 1 end
+end
+
+-- Was one of the proc's spenders cast in the last `window` seconds?
+local function ConsumedRecently(pt)
+    local window = pt.window or 0.5
+    for _, entry in ipairs(OffBeat.state.history) do
+        if (GetTime() - entry.time) > window then break end -- history is newest first
+        for _, id in ipairs(pt.consumeSpells) do
+            if entry.spellId == id then return true end
         end
     end
+    return false
+end
+
+-- how: "expired" (ran out) or "overwritten" (procced again while up)
+function Rotation:ReportWastedProc(pt, spellId, how)
+    if GetSpecOr("procExpireAlert") then
+        PlaySpecOrGlobalSound("procExpireSound", "procExpireSound")
+    end
+    self:SendMessage("OFFBEAT_PROC_EXPIRED", spellId, pt.name, how)
+    CountProc("procsExpired")
+end
+
+function Rotation:OnAuraGained(_, spellId)
+    if not TrackedProc(spellId) then return end
+    if not self.procState then self.procState = {} end
+    self.procState[spellId] = { gained = GetTime() }
+    CountProc("procsGained")
 end
 
 function Rotation:OnAuraLost(_, spellId)
-    local profile = OffBeat.activeProfile
-    if not profile or not profile.procTracking then return end
+    local pt = TrackedProc(spellId)
+    if not pt then return end
+    if not ConsumedRecently(pt) then
+        self:ReportWastedProc(pt, spellId, "expired")
+    end
+    if self.procState then self.procState[spellId] = nil end
+end
 
-    for _, pt in ipairs(profile.procTracking) do
-        if spellId == pt.procAura then
-            local window = pt.window or 0.5
-            local consumed = false
-            for _, entry in ipairs(OffBeat.state.history) do
-                if (GetTime() - entry.time) > window then break end -- history is newest first
-                for _, id in ipairs(pt.consumeSpells) do
-                    if entry.spellId == id then consumed = true; break end
-                end
-                if consumed then break end
-            end
-            if not consumed then
-                if GetSpecOr("procExpireAlert") then
-                    PlaySpecOrGlobalSound("procExpireSound", "procExpireSound")
-                end
-                self:SendMessage("OFFBEAT_PROC_EXPIRED", spellId, pt.name)
-                if OffBeat.state.combat then
-                    OffBeat.state.combat.procsExpired = (OffBeat.state.combat.procsExpired or 0) + 1
-                end
-            end
-            if self.procState then self.procState[spellId] = nil end
-        end
+-- A refresh is a new proc landing on one still up, so it counts as gained.
+-- Spent and procced again in the same aura update reads as a refresh too:
+-- that one wasn't wasted.
+function Rotation:OnAuraRefreshed(_, spellId)
+    local pt = TrackedProc(spellId)
+    if not pt then return end
+    CountProc("procsGained")
+    if not ConsumedRecently(pt) then
+        self:ReportWastedProc(pt, spellId, "overwritten")
     end
 end
 

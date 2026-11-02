@@ -4,6 +4,7 @@
 ## Notes: Unified buff and rotation tracker with shareable profiles
 ## Author: Rickard Dybeck
 ## IconTexture: Interface\Icons\INV_Misc_Drum_07
+## SavedVariables: OffBeatAccountDB
 ## SavedVariablesPerCharacter: OffBeatDB
 ## Category: Combat
 ## Dependencies

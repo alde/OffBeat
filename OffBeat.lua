@@ -103,8 +103,32 @@ end
 
 -- Lifecycle
 
+-- An alt that never changed anything still saves empty profiles and
+-- per-spec tables, so look for an actual value.
+local function HasSettings(t)
+    if type(t) ~= "table" then return t ~= nil end
+    for _, v in pairs(t) do
+        if HasSettings(v) then return true end
+    end
+    return false
+end
+
+-- Settings used to be saved per character (OffBeatDB), so every alt had
+-- its own layout and a rename lost it. The first character to log in with
+-- settings of its own seeds the account-wide copy; the rest are dropped.
+local function MigrateCharacterSettings()
+    local legacy = _G.OffBeatDB
+    local account = _G.OffBeatAccountDB
+    if legacy and HasSettings(legacy.profiles)
+        and not (account and HasSettings(account.profiles)) then
+        _G.OffBeatAccountDB = { profiles = legacy.profiles }
+    end
+    _G.OffBeatDB = nil
+end
+
 function OffBeat:OnInitialize()
-    self.db = LibStub("AceDB-3.0"):New("OffBeatDB", self:GetDefaults(), true)
+    MigrateCharacterSettings()
+    self.db = LibStub("AceDB-3.0"):New("OffBeatAccountDB", self:GetDefaults(), true)
     self:MergeImportedProfiles()
 
     self:RegisterChatCommand("offbeat", "OnSlashCommand")

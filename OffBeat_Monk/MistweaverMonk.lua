@@ -208,7 +208,9 @@ OffBeat:RegisterProfile({
     -- Blackout Kick). Heals are mouseover macros. Keys that hold the same
     -- spell in both stay put; the swap is offered when you enter a raid, a
     -- key or a delve (/ob mode). Talents swap Rushing Wind / Rising Sun
-    -- Kick and Yu'lon / Chi-Ji on their own.
+    -- Kick and Yu'lon / Chi-Ji on their own. Sheilun's Gift shows on the
+    -- Vivify key and Life Cocoon is a Shift-click on unit frames, so
+    -- neither gets a key of its own.
     barLayout = {
         -- both
         { slot = 1,  key = "1",       spellId = 467307, alt = { 107428 },
@@ -234,8 +236,6 @@ OffBeat:RegisterProfile({
         { slot = 8,  key = "E",       content = "raid", macro = { name = "OB Soothing", spells = { 115175 }, mouseover = true },
           note = "Soothing Mist (mouseover): while moving" },
         { slot = 67, key = "R",       content = "raid", spellId = 115294, note = "Mana Tea: when there's time" },
-        { slot = 63, key = "Shift-3", content = "raid", macro = { name = "OB Sheilun", spells = { 399491 }, mouseover = true },
-          note = "Sheilun's Gift (mouseover): spot-heal raid build only" },
 
         -- M+ / delves: damage is the heal (Rising Sun Kick 16, Crane Kick 9, Tiger Palm 7, Blackout Kick 6 a minute)
         { slot = 2,  key = "2",       content = "dungeon", spellId = 101546, note = "Spinning Crane Kick: packs" },
@@ -243,8 +243,8 @@ OffBeat:RegisterProfile({
         { slot = 4,  key = "4",       content = "dungeon", spellId = 100784, note = "Blackout Kick: resets Rising Sun Kick" },
         { slot = 8,  key = "E",       content = "dungeon", macro = { name = "OB EnvM", spells = { 124682 }, mouseover = true },
           note = "Enveloping Mist (mouseover): before damage" },
-        { slot = 67, key = "R",       content = "dungeon", macro = { name = "OB Sheilun", spells = { 399491 }, mouseover = true },
-          note = "Sheilun's Gift (mouseover): sudden damage" },
+        { slot = 67, key = "R",       content = "dungeon", macro = { name = "OB Vivify", spells = { 116670 }, mouseover = true },
+          note = "Vivify (mouseover): becomes Sheilun's Gift, for sudden damage" },
         { slot = 63, key = "Shift-3", content = "dungeon", spellId = 115294, note = "Mana Tea" },
         { slot = 64, key = "Shift-4", content = "dungeon", macro = { name = "OB ReM", spells = { 115151 }, mouseover = true },
           note = "Renewing Mist (mouseover): ~1 a minute" },
@@ -318,20 +318,18 @@ OffBeat:RegisterProfile({
     -- Key Layout page. st / aoe tier: 1 = core (best keys), 2 = regular,
     -- 3 = cooldown, nil = unused.
     keyLayout = {
-        { spellId = 116670,  st = 1, aoe = 1, note = "Most pressed (~15 a minute); group heal with Renewing Mist out" },
+        { spellId = 116670,  st = 1, aoe = 1, note = "Most pressed (~15 a minute); becomes Sheilun's Gift" },
         { spellId = 467307,  st = 1, aoe = 1, note = "Raid: on cooldown (~15 a minute)" },
         { spellId = 115151,  st = 1, aoe = 1, note = "On cooldown (~12 a minute)" },
         { spellId = 124682,  st = 1, aoe = 1, note = "Black Ox / Spiritfont procs, Yu'lon ramp" },
         { spellId = 116680,  st = 2, aoe = 1, note = "On Renewing Mist" },
         { spellId = 115294,  st = 2, aoe = 2, note = "When there's time, not at 20 stacks" },
         { spellId = 115175,  st = 2, aoe = 2, note = "While moving" },
-        { spellId = 399491,  st = 2, aoe = 2, note = "M+ cast heal, ~2.4 a minute" },
         { spellId = 115450,  st = 2, aoe = 2, note = "Dispel" },
         { spellId = 107428,  st = 1, aoe = 1, note = "M+: on cooldown, ~16 a minute" },
         { spellId = 101546,           aoe = 1, note = "M+ packs, ~9 a minute" },
         { spellId = 100780,  st = 1, aoe = 2, note = "M+: ~7 a minute, builds Teachings" },
         { spellId = 100784,  st = 1, aoe = 2, note = "M+: ~6 a minute, resets Rising Sun Kick" },
-        { spellId = 116849,  st = 3,          note = "Save a DPS or healer" },
         { spellId = 322118,           aoe = 3, note = "Raid: 2 min ramp" },
         { spellId = 325197,           aoe = 3, note = "M+: ~80s apart, into damage" },
         { spellId = 443028,           aoe = 3, note = "On cooldown (90s)" },

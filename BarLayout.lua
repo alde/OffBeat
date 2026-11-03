@@ -21,8 +21,11 @@ local OffBeat = _G.OffBeat
 -- (Havoc on your target, Cataclysm at the cursor). A macro with cursor can
 -- hold just one spell. `mouseover = true` casts a heal on the friendly unit
 -- under the mouse, or your target when there is none
--- ([@mouseover,help,nodead][]); one spell. Spell names come from the game,
--- so it works in any client language. /ob bars apply creates the macro, or
+-- ([@mouseover,help,nodead][]); one spell. `mouseover = { ids }` casts
+-- those only on a friendly mouseover, else the next spell: "/cast
+-- [@mouseover,help,nodead,known:Intercept] Intercept; Charge" for
+-- spells = { 198304, 100 }, mouseover = { 198304 }. Spell names come
+-- from the game, so it works in any client language. /ob bars apply creates the macro, or
 -- rewrites it if it exists.
 --
 -- Raid and Mythic+ layouts: an entry with `content = "raid"` or
@@ -116,21 +119,28 @@ local function SpellName(spellId)
     return info and info.name or ("spell " .. spellId)
 end
 
+--- The spells a macro option applies to: all of them for true, the listed
+--- ones for a list of IDs, none otherwise.
+local function SpellSet(option, spells)
+    local set = {}
+    for _, id in ipairs(option == true and spells or type(option) == "table" and option or {}) do
+        set[id] = true
+    end
+    return set
+end
+
 local function MacroBody(m)
-    if m.mouseover then
+    if m.mouseover == true then
         return "#showtooltip\n/cast [@mouseover,help,nodead][] " .. SpellName(m.spells[1])
     end
-    local atCursor = {}
-    if m.cursor == true then
-        for _, id in ipairs(m.spells) do atCursor[id] = true end
-    elseif type(m.cursor) == "table" then
-        for _, id in ipairs(m.cursor) do atCursor[id] = true end
-    end
+    local atCursor = SpellSet(m.cursor, m.spells)
+    local onMouseover = SpellSet(m.mouseover, m.spells)
     local parts = {}
     for i, id in ipairs(m.spells) do
         local name = SpellName(id)
         local cond = {}
         if atCursor[id] then cond[#cond + 1] = "@cursor" end
+        if onMouseover[id] then cond[#cond + 1] = "@mouseover,help,nodead" end
         if i < #m.spells then cond[#cond + 1] = "known:" .. name end
         parts[#parts + 1] = (#cond > 0 and ("[" .. table.concat(cond, ",") .. "] ") or "") .. name
     end
@@ -157,7 +167,7 @@ local function MacroLabel(m)
     local names = {}
     for _, id in ipairs(m.spells) do names[#names + 1] = SpellName(id) end
     return "macro: " .. table.concat(names, " / ") .. (m.cursor == true and " at cursor" or "")
-        .. (m.mouseover and " on mouseover" or "")
+        .. (m.mouseover == true and " on mouseover" or "")
 end
 
 -- A known spell for a macro entry: shown with its icon, skipped when you

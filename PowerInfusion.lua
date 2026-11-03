@@ -5,11 +5,12 @@ local PI = OffBeat:NewModule("PowerInfusion", "AceEvent-3.0")
 --
 --   powerInfusion = { spellId = 10060, macro = "OB PI" }
 --
--- After every pull and on a ready check, OffBeat reads Blizzard's damage
--- meter (C_DamageMeter: other players' numbers are only readable out of
--- combat), weighs each DPS by how often top priests Power Infusion that
--- spec when it's in the group (SPEC_WEIGHTS below, from the logs), and
--- rewrites the macro to
+-- After every pull (in a raid, boss pulls only: trash damage says nothing
+-- about who to buff on the boss) and on a ready check, OffBeat reads
+-- Blizzard's damage meter (C_DamageMeter: other players' numbers are only
+-- readable out of combat), weighs each DPS by how often top priests Power
+-- Infusion that spec when it's in the group (SPEC_WEIGHTS below, from the
+-- logs), and rewrites the macro to
 --
 --   /cast [@mouseover,help,nodead][@Name,help,nodead][] Power Infusion
 --
@@ -75,6 +76,8 @@ local state = {
     specs = {},      -- name -> specId (from the meter's spec icon)
 }
 PI.state = state
+
+local bossPull = false   -- this combat had an ENCOUNTER_START
 
 local function GetSpecOr(key)
     local profile = OffBeat.activeProfile
@@ -245,7 +248,11 @@ function PI:Update(reason)
 end
 
 function PI:OnEnable()
+    self:RegisterEvent("ENCOUNTER_START", function() bossPull = true end)
     self:RegisterEvent("PLAYER_REGEN_ENABLED", function()
+        local boss = bossPull
+        bossPull = false
+        if not boss and select(2, IsInInstance()) == "raid" then return end -- raid trash
         -- the meter settles a moment after combat drops
         C_Timer.After(1.5, function() PI:Update("pull") end)
     end)

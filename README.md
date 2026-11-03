@@ -47,7 +47,7 @@ A profile can use any combination.
 | OffBeat_Mage | Arcane Mage | Rotation (Sunfury), Arcane Surge countdown (Touch of the Magi ready), bar layout, Key Layout; Training (Arcane Surge: Barrage, Missiles, Prismatic Bolt; per-dungeon M+ benchmarks) |
 | OffBeat_Mage | Fire Mage | Rotation (Sunfury, no Fireball in Combustion), Combustion countdown (Meteor, Fire Blast ready), bar layout, Key Layout; Training (Combustion: Pyroblast / Flamestrike + Fire Blast, raid and M+; per-dungeon M+ benchmarks) |
 | OffBeat_Mage | Frost Mage | Rotation (Spellslinger on single-target bosses, Frostfire on cleave and M+), bar layout, Key Layout; Training (Frozen Orb: Ice Lance, raid and M+; per-dungeon M+ benchmarks) |
-| OffBeat_Priest | Discipline Priest | Rotation (Voidweaver raid, Oracle M+), bar layout (mouseover shields and heals; Flash Heal raid / Shadow Mend M+), Key Layout; Training (Evangelism ramp; per-dungeon M+ benchmarks) |
+| OffBeat_Priest | Discipline Priest | Rotation (Voidweaver raid, Oracle M+, picked by your talents outside instances; Power of the Dark Side, Weal and Woe, Entropic Rift; no Ultimate Penitence without Mind Blast), bar layout (mouseover shields and heals; Flash Heal raid / Shadow Mend M+), Key Layout; Training (Evangelism ramp: Flash Heal first in raid, Penance after, raid and M+; per-dungeon M+ benchmarks) |
 | OffBeat_Priest | Holy Priest | Rotation (Oracle), bar layout (mouseover heals, one layout for raid and M+), Surge of Light, Key Layout; Training (Apotheosis: Serenity + Benediction, raid and M+; per-dungeon M+ benchmarks) |
 
 ## Stat priority

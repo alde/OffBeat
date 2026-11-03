@@ -8,15 +8,18 @@ local OffBeat = _G.OffBeat
 -- single-target heal. The sheet and bars follow /ob mode.
 --
 -- Disc heals through Atonement, so what to press depends on when the next
--- ramp is due: no mistake rules. Evangelism every ~91s, right after a
--- Power Word: Radiance (100% of the top players' Evangelisms), Ultimate
--- Penitence every ~4 min, Void Shield ~6 a minute. Void Blast is logged
--- as Smite too (one for one), so only Smite (585) is counted.
+-- ramp is due; the one mistake rule is Ultimate Penitence without Mind
+-- Blast. Evangelism every ~91s, Ultimate Penitence every ~4 min, Void
+-- Shield ~6 a minute. Since 12.1 Evangelism casts a Radiance itself and
+-- makes the next two instant (Wowhead), so the ramp is Shield, Flash Heal,
+-- Evangelism, 2x Radiance (Method); the logs show Evangelism's own
+-- Radiance with every Evangelism. Void Blast is logged as Smite too (one
+-- for one), so only Smite (585) is counted.
 OffBeat:RegisterProfile({
     meta = {
         name = "Discipline Priest",
         specId = 256,
-        version = 2,
+        version = 3,
         author = "OffBeat Defaults",
         source = "Method 12.1.5 + top 40 heroic parses per boss / timed runs per dungeon (Oct 2026)",
     },
@@ -36,6 +39,16 @@ OffBeat:RegisterProfile({
         { spellId = 421453 },  -- Ultimate Penitence
     },
 
+    -- Power of the Dark Side (Shadow Word: Pain procs, ~1 a minute): the
+    -- next Penance does 30% more. Weal and Woe: Penance bolts stack the
+    -- next Shield (Method: Shield right after Penance). Entropic Rift
+    -- (Voidweaver, from Mind Blast): stand still and chain Void Blast.
+    trackedAuras = {
+        { spellId = 198069, name = "Power of the Dark Side", baseDuration = 30, stacks = false },
+        { spellId = 390787, name = "Weal and Woe",           baseDuration = 20, stacks = true },
+        { spellId = 450193, name = "Entropic Rift",          baseDuration = 8,  stacks = false },
+    },
+
     keyCooldown = {
         spellId = 472433,
         name = "Evangelism",
@@ -52,21 +65,53 @@ OffBeat:RegisterProfile({
         { spellId = 472433, name = "Evangelism", content = "raid" },
     },
 
+    procTracking = {
+        { procAura = 198069, consumeSpells = { 47540 }, window = 0.5, name = "Power of the Dark Side" },
+    },
+
+    -- Method: Mind Blast right before Ultimate Penitence, which it buffs
+    -- through Void Infusion, in both ramps and both hero trees. Judged when
+    -- Penitence finishes casting (1.5s), so 5s leaves room for Mind Blast's
+    -- own cast landing a GCD before. Read from your casts, so it works
+    -- while the game hides auras.
+    mistakes = {
+        {
+            type = "bad_cast",
+            name = "Ultimate Penitence without Mind Blast",
+            description = "Mind Blast first: it buffs Ultimate Penitence (Void Infusion)",
+            spells = { 421453 },
+            when = { recent = 8092, within = 5, absent = true },
+        },
+    },
+
     -- Coaching: Evangelism (10s after it). The top players: 2 Penances
-    -- (1 Mind Blast, 1 Void Shield) in both contents, and every Evangelism
-    -- straight after a Radiance, so Evangelism extends fresh Atonements.
+    -- (1 Mind Blast, 1 Void Shield) in both contents. In raid Method's ramp
+    -- puts Atonement on yourself with Flash Heal just before Evangelism;
+    -- M+ has no set ramp (one Radiance covers the group), so no setup there.
     windows = {
         {
-            name = "Evangelism ramp",
+            name = "Evangelism ramp (raid)",
             trigger = 472433,
             duration = 10,
-            note = "Shield and Flash Heal Atonement first, Radiance into Evangelism and Radiance again, "
-                .. "then Mind Blast, Penance, Void Shield, Penance. Top players: 2 Penances.",
-            -- 4s: Evangelism on the GCD after Radiance lands, with room
+            content = "raid",
+            note = "Shield and Flash Heal yourself first, then Evangelism, 2 instant Radiances, "
+                .. "Mind Blast, Penance, Void Shield, Penance. Top players: 2 Penances.",
+            -- 4s: Evangelism on the GCD after Flash Heal lands, with room
             -- for an unhasted 1.5s GCD and a reaction.
             setup = {
-                { name = "Radiance just before", when = { recent = 194509, within = 4 } },
+                { name = "Flash Heal just before", when = { recent = 2061, within = 4 } },
             },
+            goals = {
+                { name = "Penance", spells = { 47540 }, min = 2 },
+            },
+        },
+        {
+            name = "Evangelism (M+)",
+            trigger = 472433,
+            duration = 10,
+            content = "dungeon",
+            note = "Into group damage when Void Shield and Penance won't cover it, then Mind Blast and Penance. "
+                .. "Top players: 2 Penances.",
             goals = {
                 { name = "Penance", spells = { 47540 }, min = 2 },
             },
@@ -148,9 +193,9 @@ OffBeat:RegisterProfile({
         { slot = 3,  key = "3",       spellId = 585,   note = "Smite: filler, becomes Void Blast in Entropic Rift (raid ~25 a minute)" },
         { slot = 4,  key = "4",       spellId = 8092,  note = "Mind Blast: on cooldown, before Ultimate Penitence" },
         { slot = 5,  key = "5",       spellId = 589,   note = "Shadow Word: Pain: keep it up" },
-        { slot = 6,  key = "Q",       spellId = 472433, note = "Evangelism: ramp, every ~91s, after a Radiance" },
+        { slot = 6,  key = "Q",       spellId = 472433, note = "Evangelism: ramp, every ~91s, then 2 instant Radiances" },
         { slot = 7,  key = "G",       spellId = 32379, note = "Shadow Word: Death: execute, spawns Shadowfiends" },
-        { slot = 8,  key = "E",       spellId = 194509, note = "Power Word: Radiance: 2 per ramp" },
+        { slot = 8,  key = "E",       spellId = 194509, note = "Power Word: Radiance: 2 per ramp, instant after Evangelism" },
         { slot = 67, key = "R",       macro = { name = "OB VoidShield", spells = { 1253593 }, mouseover = true },
           note = "Void Shield (mouseover): your big shield (~6 a minute)" },
         { slot = 61, key = "Shift-1", content = "raid", macro = { name = "OB FlashHeal", spells = { 2061 }, mouseover = true },
@@ -177,7 +222,7 @@ OffBeat:RegisterProfile({
         { title = "Evangelism ramp (Voidweaver)", content = "raid", lines = {
             { spellId = 589,     text = "Refresh Shadow Word: Pain" },
             { spellId = 17,      text = "Shield (or Void Shield), Flash Heal on yourself" },
-            { spellId = 194509,  text = "Radiance, Evangelism, Radiance" },
+            { spellId = 472433,  text = "Evangelism, then 2 instant Radiances" },
             { spellId = 8092,    text = "Mind Blast, Penance, Void Shield" },
             { spellId = 585,     text = "Void Blast until the next Penance" },
         } },
@@ -205,6 +250,10 @@ OffBeat:RegisterProfile({
     -- that spec (PowerInfusion.lua).
     powerInfusion = { spellId = 10060, macro = "OB PI" },
 
+    -- Outside instances, your build picks the sheet and bars: Entropic Rift
+    -- is Voidweaver (raid), Premonition is Oracle (M+).
+    contentTalents = { raid = { 447444 }, dungeon = { 428924 } },
+
     -- Stats: Method: Haste > Mastery > Crit > Versatility (Voidweaver wants
     -- Haste up to ~1800, Oracle ~1300).
     statPriority = { HASTE = 1, MASTERY = 2, CRIT = 3, VERS = 4 },
@@ -218,7 +267,7 @@ OffBeat:RegisterProfile({
         { spellId = 8092,    st = 1, aoe = 1, note = "Buffs Ultimate Penitence (Void Infusion)" },
         { spellId = 585,     st = 1, aoe = 2, alt = { 450215 }, note = "Filler / Void Blast" },
         { spellId = 1253593, st = 2, aoe = 1, note = "Main shield, castable while airborne" },
-        { spellId = 194509,           aoe = 1, note = "2x in every ramp" },
+        { spellId = 194509,           aoe = 1, note = "2x in every ramp, instant after Evangelism" },
         { spellId = 589,     st = 2, aoe = 2, note = "Keep it up, on several targets in M+" },
         { spellId = 32379,   st = 2, aoe = 2, note = "Execute, spawns Shadowfiends" },
         { spellId = 2061,    st = 2, aoe = 2, note = "Atonement at ramp start" },

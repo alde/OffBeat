@@ -53,7 +53,8 @@ OffBeat:RegisterProfile({
     },
 
     -- Coaching: Evangelism (10s after it). The top players: 2 Penances
-    -- (1 Mind Blast, 1 Void Shield) in both contents.
+    -- (1 Mind Blast, 1 Void Shield) in both contents, and every Evangelism
+    -- straight after a Radiance, so Evangelism extends fresh Atonements.
     windows = {
         {
             name = "Evangelism ramp",
@@ -61,6 +62,11 @@ OffBeat:RegisterProfile({
             duration = 10,
             note = "Shield and Flash Heal Atonement first, Radiance into Evangelism and Radiance again, "
                 .. "then Mind Blast, Penance, Void Shield, Penance. Top players: 2 Penances.",
+            -- 4s: Evangelism on the GCD after Radiance lands, with room
+            -- for an unhasted 1.5s GCD and a reaction.
+            setup = {
+                { name = "Radiance just before", when = { recent = 194509, within = 4 } },
+            },
             goals = {
                 { name = "Penance", spells = { 47540 }, min = 2 },
             },

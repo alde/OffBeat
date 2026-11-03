@@ -7,3 +7,4 @@
 
 DisciplinePriest.lua
 HolyPriest.lua
+ShadowPriest.lua

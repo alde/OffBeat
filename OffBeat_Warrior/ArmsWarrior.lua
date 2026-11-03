@@ -191,7 +191,8 @@ OffBeat:RegisterProfile({
     -- Overpower on 3, Execute on 4, Slam (Heroic Strike) on 5, Colossus
     -- Smash on Q, Bladestorm on G (right after it), Sweeping Strikes on E,
     -- Shockwave on R, Avatar on Shift-1. Interrupt Shift-E, stun Shift-Q,
-    -- defensives on ` / Shift-`, Heroic Leap on F, Charge on Shift-F. One
+    -- defensives on ` / Shift-`, Impending Victory on Shift-5 (Blood's
+    -- self-heal spot), Heroic Leap on F, Charge on Shift-F. One
     -- layout for raid and M+: the top players press the same buttons.
     barLayout = {
         { slot = 1,  key = "1",       spellId = 12294,  note = "Mortal Strike: most pressed (~19 a minute in raid)" },
@@ -213,7 +214,7 @@ OffBeat:RegisterProfile({
         { slot = 70, key = "F",       spellId = 6544,   note = "Heroic Leap: movement" },
         { slot = 71, key = "Shift-F", macro = { name = "OB Charge", spells = { 198304, 100 }, mouseover = { 198304 } },
           note = "Intercept on a friendly mouseover if you know it, else Charge: back in, 20 Rage (Charge weaving)" },
-        { slot = 12, key = "X",       spellId = 202168, note = "Impending Victory: 30% self-heal, 25s" },
+        { slot = 65, key = "Shift-5", spellId = 202168, note = "Impending Victory: 30% self-heal, 25s (Method: use it often)" },
         { slot = 55, key = "`",       spellId = 118038, note = "Die by the Sword: defensive" },
         { slot = 56, key = "Shift-`", spellId = 97462,  note = "Rallying Cry: raid / group defensive" },
     },

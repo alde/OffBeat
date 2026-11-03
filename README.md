@@ -49,6 +49,7 @@ A profile can use any combination.
 | OffBeat_Mage | Frost Mage | Rotation (Spellslinger on single-target bosses, Frostfire on cleave and M+), bar layout, Key Layout; Training (Frozen Orb: Ice Lance, raid and M+; per-dungeon M+ benchmarks) |
 | OffBeat_Priest | Discipline Priest | Rotation (Voidweaver raid, Oracle M+, picked by your talents outside instances; Power of the Dark Side, Weal and Woe, Entropic Rift; no Ultimate Penitence without Mind Blast), bar layout (mouseover shields and heals; Flash Heal raid / Shadow Mend M+), Key Layout; Training (Evangelism ramp: Flash Heal first in raid, Penance after, raid and M+; per-dungeon M+ benchmarks) |
 | OffBeat_Priest | Holy Priest | Rotation (Oracle), bar layout (mouseover heals, one layout for raid and M+), Surge of Light, Key Layout; Training (Apotheosis: Serenity + Benediction, raid and M+; per-dungeon M+ benchmarks) |
+| OffBeat_Warrior | Arms Warrior | Rotation (Slayer and Colossus, sheet per tree; Sudden Death, Heroic Strike, Battlelord), Avatar countdown (Colossus Smash, Demolish ready), bar layout, Key Layout; Training (Colossus Smash: Rend up in raid, Mortal Strike; no benchmarks yet) |
 
 ## Stat priority
 
@@ -275,7 +276,7 @@ prep = {
 }
 ```
 
-It shows from `lead` seconds before the spell is ready until you cast it. Time left comes from the cooldown when the game reveals it, otherwise from your last cast plus `cooldown`. On/off and the number of seconds are on your spec's Alerts tab; unlock frames to move it. Filled in for Frost Death Knight (Pillar of Frost), Augmentation Evoker (Breath of Eons, with Fire Breath and Upheaval ready) Elemental Shaman (Ascendance, with Stormkeeper and Ancestral Swiftness ready), Fire Mage (Combustion, with Meteor and Fire Blast ready), Arcane Mage (Arcane Surge, with Touch of the Magi ready), Havoc Demon Hunter (Metamorphosis, with Eye Beam and Vengeful Retreat ready) and Windwalker Monk (Invoke Xuen, with Zenith ready).
+It shows from `lead` seconds before the spell is ready until you cast it. Time left comes from the cooldown when the game reveals it, otherwise from your last cast plus `cooldown`. On/off and the number of seconds are on your spec's Alerts tab; unlock frames to move it. Filled in for Frost Death Knight (Pillar of Frost), Augmentation Evoker (Breath of Eons, with Fire Breath and Upheaval ready) Elemental Shaman (Ascendance, with Stormkeeper and Ancestral Swiftness ready), Fire Mage (Combustion, with Meteor and Fire Blast ready), Arcane Mage (Arcane Surge, with Touch of the Magi ready), Havoc Demon Hunter (Metamorphosis, with Eye Beam and Vengeful Retreat ready) Windwalker Monk (Invoke Xuen, with Zenith ready) and Arms Warrior (Avatar, with Colossus Smash and Demolish ready).
 
 ## Power Infusion target (Priests)
 

@@ -5,5 +5,6 @@
 ## Author: Rickard Dybeck
 ## Dependencies: OffBeat
 
+BrewmasterMonk.lua
 WindwalkerMonk.lua
 MistweaverMonk.lua

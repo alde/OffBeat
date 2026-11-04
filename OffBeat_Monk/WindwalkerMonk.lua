@@ -15,7 +15,7 @@ OffBeat:RegisterProfile({
     meta = {
         name = "Windwalker Monk",
         specId = 269,
-        version = 2,
+        version = 3,
         author = "OffBeat Defaults",
         source = "Method 12.1.5 + top 40 heroic parses per boss / timed runs per dungeon (Oct 2026)",
     },
@@ -48,7 +48,7 @@ OffBeat:RegisterProfile({
     trackedAuras = {
         { spellId = 1249625, name = "Zenith",          baseDuration = 15, stacks = false },
         { spellId = 116768,  name = "Blackout Kick!",  baseDuration = 15, stacks = true },
-        { spellId = 220358,  name = "Dance of Chi-Ji", baseDuration = 15, stacks = true },
+        { spellId = 325202,  name = "Dance of Chi-Ji", baseDuration = 15, stacks = true },
     },
 
     keyCooldown = {
@@ -78,6 +78,13 @@ OffBeat:RegisterProfile({
         { spellId = 443028,  name = "Celestial Conduit" },
         { spellId = 152175,  name = "Whirling Dragon Punch" },
         { spellId = 322109,  name = "Touch of Death" },
+    },
+
+    -- Free Chi spenders: Dance of Chi-Ji makes the next Spinning Crane
+    -- Kick free, Blackout Kick! (Combo Breaker) the next Blackout Kick.
+    procTracking = {
+        { procAura = 325202, consumeSpells = { 101546 }, window = 0.5, name = "Dance of Chi-Ji" },
+        { procAura = 116768, consumeSpells = { 100784 }, window = 0.5, name = "Blackout Kick!" },
     },
 
     -- Coaching: Zenith (15s). Raid: 3 Fists of Fury, 3 Rising Sun Kicks.

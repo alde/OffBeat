@@ -49,6 +49,10 @@ local OffBeat = _G.OffBeat
 -- /ob bars shows the plan, /ob bars apply places it (out of combat). What was
 -- in those slots is replaced; other slots are left alone. Spells you don't
 -- know are skipped.
+--
+-- Every layout also gets your race's active racial on T (slot 68), unless
+-- the profile puts something else there. Gift of the Naaru heals, so it's
+-- a mouseover macro like the healers' heals; the rest are plain spells.
 
 local CONTENT_NAMES = { raid = "raid", dungeon = "Mythic+" }
 
@@ -215,11 +219,63 @@ function OffBeat:BarLayoutContent(arg)
     return now, now == nil
 end
 
+local RACIAL_SLOT, RACIAL_KEY = 68, "T"
+local RACIAL_HEAL = { name = "OB Naaru", spells = { 121093 }, mouseover = true }  -- Gift of the Naaru
+-- One ID per racial: Known matches the spellbook by name, so the class
+-- variants (eight Gifts of the Naaru, six Arcane Torrents) resolve from
+-- any of them. A race with two actives lists the one for T first.
+local RACIALS = {
+    26297,  -- Berserking (Troll)
+    20572,  -- Blood Fury (Orc)
+    28730,  -- Arcane Torrent (Blood Elf)
+    20549,  -- War Stomp (Tauren)
+    7744,   -- Will of the Forsaken (Undead)
+    20594,  -- Stoneform (Dwarf)
+    20589,  -- Escape Artist (Gnome)
+    59752,  -- Will to Survive (Human)
+    58984,  -- Shadowmeld (Night Elf)
+    68992,  -- Darkflight (Worgen)
+    69041,  -- Rocket Barrage (Goblin)
+    69070,  -- Rocket Jump (Goblin)
+    107079, -- Quaking Palm (Pandaren)
+    256948, -- Spatial Rift (Void Elf)
+    255647, -- Light's Judgment (Lightforged Draenei)
+    265221, -- Fireblood (Dark Iron Dwarf)
+    274738, -- Ancestral Call (Mag'har Orc)
+    312411, -- Bag of Tricks (Vulpera)
+    312924, -- Hyper Organic Light Originator (Mechagnome)
+    287712, -- Haymaker (Kul Tiran)
+    260364, -- Arcane Pulse (Nightborne)
+    255654, -- Bull Rush (Highmountain Tauren)
+    291944, -- Regeneratin' (Zandalari Troll)
+    368970, -- Tail Swipe (Dracthyr)
+    357214, -- Wing Buffet (Dracthyr)
+    436344, -- Azerite Surge (Earthen)
+}
+
+--- Your racial for T, or nil when the layout uses the slot or you know
+--- none of them.
+local function RacialEntry(layout)
+    for _, e in ipairs(layout) do
+        if e.slot == RACIAL_SLOT then return nil end
+    end
+    if MacroKnown(RACIAL_HEAL) then
+        return { slot = RACIAL_SLOT, key = RACIAL_KEY, macro = RACIAL_HEAL, note = "Gift of the Naaru (mouseover): racial" }
+    end
+    for _, id in ipairs(RACIALS) do
+        if Known(id) then
+            return { slot = RACIAL_SLOT, key = RACIAL_KEY, spellId = id, note = SpellName(id) .. ": racial" }
+        end
+    end
+    return nil
+end
+
 local function Entries(layout, content)
     local out = {}
     for _, e in ipairs(layout) do
         if not e.content or e.content == content then out[#out + 1] = e end
     end
+    out[#out + 1] = RacialEntry(layout)
     return out
 end
 

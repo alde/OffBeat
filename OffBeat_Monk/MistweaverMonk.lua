@@ -211,7 +211,7 @@ OffBeat:RegisterProfile({
     -- no target needed, since M+ presses it most (~9 a minute). Talents swap Rushing Wind /
     -- Rising Sun Kick and Yu'lon / Chi-Ji on their own. Sheilun's Gift
     -- shows on the Vivify key; Detox and Life Cocoon are left to your unit
-    -- frames' click casting.
+    -- frames' click casting. Your racial goes on T for every spec.
     barLayout = {
         { slot = 1,  key = "1",       spellId = 467307, alt = { 107428 },
           note = "Rushing Wind Kick (raid) / Rising Sun Kick (M+): on cooldown, ~15 a minute" },
@@ -227,8 +227,6 @@ OffBeat:RegisterProfile({
           note = "Enveloping Mist on a friend: procs, Yu'lon ramp / Spinning Crane Kick otherwise: packs" },
         { slot = 8,  key = "E",       macro = { name = "OB Soothing", spells = { 115175, 117952 }, mouseover = true },
           note = "Soothing Mist / Crackling Jade Lightning: while moving" },
-        { slot = 68, key = "T",       macro = { name = "OB Naaru", spells = { 121093 }, mouseover = true },
-          note = "Gift of the Naaru (mouseover): Draenei racial, skipped otherwise" },
 
         -- cooldowns and utility
         { slot = 5,  key = "5",       spellId = 116680, note = "Thunder Focus Tea: Renewing Mist in raid, Rising Sun Kick in M+" },

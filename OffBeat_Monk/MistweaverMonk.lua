@@ -227,6 +227,8 @@ OffBeat:RegisterProfile({
           note = "Enveloping Mist on a friend: procs, Yu'lon ramp / Spinning Crane Kick otherwise: packs" },
         { slot = 8,  key = "E",       macro = { name = "OB Soothing", spells = { 115175, 117952 }, mouseover = true },
           note = "Soothing Mist / Crackling Jade Lightning: while moving" },
+        { slot = 68, key = "T",       macro = { name = "OB Naaru", spells = { 121093 }, mouseover = true },
+          note = "Gift of the Naaru (mouseover): Draenei racial, skipped otherwise" },
 
         -- cooldowns and utility
         { slot = 5,  key = "5",       spellId = 116680, note = "Thunder Focus Tea: Renewing Mist in raid, Rising Sun Kick in M+" },

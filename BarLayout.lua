@@ -22,7 +22,11 @@ local OffBeat = _G.OffBeat
 -- hold just one spell. `mouseover = true` casts a heal on the friendly unit
 -- under the mouse, else your target if it's friendly, else you
 -- ([@mouseover,help,nodead][help,nodead][@player]), so pressing it while
--- targeting an enemy still heals; one spell. `mouseover = { ids }` casts
+-- targeting an enemy still heals. A second spell is cast instead when
+-- you target an enemy and the mouse isn't on a friend, so one key heals
+-- or deals damage: spells = { 116670, 100780 } becomes "/cast
+-- [@mouseover,help,nodead][help,nodead] Vivify; [harm,nodead] Tiger
+-- Palm; [@player] Vivify". `mouseover = { ids }` casts
 -- those only on a friendly mouseover, else the next spell: "/cast
 -- [@mouseover,help,nodead,known:Intercept] Intercept; Charge" for
 -- spells = { 198304, 100 }, mouseover = { 198304 }. Spell names come
@@ -132,7 +136,12 @@ end
 
 local function MacroBody(m)
     if m.mouseover == true then
-        return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead][@player] " .. SpellName(m.spells[1])
+        local heal = SpellName(m.spells[1])
+        if m.spells[2] then
+            return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead] " .. heal
+                .. "; [harm,nodead] " .. SpellName(m.spells[2]) .. "; [@player] " .. heal
+        end
+        return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead][@player] " .. heal
     end
     local atCursor = SpellSet(m.cursor, m.spells)
     local onMouseover = SpellSet(m.mouseover, m.spells)
@@ -165,6 +174,9 @@ local function PickupLayoutMacro(m)
 end
 
 local function MacroLabel(m)
+    if m.mouseover == true and m.spells[2] then
+        return "macro: " .. SpellName(m.spells[1]) .. " on mouseover, " .. SpellName(m.spells[2]) .. " on an enemy target"
+    end
     local names = {}
     for _, id in ipairs(m.spells) do names[#names + 1] = SpellName(id) end
     return "macro: " .. table.concat(names, " / ") .. (m.cursor == true and " at cursor" or "")

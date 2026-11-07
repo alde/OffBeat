@@ -201,41 +201,37 @@ OffBeat:RegisterProfile({
             { 49.5, 51.6, 53.7 }, nil, { 14.0, 15.8, 17.2 }, { 0.6, 1.1, 1.7 }, { 2.7, 3.3, 3.7 }, { 2.0, 2.3, 2.4 }, { 0.8, 1.0, 1.4 }, { 0.4, 0.4, 0.5 }, { 1.7, 2.4, 3.1 }, { 6.5, 8.9, 12.3 }, { 9.9, 12.7, 15.3 } } },
     },
 
-    -- Bars: same keys as the other OffBeat specs (1-5, Q, G, E, R, X, the
+    -- Bars: same keys as the other OffBeat specs (1-5, Q, G, E, R, the
     -- Shift row, F, `), and one layout for raid and M+ / delves so every
-    -- spell keeps its key: heals are mouseover macros on 2-4 and the Shift
-    -- row, damage hits your target from 1, E, R and Shift-1. Raid barely
-    -- presses the M+ damage (Spinning Crane Kick, Tiger Palm, Blackout
-    -- Kick) and M+ barely presses Mana Tea and Soothing Mist, so damage
-    -- gets E and R and those two move to the Shift row. Talents swap Rushing Wind / Rising Sun Kick and
-    -- Yu'lon / Chi-Ji on their own. Sheilun's Gift shows on the Vivify key
-    -- and Life Cocoon is a Shift-click on unit frames, so neither gets a key
-    -- of its own.
+    -- key does the same thing in both. 2, 3, 4 and E heal whoever is under
+    -- the mouse and deal damage when you target an enemy instead (Vivify /
+    -- Tiger Palm, Renewing Mist / Blackout Kick, Enveloping Mist / Spinning
+    -- Crane Kick, Soothing Mist / Crackling Jade Lightning): raid presses
+    -- them as heals, M+ mostly as damage. Talents swap Rushing Wind /
+    -- Rising Sun Kick and Yu'lon / Chi-Ji on their own. Sheilun's Gift
+    -- shows on the Vivify key; Detox and Life Cocoon are left to your unit
+    -- frames' click casting.
     barLayout = {
-        -- damage: your target
         { slot = 1,  key = "1",       spellId = 467307, alt = { 107428 },
           note = "Rushing Wind Kick (raid) / Rising Sun Kick (M+): on cooldown, ~15 a minute" },
-        { slot = 8,  key = "E",       spellId = 101546, note = "Spinning Crane Kick: M+ packs" },
-        { slot = 67, key = "R",       spellId = 100780, note = "Tiger Palm: builds Teachings (M+)" },
-        { slot = 61, key = "Shift-1", spellId = 100784, note = "Blackout Kick: resets Rising Sun Kick (M+)" },
 
-        -- heals: mouseover, else a friendly target, else you
-        -- (top players a minute: raid Vivify 15, Renewing Mist 12, Enveloping Mist 7.5)
-        { slot = 2,  key = "2",       macro = { name = "OB Vivify", spells = { 116670 }, mouseover = true },
-          note = "Vivify (mouseover): after every kick; Sheilun's Gift in M+" },
-        { slot = 3,  key = "3",       macro = { name = "OB ReM", spells = { 115151 }, mouseover = true },
-          note = "Renewing Mist (mouseover): on cooldown in raid, ~1 a minute in M+" },
-        { slot = 4,  key = "4",       macro = { name = "OB EnvM", spells = { 124682 }, mouseover = true },
-          note = "Enveloping Mist (mouseover): procs, Yu'lon ramp, before M+ damage" },
-        { slot = 65, key = "Shift-5", macro = { name = "OB Soothing", spells = { 115175 }, mouseover = true },
-          note = "Soothing Mist (mouseover): while moving" },
-        { slot = 12, key = "X",       macro = { name = "OB Detox", spells = { 115450 }, mouseover = true }, note = "Detox (mouseover)" },
+        -- heal on mouseover, damage on an enemy target, else heal yourself
+        -- (top players a minute: raid Vivify 15, Renewing Mist 12, Enveloping Mist 7.5;
+        -- M+ Spinning Crane Kick 9, Tiger Palm 7, Blackout Kick 6)
+        { slot = 2,  key = "2",       macro = { name = "OB Vivify", spells = { 116670, 100780 }, mouseover = true },
+          note = "Vivify (Sheilun's Gift in M+) / Tiger Palm: builds Teachings" },
+        { slot = 3,  key = "3",       macro = { name = "OB ReM", spells = { 115151, 100784 }, mouseover = true },
+          note = "Renewing Mist: on cooldown in raid / Blackout Kick: resets Rising Sun Kick" },
+        { slot = 4,  key = "4",       macro = { name = "OB EnvM", spells = { 124682, 101546 }, mouseover = true },
+          note = "Enveloping Mist: procs, Yu'lon ramp / Spinning Crane Kick: packs" },
+        { slot = 8,  key = "E",       macro = { name = "OB Soothing", spells = { 115175, 117952 }, mouseover = true },
+          note = "Soothing Mist / Crackling Jade Lightning: while moving" },
 
         -- cooldowns and utility
         { slot = 5,  key = "5",       spellId = 116680, note = "Thunder Focus Tea: Renewing Mist in raid, Rising Sun Kick in M+" },
         { slot = 6,  key = "Q",       spellId = 322118, alt = { 325197 }, note = "Yu'lon (raid) / Chi-Ji (M+)" },
         { slot = 7,  key = "G",       spellId = 443028, note = "Celestial Conduit" },
-        { slot = 63, key = "Shift-3", spellId = 115294, note = "Mana Tea: when there's time" },
+        { slot = 67, key = "R",       spellId = 115294, note = "Mana Tea: when there's time" },
         { slot = 62, key = "Shift-2", spellId = 115310, alt = { 388615 }, note = "Revival / Restoral" },
         { slot = 66, key = "Shift-Q", spellId = 119381, note = "Leg Sweep" },
         { slot = 50, key = "Shift-E", spellId = 115078, note = "Paralysis" },

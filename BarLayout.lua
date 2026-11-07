@@ -20,8 +20,9 @@ local OffBeat = _G.OffBeat
 -- ([@cursor]), for ground-targeted spells, or `cursor = { ids }` only those
 -- (Havoc on your target, Cataclysm at the cursor). A macro with cursor can
 -- hold just one spell. `mouseover = true` casts a heal on the friendly unit
--- under the mouse, or your target when there is none
--- ([@mouseover,help,nodead][]); one spell. `mouseover = { ids }` casts
+-- under the mouse, else your target if it's friendly, else you
+-- ([@mouseover,help,nodead][help,nodead][@player]), so pressing it while
+-- targeting an enemy still heals; one spell. `mouseover = { ids }` casts
 -- those only on a friendly mouseover, else the next spell: "/cast
 -- [@mouseover,help,nodead,known:Intercept] Intercept; Charge" for
 -- spells = { 198304, 100 }, mouseover = { 198304 }. Spell names come
@@ -131,7 +132,7 @@ end
 
 local function MacroBody(m)
     if m.mouseover == true then
-        return "#showtooltip\n/cast [@mouseover,help,nodead][] " .. SpellName(m.spells[1])
+        return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead][@player] " .. SpellName(m.spells[1])
     end
     local atCursor = SpellSet(m.cursor, m.spells)
     local onMouseover = SpellSet(m.mouseover, m.spells)

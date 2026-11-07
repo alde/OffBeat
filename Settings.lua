@@ -511,8 +511,8 @@ tabBuilders.keys = function(L)
                 y = y - h
                 local onBars = ss.barLayoutContent
                 y = Para(p, y, "On your bars now: " .. (onBars == "raid" and "raid" or onBars == "dungeon" and "Mythic+"
-                    or "not placed by OffBeat yet") .. ". Heals are mouseover macros (your target when "
-                    .. "there's no one under the mouse).")
+                    or "not placed by OffBeat yet") .. ". Heals are mouseover macros (else your target if "
+                    .. "it's friendly, else you).")
                 y = SpecToggle(p, y, "Offer to Swap on Raid / M+ Change", ss, "barSwapOffer")
             end
             local plan = OffBeat:GetBarLayoutPlan(content) or {}

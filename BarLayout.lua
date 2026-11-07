@@ -26,7 +26,10 @@ local OffBeat = _G.OffBeat
 -- you target an enemy and the mouse isn't on a friend, so one key heals
 -- or deals damage: spells = { 116670, 100780 } becomes "/cast
 -- [@mouseover,help,nodead][help,nodead] Vivify; [harm,nodead] Tiger
--- Palm; [@player] Vivify". `mouseover = { ids }` casts
+-- Palm; [@player] Vivify". Add `aoe = true` when the damage spell needs no
+-- target (Spinning Crane Kick): it's cast whenever no friend is under the
+-- mouse or targeted, "/cast [@mouseover,help,nodead][help,nodead]
+-- Enveloping Mist; Spinning Crane Kick". `mouseover = { ids }` casts
 -- those only on a friendly mouseover, else the next spell: "/cast
 -- [@mouseover,help,nodead,known:Intercept] Intercept; Charge" for
 -- spells = { 198304, 100 }, mouseover = { 198304 }. Spell names come
@@ -137,7 +140,10 @@ end
 local function MacroBody(m)
     if m.mouseover == true then
         local heal = SpellName(m.spells[1])
-        if m.spells[2] then
+        if m.spells[2] and m.aoe then
+            return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead] " .. heal
+                .. "; " .. SpellName(m.spells[2])
+        elseif m.spells[2] then
             return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead] " .. heal
                 .. "; [harm,nodead] " .. SpellName(m.spells[2]) .. "; [@player] " .. heal
         end
@@ -175,7 +181,8 @@ end
 
 local function MacroLabel(m)
     if m.mouseover == true and m.spells[2] then
-        return "macro: " .. SpellName(m.spells[1]) .. " on mouseover, " .. SpellName(m.spells[2]) .. " on an enemy target"
+        return "macro: " .. SpellName(m.spells[1]) .. " on mouseover, " .. SpellName(m.spells[2])
+            .. (m.aoe and " otherwise" or " on an enemy target")
     end
     local names = {}
     for _, id in ipairs(m.spells) do names[#names + 1] = SpellName(id) end

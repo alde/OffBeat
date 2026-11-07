@@ -207,8 +207,8 @@ OffBeat:RegisterProfile({
     -- the mouse and deal damage when you target an enemy instead (Vivify /
     -- Tiger Palm, Renewing Mist / Blackout Kick, Soothing Mist / Crackling
     -- Jade Lightning): raid presses them as heals, M+ mostly as damage.
-    -- Spinning Crane Kick needs no target, so it keeps 5 to itself and
-    -- Enveloping Mist on 4 only heals. Talents swap Rushing Wind /
+    -- 4 is Enveloping Mist on a friend and Spinning Crane Kick otherwise,
+    -- no target needed, since M+ presses it most (~9 a minute). Talents swap Rushing Wind /
     -- Rising Sun Kick and Yu'lon / Chi-Ji on their own. Sheilun's Gift
     -- shows on the Vivify key; Detox and Life Cocoon are left to your unit
     -- frames' click casting.
@@ -218,19 +218,18 @@ OffBeat:RegisterProfile({
 
         -- heal on mouseover, damage on an enemy target, else heal yourself
         -- (top players a minute: raid Vivify 15, Renewing Mist 12, Enveloping Mist 7.5;
-        -- M+ Tiger Palm 7, Blackout Kick 6)
+        -- M+ Spinning Crane Kick 9, Tiger Palm 7, Blackout Kick 6)
         { slot = 2,  key = "2",       macro = { name = "OB Vivify", spells = { 116670, 100780 }, mouseover = true },
           note = "Vivify (Sheilun's Gift in M+) / Tiger Palm: builds Teachings" },
         { slot = 3,  key = "3",       macro = { name = "OB ReM", spells = { 115151, 100784 }, mouseover = true },
           note = "Renewing Mist: on cooldown in raid / Blackout Kick: resets Rising Sun Kick" },
-        { slot = 4,  key = "4",       macro = { name = "OB EnvM", spells = { 124682 }, mouseover = true },
-          note = "Enveloping Mist (mouseover): procs, Yu'lon ramp, before M+ damage" },
-        { slot = 5,  key = "5",       spellId = 101546, note = "Spinning Crane Kick: M+ packs (~9 a minute)" },
+        { slot = 4,  key = "4",       macro = { name = "OB EnvM", spells = { 124682, 101546 }, mouseover = true, aoe = true },
+          note = "Enveloping Mist on a friend: procs, Yu'lon ramp / Spinning Crane Kick otherwise: packs" },
         { slot = 8,  key = "E",       macro = { name = "OB Soothing", spells = { 115175, 117952 }, mouseover = true },
           note = "Soothing Mist / Crackling Jade Lightning: while moving" },
 
         -- cooldowns and utility
-        { slot = 12, key = "X",       spellId = 116680, note = "Thunder Focus Tea: Renewing Mist in raid, Rising Sun Kick in M+" },
+        { slot = 5,  key = "5",       spellId = 116680, note = "Thunder Focus Tea: Renewing Mist in raid, Rising Sun Kick in M+" },
         { slot = 6,  key = "Q",       spellId = 322118, alt = { 325197 }, note = "Yu'lon (raid) / Chi-Ji (M+)" },
         { slot = 7,  key = "G",       spellId = 443028, note = "Celestial Conduit" },
         { slot = 67, key = "R",       spellId = 115294, note = "Mana Tea: when there's time" },

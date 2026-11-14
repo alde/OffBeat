@@ -28,6 +28,7 @@ OffBeat:RegisterProfile({
         { spellId = 355936 },  -- Dream Breath
         { spellId = 355941 },  -- Dream Breath (instant: Tip the Scales / Stasis)
         { spellId = 373861 },  -- Temporal Anomaly
+        { spellId = 1291636 }, -- Temporal Anomaly (cast as Temporal Barrier when talented)
         { spellId = 1256581 }, -- Merithra's Blessing
         { spellId = 357208 },  -- Fire Breath
         { spellId = 361469 },  -- Living Flame
@@ -85,7 +86,7 @@ OffBeat:RegisterProfile({
             note = "Dream Breath (rank 1), Temporal Anomaly, then spend Essence on Echo and "
                 .. "Emerald Blossom, Merithra's Blessing to finish. Top players: 4 spenders.",
             goals = {
-                { name = "Temporal Anomaly", spells = { 373861 }, min = 1 },
+                { name = "Temporal Anomaly", spells = { 373861, 1291636 }, min = 1 },
                 { name = "Echo / Emerald Blossom", spells = { 364343, 355913 }, min = 4 },
             },
         },
@@ -102,7 +103,7 @@ OffBeat:RegisterProfile({
             { name = "Echo",                spells = { 364343 } },
             { name = "Emerald Blossom",     spells = { 355913 } },
             { name = "Dream Breath",        spells = { 355936, 355941 } },
-            { name = "Temporal Anomaly",    spells = { 373861 } },
+            { name = "Temporal Anomaly",    spells = { 373861, 1291636 } },
             { name = "Merithra's Blessing", spells = { 1256581 } },
             { name = "Fire Breath",         spells = { 357208 } },
             { name = "Living Flame",        spells = { 361469, 361509 } },

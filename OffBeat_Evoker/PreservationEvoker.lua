@@ -197,6 +197,35 @@ OffBeat:RegisterProfile({
         } },
     },
 
+    -- /ob sheet simple: the same plan cut down for learning the spec. Only
+    -- the loop, the filler and what to press in a pinch; Stasis, Tip the
+    -- Scales and the raid / M+ fine print stay on the full sheet. Method
+    -- 12.1.5's talent picks (Temporal Barrier, Dream Simulacrum) change
+    -- what Temporal Anomaly and Verdant Embrace do, not when you press them.
+    simpleSheet = {
+        { title = "The loop (every ~15s)", lines = {
+            { spellId = 355936, alt = { 355941 }, text = "Dream Breath: face the group, tap and let go (rank 1)" },
+            { spellId = 373861, text = "Temporal Anomaly: straight after" },
+            { spellId = 364343, text = "Echo, then Emerald Blossom: about 4 between them" },
+            { spellId = 355913, text = "Free cast (Essence Burst)? Emerald Blossom" },
+            { spellId = 1256581, text = "Merithra's Blessing: lights up, press it. Loop done" },
+        } },
+        { title = "Waiting for the next loop", lines = {
+            { spellId = 357208, text = "Fire Breath when it's ready: hold it longer" },
+            { spellId = 361469, text = "Living Flame: spam it. Builds Essence and free casts" },
+        } },
+        { title = "M+: nobody needs healing", content = "dungeon", lines = {
+            { spellId = 366155, text = "Reversion on the tank" },
+            { spellId = 356995, text = "Disintegrate: free damage, banks Merithra's Blessing" },
+        } },
+        { title = "Trouble", lines = {
+            { spellId = 366155, text = "One person low: Reversion, then Verdant Embrace" },
+            { spellId = 360995, text = "Verdant Embrace: big heal on one person" },
+            { spellId = 363534, text = "Whole raid just got flattened: Rewind" },
+            { spellId = 358267, text = "Have to move: Hover, keep casting" },
+        } },
+    },
+
     -- Method 12.1 raid: Mastery > Crit > Haste = Vers; M+ (healing):
     -- Mastery > Crit > Haste > Vers
     statPriority = { MASTERY = 1, CRIT = 2, HASTE = 3, VERS = 3 },

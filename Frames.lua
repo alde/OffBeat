@@ -290,17 +290,32 @@ local ACTION_BAR_BINDINGS = {
 
 local keybindNameCache = {}
 
+--- A spell plus the spell it replaces and the one replacing it. Talents
+--- and procs swap what a button casts (Temporal Barrier for Temporal
+--- Anomaly, Merithra's Blessing for Reversion), so the bar and a profile
+--- can name different IDs for the same key.
+local function SpellFamily(spellId)
+    local ids = { spellId }
+    for _, find in ipairs({ FindBaseSpellByID, FindSpellOverrideByID }) do
+        local ok, other = pcall(find, spellId)
+        if ok and other and other ~= spellId then ids[#ids + 1] = other end
+    end
+    return ids
+end
+
+-- Keep the shortest key for each ID and name.
+local function StoreShortest(cache, k, short)
+    local existing = cache[k]
+    if not existing or #short < #existing then cache[k] = short end
+end
+
 local function CacheKey(spellId, key)
     if not spellId then return end
     local short = ShortenKey(key)
-    if keybindCache[spellId] and #keybindCache[spellId] <= #short then return end
-    keybindCache[spellId] = short
-    local info = C_Spell.GetSpellInfo(spellId)
-    if info and info.name then
-        local existing = keybindNameCache[info.name]
-        if not existing or #short < #existing then
-            keybindNameCache[info.name] = short
-        end
+    for _, id in ipairs(SpellFamily(spellId)) do
+        StoreShortest(keybindCache, id, short)
+        local info = C_Spell.GetSpellInfo(id)
+        if info and info.name then StoreShortest(keybindNameCache, info.name, short) end
     end
 end
 
@@ -358,30 +373,39 @@ local function CacheMacroSpells(slot, key)
     return found
 end
 
-function OffBeat:GetKeybindForSpell(spellId)
-    if keybindCacheDirty then
-        wipe(keybindCache)
-        wipe(keybindNameCache)
-        for _, bar in ipairs(ACTION_BAR_BINDINGS) do
-            for i = 1, 12 do
-                local key = GetBindingKey(bar.prefix .. i)
-                if key then
-                    local slot = bar.offset + i
-                    local actionType, id = GetActionInfo(slot)
-                    if actionType == "spell" then
-                        CacheKey(id, key)
-                    elseif actionType == "macro" then
-                        CacheMacroSpells(slot, key)
-                        if id and id > 0 then CacheKey(id, key) end
-                    end
-                end
-            end
-        end
-        keybindCacheDirty = false
+local function CacheSlot(slot, key)
+    local actionType, id = GetActionInfo(slot)
+    if actionType == "spell" then
+        CacheKey(id, key)
+    elseif actionType == "macro" then
+        CacheMacroSpells(slot, key)
+        if id and id > 0 then CacheKey(id, key) end
     end
-    if keybindCache[spellId] then return keybindCache[spellId] end
-    local info = C_Spell.GetSpellInfo(spellId)
-    if info and info.name then return keybindNameCache[info.name] end
+end
+
+-- Every bound action bar button, by the spells it casts.
+local function RebuildKeybindCache()
+    wipe(keybindCache)
+    wipe(keybindNameCache)
+    for _, bar in ipairs(ACTION_BAR_BINDINGS) do
+        for i = 1, 12 do
+            local key = GetBindingKey(bar.prefix .. i)
+            if key then CacheSlot(bar.offset + i, key) end
+        end
+    end
+    keybindCacheDirty = false
+end
+
+function OffBeat:GetKeybindForSpell(spellId)
+    if keybindCacheDirty then RebuildKeybindCache() end
+    local family = SpellFamily(spellId)
+    for _, id in ipairs(family) do
+        if keybindCache[id] then return keybindCache[id] end
+    end
+    for _, id in ipairs(family) do
+        local info = C_Spell.GetSpellInfo(id)
+        if info and info.name and keybindNameCache[info.name] then return keybindNameCache[info.name] end
+    end
     return nil
 end
 

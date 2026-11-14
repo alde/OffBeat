@@ -34,7 +34,9 @@ local OffBeat = _G.OffBeat
 -- [@mouseover,help,nodead,known:Intercept] Intercept; Charge" for
 -- spells = { 198304, 100 }, mouseover = { 198304 }. Spell names come
 -- from the game, so it works in any client language. /ob bars apply creates the macro, or
--- rewrites it if it exists.
+-- rewrites it if it exists. Macros you already have are also rewritten
+-- after login, a /reload or a spec change when their text is out of date,
+-- so a fix reaches you without applying the layout again.
 --
 -- Raid and Mythic+ layouts: an entry with `content = "raid"` or
 -- `"dungeon"` only belongs to that layout (entries without it are in both),
@@ -279,6 +281,44 @@ local function Entries(layout, content)
     return out
 end
 
+-- Every macro the layout can place, raid and Mythic+ alike, plus the racial.
+local function LayoutMacros(layout)
+    local out = {}
+    for _, e in ipairs(layout) do
+        if e.macro then out[#out + 1] = e.macro end
+    end
+    local racial = RacialEntry(layout)
+    if racial and racial.macro then out[#out + 1] = racial.macro end
+    return out
+end
+
+-- Rewrite one existing macro whose text is stale. Returns true if it did.
+local function RefreshMacro(m)
+    local index = GetMacroIndexByName(m.name)
+    if not index or index == 0 or not MacroKnown(m) then return false end
+    local body = MacroBody(m)
+    if GetMacroBody(index) == body then return false end
+    EditMacro(index, m.name, nil, body)
+    return true
+end
+
+--- Bring the OB macros you already have up to date with this version of
+--- the layout (a fix to a macro's text reaches you without /ob bars
+--- apply). Never creates a macro or touches your bars. Returns the names
+--- it rewrote, or nil in combat, when macros can't be edited.
+function OffBeat:RefreshLayoutMacros()
+    if InCombatLockdown() then return nil end
+    local layout = self.activeProfile and self.activeProfile.barLayout
+    local updated = {}
+    for _, m in ipairs(layout and LayoutMacros(layout) or {}) do
+        if RefreshMacro(m) then updated[#updated + 1] = m.name end
+    end
+    if #updated > 0 then
+        self:Print("Updated your macros to this version: " .. table.concat(updated, ", ") .. ".")
+    end
+    return updated
+end
+
 --- The plan as rows for the settings window:
 --- { key, spellId (icon), text, known } in layout order.
 function OffBeat:GetBarLayoutPlan(content)
@@ -480,3 +520,18 @@ end)
 -- file registering the same message on OffBeat would replace this one.
 local listener = LibStub("AceEvent-3.0"):Embed({})
 listener:RegisterMessage("OFFBEAT_CONTENT_MODE_CHANGED", function() OffBeat:CheckBarSwap() end)
+
+-- Stale OB macros are rewritten after login, a /reload or a spec change
+-- (once the profile has loaded), or after combat if those came mid-fight.
+local macroWatcher = CreateFrame("Frame")
+local macroRefreshPending = false
+macroWatcher:RegisterEvent("PLAYER_ENTERING_WORLD")
+macroWatcher:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED")
+macroWatcher:RegisterEvent("PLAYER_REGEN_ENABLED")
+macroWatcher:SetScript("OnEvent", function(_, event, unit)
+    if event == "PLAYER_REGEN_ENABLED" and not macroRefreshPending then return end
+    if event == "PLAYER_SPECIALIZATION_CHANGED" and unit ~= "player" then return end
+    C_Timer.After(2, function()
+        macroRefreshPending = OffBeat:RefreshLayoutMacros() == nil
+    end)
+end)

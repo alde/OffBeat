@@ -236,17 +236,18 @@ OffBeat:RegisterProfile({
     },
 
     -- Bars: same keys as the other OffBeat specs (1-5, Q, G, E, R, X, the
-    -- Shift row, F, `), laid out like Mistweaver: one layout for raid and
-    -- one for M+ / delves, heals as mouseover macros (Living Flame heals
+    -- Shift row, F, `), and one layout for raid and M+ / delves so every
+    -- spell keeps its key. Heals are mouseover macros (Living Flame heals
     -- your mouseover, else hits your target). Ordered by how often the top
-    -- players press them. Raid (top 40 heroic): Echo and Emerald Blossom
-    -- ~11 a minute, then Temporal Anomaly / Dream Breath / Merithra's ~4.
-    -- M+ (top 20 runs per dungeon): Disintegrate is first, Echo drops to
-    -- ~2 a minute (its key moves to Shift-5), Cauterizing Flame joins.
-    -- Fire Breath, Tip the Scales, Hover, Quell and the defensives sit
-    -- where Augmentation has them.
+    -- raiders press them: Echo and Emerald Blossom ~11 a minute, then
+    -- Temporal Anomaly / Dream Breath / Merithra's ~4. The M+ extras take
+    -- the Shift row: Disintegrate (the top M+ players' most pressed spell,
+    -- but never in raid without Energy Loop) and Cauterizing Flame. Fire
+    -- Breath, Tip the Scales, Hover, Quell and the defensives sit where
+    -- Augmentation has them.
     barLayout = {
-        -- both
+        { slot = 1,  key = "1",       macro = { name = "OB Echo", spells = { 364343 }, mouseover = true },
+          note = "Echo (mouseover): most pressed with Emerald Blossom, ~11 a minute in raid" },
         { slot = 2,  key = "2",       macro = { name = "OB Blossom", spells = { 355913 }, mouseover = true },
           note = "Emerald Blossom (mouseover): ~11 a minute in raid, Essence Burst goes here" },
         { slot = 3,  key = "3",       macro = { name = "OB LFlame", spells = { 361469 }, mouseover = true },
@@ -271,17 +272,9 @@ OffBeat:RegisterProfile({
         { slot = 70, key = "F",       spellId = 358267, note = "Hover: cast while moving" },
         { slot = 55, key = "`",       spellId = 363916, note = "Obsidian Scales: defensive" },
         { slot = 56, key = "Shift-`", spellId = 374348, note = "Renewing Blaze: defensive" },
-
-        -- raid
-        { slot = 1,  key = "1",       content = "raid", macro = { name = "OB Echo", spells = { 364343 }, mouseover = true },
-          note = "Echo (mouseover): most pressed with Emerald Blossom, ~11 a minute" },
-
-        -- M+ / delves
-        { slot = 1,  key = "1",       content = "dungeon", spellId = 356995,
-          note = "Disintegrate: the top M+ players' most pressed spell (banks Merithra's Blessing)" },
-        { slot = 65, key = "Shift-5", content = "dungeon", macro = { name = "OB Echo", spells = { 364343 }, mouseover = true },
-          note = "Echo (mouseover): ~2 a minute in M+" },
-        { slot = 66, key = "Shift-Q", content = "dungeon", macro = { name = "OB Cauterize", spells = { 374251 }, mouseover = true },
+        { slot = 65, key = "Shift-5", spellId = 356995,
+          note = "Disintegrate: M+ when nobody needs healing (banks Merithra's Blessing); raid only with Energy Loop" },
+        { slot = 66, key = "Shift-Q", macro = { name = "OB Cauterize", spells = { 374251 }, mouseover = true },
           note = "Cauterizing Flame (mouseover): bleeds, poisons, curses, diseases" },
     },
 

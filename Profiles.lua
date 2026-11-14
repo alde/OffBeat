@@ -18,6 +18,41 @@ local VALID_SECTIONS = {
 }
 
 
+local function ValidateSheetSection(section, where)
+    if type(section) ~= "table" or type(section.lines) ~= "table" then
+        return false, where .. " needs lines"
+    end
+    if section.content ~= nil and section.content ~= "raid" and section.content ~= "dungeon" then
+        return false, where .. ".content must be \"raid\" or \"dungeon\""
+    end
+    for _, k in ipairs({ "known", "unknown" }) do
+        if section[k] ~= nil and type(section[k]) ~= "table" then
+            return false, where .. "." .. k .. " must be a list of spell IDs"
+        end
+    end
+    for j, line in ipairs(section.lines) do
+        if type(line) ~= "table" or type(line.text) ~= "string" then
+            return false, where .. ".lines[" .. j .. "] needs text"
+        end
+        if line.spellId ~= nil and type(line.spellId) ~= "number" then
+            return false, where .. ".lines[" .. j .. "].spellId must be a number"
+        end
+    end
+    return true
+end
+
+-- A cheat sheet: a non-empty list of sections (see Sheet.lua).
+local function ValidateSheet(sheet, name)
+    if type(sheet) ~= "table" or #sheet == 0 then
+        return false, name .. " must be a non-empty list of sections"
+    end
+    for i, section in ipairs(sheet) do
+        local ok, err = ValidateSheetSection(section, name .. "[" .. i .. "]")
+        if not ok then return false, err end
+    end
+    return true
+end
+
 function OffBeat:ValidateProfile(profile)
     if type(profile) ~= "table" then
         return false, "profile must be a table"
@@ -197,31 +232,8 @@ function OffBeat:ValidateProfile(profile)
     end
 
     if profile.rotationSheet ~= nil then
-        if type(profile.rotationSheet) ~= "table" or #profile.rotationSheet == 0 then
-            return false, "rotationSheet must be a non-empty list of sections"
-        end
-        for i, section in ipairs(profile.rotationSheet) do
-            local where = "rotationSheet[" .. i .. "]"
-            if type(section) ~= "table" or type(section.lines) ~= "table" then
-                return false, where .. " needs lines"
-            end
-            if section.content ~= nil and section.content ~= "raid" and section.content ~= "dungeon" then
-                return false, where .. ".content must be \"raid\" or \"dungeon\""
-            end
-            for _, k in ipairs({ "known", "unknown" }) do
-                if section[k] ~= nil and type(section[k]) ~= "table" then
-                    return false, where .. "." .. k .. " must be a list of spell IDs"
-                end
-            end
-            for j, line in ipairs(section.lines) do
-                if type(line) ~= "table" or type(line.text) ~= "string" then
-                    return false, where .. ".lines[" .. j .. "] needs text"
-                end
-                if line.spellId ~= nil and type(line.spellId) ~= "number" then
-                    return false, where .. ".lines[" .. j .. "].spellId must be a number"
-                end
-            end
-        end
+        local ok, err = ValidateSheet(profile.rotationSheet, "rotationSheet")
+        if not ok then return false, err end
     end
 
     if profile.assistedCombat ~= nil and type(profile.assistedCombat) ~= "boolean" then

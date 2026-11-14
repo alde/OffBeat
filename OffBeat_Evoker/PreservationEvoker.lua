@@ -211,6 +211,7 @@ OffBeat:RegisterProfile({
             { spellId = 1256581, text = "Merithra's Blessing: lights up, press it. Loop done" },
         } },
         { title = "Waiting for the next loop", lines = {
+            { spellId = 366155, text = "Reversion on whoever's taking damage, when it's ready" },
             { spellId = 357208, text = "Fire Breath when it's ready: hold it longer" },
             { spellId = 361469, text = "Living Flame: spam it. Builds Essence and free casts" },
         } },

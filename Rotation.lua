@@ -62,12 +62,15 @@ function OffBeat:IdleSpellReady(spellId, cooldown)
     return GetTime() >= last + cd, "last cast + " .. cd .. "s"
 end
 
+-- What pressing spellId casts right now: a talent's replacement first
+-- (Temporal Barrier for Temporal Anomaly reports its own ID on cast,
+-- though the base spell still counts as known), then the spell itself.
 local function ResolvePlayerSpell(spellId, name)
-    if IsPlayerSpell(spellId) then return spellId end
     if FindSpellOverrideByID then
         local override = FindSpellOverrideByID(spellId)
-        if override ~= spellId and IsPlayerSpell(override) then return override end
+        if override and override ~= spellId and IsPlayerSpell(override) then return override end
     end
+    if IsPlayerSpell(spellId) then return spellId end
     if name then
         local info = C_Spell.GetSpellInfo(name)
         if info and info.spellID and IsPlayerSpell(info.spellID) then return info.spellID end

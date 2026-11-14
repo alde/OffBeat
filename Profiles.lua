@@ -14,7 +14,7 @@ local VALID_SECTIONS = {
     "trackedBuffs", "alerts", "castWarnings",
     "rotationSpells", "mistakes", "trackedAuras",
     "keyCooldown", "idleCooldowns", "procTracking",
-    "statPriority", "heroStatPriorities", "contentStatPriorities", "keyLayout", "windows", "benchmarks", "pet", "movingCasts", "barLayout", "rotationSheet", "prep", "failNudges", "castAuras", "powerInfusion",
+    "statPriority", "heroStatPriorities", "contentStatPriorities", "keyLayout", "windows", "benchmarks", "pet", "movingCasts", "barLayout", "rotationSheet", "simpleSheet", "prep", "failNudges", "castAuras", "powerInfusion",
 }
 
 
@@ -231,9 +231,14 @@ function OffBeat:ValidateProfile(profile)
         end
     end
 
-    if profile.rotationSheet ~= nil then
-        local ok, err = ValidateSheet(profile.rotationSheet, "rotationSheet")
-        if not ok then return false, err end
+    for _, field in ipairs({ "rotationSheet", "simpleSheet" }) do
+        if profile[field] ~= nil then
+            local ok, err = ValidateSheet(profile[field], field)
+            if not ok then return false, err end
+        end
+    end
+    if profile.simpleSheet ~= nil and profile.rotationSheet == nil then
+        return false, "simpleSheet needs a rotationSheet to simplify"
     end
 
     if profile.assistedCombat ~= nil and type(profile.assistedCombat) ~= "boolean" then

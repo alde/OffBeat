@@ -236,7 +236,10 @@ tabBuilders.overview = function(L)
             local function refresh() local m = Module("Sheet"); if m then m:Render() end end
             y = SpecToggle(p, y, "Show Rotation Sheet", ss, "showSheet", refresh)
             y = SpecToggle(p, y, "Hide It in Combat", ss, "sheetHideInCombat", refresh)
-            return Para(p, y, "Also /ob sheet. Drag it while frames are unlocked.")
+            if profile.simpleSheet then
+                y = SpecToggle(p, y, "Simple Version (for learning)", ss, "sheetSimple", refresh)
+            end
+            return Para(p, y, "Also /ob sheet (and /ob sheet simple). Drag it while frames are unlocked.")
         end)
     end
 

@@ -103,6 +103,7 @@ function OffBeat:GetDefaults()
             showSheet = true,            -- rotation cheat sheet (profiles with rotationSheet)
             barSwapOffer = true,         -- offer the raid / M+ bar layout when the content changes
             sheetHideInCombat = false,
+            sheetSimple = false,         -- the short learning sheet (profiles with simpleSheet)
             sheetPosition = nil,
             idleCooldownNag = true,
             idleCooldownThreshold = 5,

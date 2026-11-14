@@ -365,6 +365,7 @@ end
 function OffBeat:ProfileUsesContent(profile)
     if not profile then return false end
     for _, s in ipairs(profile.rotationSheet or {}) do if s.content then return true end end
+    for _, s in ipairs(profile.simpleSheet or {}) do if s.content then return true end end
     for _, c in ipairs(profile.idleCooldowns or {}) do if c.content then return true end end
     return profile.benchmarks ~= nil and profile.benchmarks.dungeons ~= nil
 end
@@ -490,8 +491,12 @@ function OffBeat:OnSlashCommand(input)
         self:ToggleTraining()
     elseif cmd == "sheet" then
         local sheet = self:GetModule("Sheet", true)
-        if sheet and sheet:IsEnabled() then sheet:Toggle()
-        else self:Print("No rotation sheet for this spec yet.") end
+        local _, arg = self:GetArgs(input, 2)
+        if not (sheet and sheet:IsEnabled()) then
+            self:Print("No rotation sheet for this spec yet.")
+        elseif arg and arg:lower() == "simple" then
+            sheet:ToggleSimple()
+        else sheet:Toggle() end
     elseif cmd == "gear" then
         self:PrintGearCheck()
     elseif cmd == "specs" then
@@ -541,6 +546,7 @@ function OffBeat:OnSlashCommand(input)
         self:Print("  /ob report       — Show the last training report")
         self:Print("  /ob bars         — Show this spec's bar layout (/ob bars [raid|mythic] apply to place it)")
         self:Print("  /ob sheet        — Show/hide this spec's rotation cheat sheet")
+        self:Print("  /ob sheet simple — Switch between the full and the short learning sheet")
         self:Print("  /ob gear         — Check your enchants and gems against top players")
         self:Print("  /ob specs        — Rotation complexity of every spec, simplest first")
         self:Print("  /ob pi           — Power Infusion pick (/ob pi <name> to lock, /ob pi auto)")

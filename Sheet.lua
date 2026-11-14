@@ -24,6 +24,9 @@ local Sheet = OffBeat:NewModule("Sheet", "AceEvent-3.0")
 -- known ID of spellId / alt wins. /ob sheet shows or hides it (per spec).
 -- Like the other panels it drags while frames are unlocked and lets clicks
 -- through while they're locked; the x always works.
+--
+-- A profile can also have a simpleSheet (same shape): a short version for
+-- learning the spec. /ob sheet simple switches between the two (per spec).
 
 local WIDTH = 300
 local PAD = 8
@@ -144,16 +147,24 @@ local function GetRow(i)
     return r
 end
 
+-- The simple sheet when it's switched on and the profile has one.
+local function ActiveSheet(profile)
+    if profile.simpleSheet and GetSpecOr("sheetSimple") then
+        return profile.simpleSheet, true
+    end
+    return profile.rotationSheet, false
+end
+
 function Sheet:Render()
     local profile = OffBeat.activeProfile
-    local sheet = profile and profile.rotationSheet
-    if not sheet then return end
+    if not (profile and profile.rotationSheet) then return end
+    local sheet, simple = ActiveSheet(profile)
     frame = frame or CreatePanel()
 
     for _, h in ipairs(headers) do h:Hide() end
     for _, r in ipairs(pool) do r.icon:Hide(); r.key:Hide(); r.text:Hide() end
 
-    frame.title:SetText((profile.meta.name or "Rotation") .. " rotation")
+    frame.title:SetText((profile.meta.name or "Rotation") .. (simple and " basics" or " rotation"))
     local y = -PAD - 18
     local nh, nr = 0, 0
     for _, section in ipairs(sheet) do
@@ -211,6 +222,20 @@ function Sheet:Toggle()
     end
     local ss = GetSpecSettings()
     ss.showSheet = not GetSpecOr("showSheet")
+    self:Render()
+end
+
+function Sheet:ToggleSimple()
+    local profile = OffBeat.activeProfile
+    if not (profile and profile.simpleSheet) then
+        OffBeat:Print("No simple sheet for this spec yet.")
+        return
+    end
+    local ss = GetSpecSettings()
+    ss.sheetSimple = not GetSpecOr("sheetSimple")
+    ss.showSheet = true
+    OffBeat:Print(ss.sheetSimple and "Simple sheet on. |cffffd100/ob sheet simple|r again for the full one."
+        or "Full sheet on.")
     self:Render()
 end
 

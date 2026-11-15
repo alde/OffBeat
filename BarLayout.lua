@@ -19,7 +19,9 @@ local OffBeat = _G.OffBeat
 -- the fallback. `cursor = true` casts them at the mouse cursor
 -- ([@cursor]), for ground-targeted spells, or `cursor = { ids }` only those
 -- (Havoc on your target, Cataclysm at the cursor). A macro with cursor can
--- hold just one spell. `mouseover = true` casts a heal on the friendly unit
+-- hold just one spell. `onSelf = true` always casts on you ([@player]),
+-- whatever you have targeted: for spells that fail when your target is
+-- out of range (Temporal Barrier). `mouseover = true` casts a heal on the friendly unit
 -- under the mouse, else your target if it's friendly, else you
 -- ([@mouseover,help,nodead][help,nodead][@player]), so pressing it while
 -- targeting an enemy still heals. A second spell is cast instead when
@@ -163,6 +165,7 @@ local function MacroBody(m)
         local cond = {}
         if atCursor[id] then cond[#cond + 1] = "@cursor" end
         if onMouseover[id] then cond[#cond + 1] = "@mouseover,help,nodead" end
+        if m.onSelf then cond[#cond + 1] = "@player" end
         if i < #m.spells then cond[#cond + 1] = "known:" .. name end
         parts[#parts + 1] = (#cond > 0 and ("[" .. table.concat(cond, ",") .. "] ") or "") .. name
     end
@@ -193,7 +196,7 @@ local function MacroLabel(m)
     local names = {}
     for _, id in ipairs(m.spells) do names[#names + 1] = SpellName(id) end
     return "macro: " .. table.concat(names, " / ") .. (m.cursor == true and " at cursor" or "")
-        .. (m.mouseover == true and " on mouseover" or "")
+        .. (m.mouseover == true and " on mouseover" or "") .. (m.onSelf and " on you" or "")
 end
 
 -- A known spell for a macro entry: shown with its icon, skipped when you

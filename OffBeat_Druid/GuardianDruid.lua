@@ -18,8 +18,8 @@ local OffBeat = _G.OffBeat
 -- in any other 35s), the top M+ tanks 15 Thrashes and 10 Mangles, dropping
 -- Moonfire.
 --
--- The main bar's keys go on caster form and Bear Form alike (formBars),
--- so they press the same spell in either.
+-- The bars lay out Bear Form, caster form and Cat Form each on its own:
+-- tanking in Bear Form, heals in caster form, Feral's keys in Cat Form.
 OffBeat:RegisterProfile({
     meta = {
         name = "Guardian Druid",
@@ -183,32 +183,65 @@ OffBeat:RegisterProfile({
             { 74.0, 76.7, 79.1 }, { 12.8, 13.6, 14.5 }, { 17.1, 17.6, 18.1 }, { 12.2, 13.5, 14.9 }, { 26.7, 28.0, 29.4 }, nil } },
     },
 
-    -- /ob bars: role for role on the keys your other tanks use. 1-5, G, E
-    -- and X go on the main bar and its Bear Form page (formBars), so they
-    -- work out of form too: Mangle (most pressed in raid) on 1, Thrash 2,
-    -- Moonfire 3 (the M+ filler), Swipe 4 (the raid filler), Maul 5, Lunar
-    -- Beam G, Ironfur E (your active mitigation, ~21-28 a minute), Wild
-    -- Guardian R, Stampeding Roar X, Growl Shift-F (the taunt key on every
-    -- tank). Red Moon, the raid talent, takes over Moonfire's button (21 of
-    -- 360 top raiders ever cast plain Moonfire), so it has no key of its
-    -- own. Survival Instincts on `, Barkskin Shift-1, Frenzied Regeneration
-    -- Shift-2, Incarnation Shift-3 (every ~100s). Interrupt Shift-E,
-    -- Incapacitating Roar Shift-Q, Wild Charge F. Q is free. One layout for
-    -- raid and M+: the spells a build lacks are skipped.
-    formBars = { "bear" },
+    -- /ob bars: role for role on the keys your other tanks use, with each of
+    -- the main bar's forms laid out on its own, so the keys do what makes
+    -- sense in that form.
+    --
+    -- Bear Form (97-108): Mangle (most pressed in raid) on 1, Thrash 2,
+    -- Moonfire 3 (the M+ filler), Swipe 4 (the raid filler), Maul 5,
+    -- Frenzied Regeneration Q, Lunar Beam G, Ironfur E (your active
+    -- mitigation, ~21-28 a minute), Stampeding Roar X. Red Moon, the raid
+    -- talent, takes over Moonfire's button (21 of 360 top raiders ever cast
+    -- plain Moonfire), so it has no key of its own.
+    --
+    -- Caster form (1-12): Resto's heal keys, mouseover heals that cast
+    -- damage on an enemy target: Rejuvenation / Sunfire 1 (when you have
+    -- them), Regrowth / Wrath 2, Moonfire 3, Heart of the Wild Q (its caster
+    -- version is an empowered Wild Growth), Lunar Beam G, Stampeding Roar X.
+    --
+    -- Cat Form (73-84): Feral's keys for the cat spells a Guardian has:
+    -- Shred 1, Ferocious Bite 2, Rake 3 (every top Guardian), Rip 4 (when
+    -- talented), Swipe 5, Stampeding Roar X.
+    --
+    -- Every form: Wild Guardian R, Growl Shift-F (the taunt key on every
+    -- tank), Survival Instincts `, Barkskin Shift-1, Incarnation Shift-3
+    -- (every ~100s). Interrupt Shift-E, Incapacitating Roar Shift-Q, Wild
+    -- Charge F. One layout for raid and M+: the spells a build lacks are
+    -- skipped.
     barLayout = {
-        { slot = 1,   key = "1",       spellId = 33917,   note = "Mangle: on cooldown, at once on Gore" },
-        { slot = 2,   key = "2",       spellId = 77758,   note = "Thrash: on cooldown, keep 3 stacks (more with Flashing Claws)" },
-        { slot = 3,   key = "3",       spellId = 8921,    note = "Moonfire: keep it up, the M+ filler (~14 a minute), on Galactic Guardian; Red Moon takes this button in raid (~every 30s)" },
-        { slot = 4,   key = "4",       spellId = 213771,  note = "Swipe: the raid filler (~5 a minute)" },
-        { slot = 5,   key = "5",       spellId = 6807,    note = "Maul (Raze): spend rage under 60 when you don't need Ironfur" },
-        { slot = 7,   key = "G",       spellId = 204066,  note = "Lunar Beam: on cooldown (~40s)" },
-        { slot = 8,   key = "E",       spellId = 192081,  note = "Ironfur: active mitigation (~21-28 a minute), keep a stack up against physical damage" },
+        -- Bear Form
+        { slot = 97,  key = "1",       spellId = 33917,   note = "Mangle: on cooldown, at once on Gore" },
+        { slot = 98,  key = "2",       spellId = 77758,   note = "Thrash: on cooldown, keep 3 stacks (more with Flashing Claws)" },
+        { slot = 99,  key = "3",       spellId = 8921,    note = "Moonfire: keep it up, the M+ filler (~14 a minute), on Galactic Guardian; Red Moon takes this button in raid (~every 30s)" },
+        { slot = 100, key = "4",       spellId = 213771,  note = "Swipe: the raid filler (~5 a minute)" },
+        { slot = 101, key = "5",       spellId = 6807,    note = "Maul (Raze): spend rage under 60 when you don't need Ironfur" },
+        { slot = 102, key = "Q",       spellId = 22842,   note = "Frenzied Regeneration: just before a hit (~3 a minute in M+)" },
+        { slot = 103, key = "G",       spellId = 204066,  note = "Lunar Beam: on cooldown (~40s)" },
+        { slot = 104, key = "E",       spellId = 192081,  note = "Ironfur: active mitigation (~21-28 a minute), keep a stack up against physical damage" },
+        { slot = 108, key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
+
+        -- Caster form
+        { slot = 1,   key = "1",       macro = { name = "OB Rejuv", spells = { 774, 93402 }, mouseover = true },
+          note = "Rejuvenation (mouseover), if you have it; Sunfire on an enemy target" },
+        { slot = 2,   key = "2",       macro = { name = "OB Regrowth", spells = { 8936, 5176 }, mouseover = true },
+          note = "Regrowth (mouseover): out-of-form heal; Wrath on an enemy target" },
+        { slot = 3,   key = "3",       spellId = 8921,    note = "Moonfire: pull from range" },
+        { slot = 6,   key = "Q",       spellId = 1261867, note = "Heart of the Wild: in caster form an empowered Wild Growth on 5 allies" },
+        { slot = 7,   key = "G",       spellId = 204066,  note = "Lunar Beam" },
+        { slot = 12,  key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed (shifts you to Bear Form)" },
+
+        -- Cat Form
+        { slot = 73,  key = "1",       spellId = 5221,    note = "Shred" },
+        { slot = 74,  key = "2",       spellId = 22568,   note = "Ferocious Bite at 5 combo points" },
+        { slot = 75,  key = "3",       spellId = 1822,    note = "Rake: keep it up" },
+        { slot = 76,  key = "4",       spellId = 1079,    note = "Rip at 5 combo points, if talented" },
+        { slot = 77,  key = "5",       spellId = 213764,  note = "Swipe: AoE" },
+        { slot = 84,  key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
+
+        -- Every form
         { slot = 67,  key = "R",       spellId = 1269658, note = "Wild Guardian: right after Incarnation" },
-        { slot = 12,  key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
         { slot = 61,  key = "Shift-1", spellId = 22812,   note = "Barkskin: your planned defensive (~1 a minute)" },
         { slot = 63,  key = "Shift-3", spellId = 102558,  note = "Incarnation: with trinket (~every 100s)" },
-        { slot = 62,  key = "Shift-2", spellId = 22842,   note = "Frenzied Regeneration: just before a hit (~3 a minute in M+)" },
         { slot = 64,  key = "Shift-4", spellId = 132469,  note = "Typhoon: knock a pack back (M+)" },
         { slot = 65,  key = "Shift-5", macro = { name = "OB VortexG", spells = { 102793 }, cursor = true },
           note = "Ursol's Vortex at your cursor: pull a pack in (M+)" },

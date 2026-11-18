@@ -36,14 +36,6 @@ local lastShown, lastSeen = {}, {}
 
 local IsSecret = function(v) return OffBeat.Conditions.IsSecret(v) end
 
-local function GetSpecOr(key)
-    local profile = OffBeat.activeProfile
-    local specs = OffBeat.db.profile.specSettings
-    local ss = profile and specs and specs[profile.meta.specId]
-    if ss and ss[key] ~= nil then return ss[key] end
-    return OffBeat.db.profile[key]
-end
-
 local function KindOf(message)
     if type(message) ~= "string" or IsSecret(message) then return nil end
     for kind, e in pairs(ERRORS) do
@@ -74,7 +66,7 @@ function FailNudge:OnDisable()
 end
 
 function FailNudge:Fire(nudge, spellId)
-    if not GetSpecOr("failNudge") then return end
+    if not OffBeat:GetSpecOr("failNudge") then return end
     local now = GetTime()
     local key = nudge.name or nudge.text
     -- a new stretch of failed presses counts once (training report)

@@ -79,13 +79,6 @@ PI.state = state
 
 local bossPull = false   -- this combat had an ENCOUNTER_START
 
-local function GetSpecOr(key)
-    local profile = OffBeat.activeProfile
-    local ss = profile and OffBeat.db.profile.specSettings and OffBeat.db.profile.specSettings[profile.meta.specId]
-    if ss and ss[key] ~= nil then return ss[key] end
-    return OffBeat.db.profile[key]
-end
-
 -- Spec icon (what the meter gives) -> specId, built once.
 local iconToSpec
 local function SpecFromIcon(icon)
@@ -231,7 +224,7 @@ local function WriteMacro(name)
 end
 
 function PI:Update(reason)
-    if not GetSpecOr("piAuto") then return end
+    if not OffBeat:GetSpecOr("piAuto") then return end
     if InCombatLockdown() then self.pending = true; return end
     if not IsInGroup() then return end
     if reason == "pull" then ReadMeter() end

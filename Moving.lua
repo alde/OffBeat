@@ -17,19 +17,6 @@ local movingSince   -- GetTime() when the current stretch of movement began
 local lastCast = 0  -- last successful cast or cast in progress
 local nudged = false
 
-local function GetSpecSettings()
-    local profile = OffBeat.activeProfile
-    if not profile then return nil end
-    local specs = OffBeat.db.profile.specSettings
-    return specs and specs[profile.meta.specId]
-end
-
-local function GetSpecOr(key)
-    local ss = GetSpecSettings()
-    if ss and ss[key] ~= nil then return ss[key] end
-    return OffBeat.db.profile[key]
-end
-
 local function Readable(ok, v)
     if not ok or v == nil or OffBeat.Conditions.IsSecret(v) then return nil end
     return v
@@ -86,7 +73,7 @@ function Moving:PLAYER_REGEN_ENABLED()
 end
 
 function Moving:Tick()
-    if not GetSpecOr("movingNudge") then return end
+    if not OffBeat:GetSpecOr("movingNudge") then return end
     if OffBeat:HealerAlone() then return end -- nobody to heal
     local now = GetTime()
     if IsCasting() then lastCast = now end
@@ -95,12 +82,12 @@ function Moving:Tick()
         return
     end
     movingSince = movingSince or now
-    local delay = GetSpecOr("movingNudgeDelay") or 1.5
+    local delay = OffBeat:GetSpecOr("movingNudgeDelay") or 1.5
     if nudged or now - movingSince < delay or now - lastCast < delay then return end
     for _, entry in ipairs(OffBeat.activeProfile and OffBeat.activeProfile.movingCasts or {}) do
         if InstantNow(entry.spellId) then
             nudged = true
-            local ss = GetSpecSettings()
+            local ss = OffBeat:SpecSettings()
             local key = ss and ss.movingNudgeSound
             if key then OffBeat:PlaySoundKey(key) else OffBeat:PlayConfigSound("movingNudgeSound") end
             self:SendMessage("OFFBEAT_MOVING_INSTANT", entry.spellId, entry.name)

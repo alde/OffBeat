@@ -20,19 +20,6 @@ local ticker
 local alive       -- true / false / nil (unknown) as of the last check
 local lowWarned = false
 
-local function GetSpecSettings()
-    local profile = OffBeat.activeProfile
-    if not profile then return nil end
-    local specs = OffBeat.db.profile.specSettings
-    return specs and specs[profile.meta.specId]
-end
-
-local function GetSpecOr(key)
-    local ss = GetSpecSettings()
-    if ss and ss[key] ~= nil then return ss[key] end
-    return OffBeat.db.profile[key]
-end
-
 local function Bool(fn, ...)
     if not fn then return nil end
     local ok, v = pcall(fn, ...)
@@ -72,8 +59,8 @@ local function CanAct()
 end
 
 local function Warn(msg)
-    if not GetSpecOr("petAlert") then return end
-    local ss = GetSpecSettings()
+    if not OffBeat:GetSpecOr("petAlert") then return end
+    local ss = OffBeat:SpecSettings()
     local key = ss and ss.petAlertSound
     if key then OffBeat:PlaySoundKey(key) else OffBeat:PlayConfigSound("petAlertSound") end
     OffBeat:Print("|cffff8800" .. msg .. "|r")
@@ -134,7 +121,7 @@ end
 function Pet:UNIT_HEALTH(_, unit)
     if unit ~= "pet" or not self:Wanted() then return end
     self:Check()
-    if not alive or not GetSpecOr("petLowHealthAlert") or not UnitAffectingCombat("player") then return end
+    if not alive or not OffBeat:GetSpecOr("petLowHealthAlert") or not UnitAffectingCombat("player") then return end
     local pct = PetHealth()
     if not pct then return end
     if pct <= LOW and not lowWarned then

@@ -295,6 +295,22 @@ function OffBeat:TalentContent()
     return nil
 end
 
+--- This spec's settings, or nil when it has none yet (read only: the
+--- table isn't created here).
+function OffBeat:SpecSettings()
+    local profile = self.activeProfile
+    local specs = profile and self.db.profile.specSettings
+    return specs and specs[profile.meta.specId]
+end
+
+--- A setting as it applies now: this spec's value when it has one, else
+--- the global one.
+function OffBeat:GetSpecOr(key)
+    local ss = self:SpecSettings()
+    if ss and ss[key] ~= nil then return ss[key] end
+    return self.db.profile[key]
+end
+
 --- Does something limited to `content` ("raid" / "dungeon" / nil) apply now?
 function OffBeat:InContent(content)
     if not content then return true end

@@ -47,12 +47,6 @@ local function GetSpecSettings()
     return specs[profile.meta.specId]
 end
 
-local function GetSpecOr(key)
-    local ss = GetSpecSettings()
-    if ss and ss[key] ~= nil then return ss[key] end
-    return OffBeat.db.profile[key]
-end
-
 local function Known(id)
     local ok, known = pcall(IsPlayerSpell, id)
     return ok and known and true or false
@@ -149,7 +143,7 @@ end
 
 -- The simple sheet when it's switched on and the profile has one.
 local function ActiveSheet(profile)
-    if profile.simpleSheet and GetSpecOr("sheetSimple") then
+    if profile.simpleSheet and OffBeat:GetSpecOr("sheetSimple") then
         return profile.simpleSheet, true
     end
     return profile.rotationSheet, false
@@ -210,8 +204,8 @@ end
 
 function Sheet:UpdateVisibility()
     if not frame then return end
-    local show = GetSpecOr("showSheet")
-    if show and GetSpecOr("sheetHideInCombat") and InCombatLockdown() then show = false end
+    local show = OffBeat:GetSpecOr("showSheet")
+    if show and OffBeat:GetSpecOr("sheetHideInCombat") and InCombatLockdown() then show = false end
     frame:SetShown(show and true or false)
 end
 
@@ -221,7 +215,7 @@ function Sheet:Toggle()
         return
     end
     local ss = GetSpecSettings()
-    ss.showSheet = not GetSpecOr("showSheet")
+    ss.showSheet = not OffBeat:GetSpecOr("showSheet")
     self:Render()
 end
 
@@ -232,7 +226,7 @@ function Sheet:ToggleSimple()
         return
     end
     local ss = GetSpecSettings()
-    ss.sheetSimple = not GetSpecOr("sheetSimple")
+    ss.sheetSimple = not OffBeat:GetSpecOr("sheetSimple")
     ss.showSheet = true
     OffBeat:Print(ss.sheetSimple and "Simple sheet on. |cffffd100/ob sheet simple|r again for the full one."
         or "Full sheet on.")

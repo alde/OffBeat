@@ -34,19 +34,6 @@ local GREEN, RED, GREY, WHITE = "|cff40ff40", "|cffff4040", "|cff999999", "|cfff
 local frame, ticker
 local lastCast = {}   -- spellId -> GetTime() of your last successful cast
 
-local function GetSpecSettings()
-    local profile = OffBeat.activeProfile
-    if not profile then return nil end
-    local specs = OffBeat.db.profile.specSettings
-    return specs and specs[profile.meta.specId]
-end
-
-local function GetSpecOr(key)
-    local ss = GetSpecSettings()
-    if ss and ss[key] ~= nil then return ss[key] end
-    return OffBeat.db.profile[key]
-end
-
 local IsSecret = function(v) return OffBeat.Conditions.IsSecret(v) end
 
 local function Num(ok, v)
@@ -207,11 +194,11 @@ end
 function Prep:Tick()
     local prep = OffBeat.activeProfile and OffBeat.activeProfile.prep
     if not prep or not OffBeat.db.profile.locked then return end
-    if not GetSpecOr("prepEnabled") then
+    if not OffBeat:GetSpecOr("prepEnabled") then
         if frame then frame:Hide() end
         return
     end
-    local lead = GetSpecOr("prepLead") or prep.lead or 5
+    local lead = OffBeat:GetSpecOr("prepLead") or prep.lead or 5
     local text, hint = self:Build(prep, lead)
     if not text then
         if frame then frame:Hide() end

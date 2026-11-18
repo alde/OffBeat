@@ -54,6 +54,20 @@ OffBeat:RegisterProfile({
         { spellId = 204066, name = "Lunar Beam",        baseDuration = 10, stacks = false },
     },
 
+    -- Ironfur from your casts, while the game hides your buffs: each cast is
+    -- a 7s stack (9s with Ursoc's Endurance, which every top M+ Guardian
+    -- takes) and stacks overlap, so it's up until 7s after the last one.
+    castAuras = {
+        { aura = 192081, cast = 192081, duration = 7, max = 7, grace = 0.5,
+          talents = { { spell = 393611, by = 2 } } },
+    },
+
+    -- Nag when Ironfur drops while you're tanking: the top Guardians keep a
+    -- stack up 97% of the fight, raid and M+ alike.
+    upkeep = {
+        { aura = 192081, name = "Ironfur", tanking = true },
+    },
+
     keyCooldown = {
         spellId = 102558,
         name = "Incarnation",

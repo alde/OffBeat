@@ -71,9 +71,12 @@ OffBeat:RegisterProfile({
     },
 
     -- Countdown to Incarnation: Method sends Fury of Elune right before it,
-    -- as do the top players most of the time.
+    -- as do the top players most of the time. Whirling Stars (every top
+    -- player) makes it 2 minutes with two charges. In combat the game hides
+    -- the cooldown and the countdown can't count charges, so it counts 2
+    -- minutes from your last cast: late when a charge is banked, never early.
     prep = {
-        spellId = 102560, name = "Incarnation", cooldown = 90, lead = 5,
+        spellId = 102560, name = "Incarnation", cooldown = 120, lead = 5,
         hint = "Moonfire and Sunfire up, Fury of Elune, then Incarnation and spend",
         checks = {
             { name = "Fury of Elune", ready = 202770, cooldown = 60 },

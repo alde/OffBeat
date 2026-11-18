@@ -67,9 +67,12 @@ OffBeat:RegisterProfile({
 
     -- Countdown to Incarnation: the top players send the trinket with it
     -- (85% raid, 90% M+) and Wild Guardian right after; Lunar Beam goes
-    -- with it about half the time in raid.
+    -- with it about half the time in raid. In combat the game hides the
+    -- cooldown, so it counts 3 minutes from your last cast: Ursoc's Guidance
+    -- (1s per 25 rage spent) brings it back sooner, ~110s for the top
+    -- players, so it can run late but never says ready early.
     prep = {
-        spellId = 102558, name = "Incarnation", cooldown = 120, lead = 5,
+        spellId = 102558, name = "Incarnation", cooldown = 180, lead = 5,
         hint = "Incarnation with trinket, Wild Guardian, then Thrash and Mangle on cooldown",
         checks = {
             { name = "Lunar Beam", ready = 204066, cooldown = 60 },
@@ -184,8 +187,10 @@ OffBeat:RegisterProfile({
     -- E and X go on the main bar and its Bear Form page (formBars), so they
     -- work out of form too: Mangle (most pressed in raid) on 1, Thrash 2, Moonfire 3
     -- (the M+ filler), Swipe 4 (the raid filler), Maul 5, Incarnation Q,
-    -- Lunar Beam G, Red Moon E (raid builds), Wild Guardian R, Stampeding
-    -- Roar X, Growl Shift-F (the taunt key on every tank).
+    -- Lunar Beam G, Wild Guardian R, Stampeding Roar X, Growl Shift-F (the
+    -- taunt key on every tank). Red Moon, the raid talent, takes over
+    -- Moonfire's button (21 of 360 top raiders ever cast plain Moonfire),
+    -- so it has no key of its own and E is free.
     -- Ironfur on ` (your active mitigation), Frenzied Regeneration on
     -- Shift-`, Barkskin Shift-1, Survival Instincts Shift-2. Interrupt
     -- Shift-E, Incapacitating Roar Shift-Q, Wild Charge F. One layout for
@@ -194,12 +199,11 @@ OffBeat:RegisterProfile({
     barLayout = {
         { slot = 1,   key = "1",       spellId = 33917,   note = "Mangle: on cooldown, at once on Gore" },
         { slot = 2,   key = "2",       spellId = 77758,   note = "Thrash: on cooldown, keep 3 stacks (more with Flashing Claws)" },
-        { slot = 3,   key = "3",       spellId = 8921,    note = "Moonfire: keep it up, the M+ filler (~14 a minute), on Galactic Guardian" },
+        { slot = 3,   key = "3",       spellId = 8921,    note = "Moonfire: keep it up, the M+ filler (~14 a minute), on Galactic Guardian; Red Moon takes this button in raid (~every 30s)" },
         { slot = 4,   key = "4",       spellId = 213771,  note = "Swipe: the raid filler (~5 a minute)" },
         { slot = 5,   key = "5",       spellId = 6807,    note = "Maul (Raze): spend rage under 60 when you don't need Ironfur" },
         { slot = 6,   key = "Q",       spellId = 102558,  note = "Incarnation: with trinket (~every 100s)" },
         { slot = 7,   key = "G",       spellId = 204066,  note = "Lunar Beam: on cooldown (~40s)" },
-        { slot = 8,   key = "E",       spellId = 1252871, note = "Red Moon: on cooldown in raid (~30s), Mangle extends it" },
         { slot = 67,  key = "R",       spellId = 1269658, note = "Wild Guardian: right after Incarnation" },
         { slot = 12,  key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
         { slot = 61,  key = "Shift-1", spellId = 22812,   note = "Barkskin: your planned defensive (~1 a minute)" },
@@ -263,11 +267,10 @@ OffBeat:RegisterProfile({
     keyLayout = {
         { spellId = 33917,   st = 1, aoe = 1, note = "Most pressed in raid" },
         { spellId = 77758,   st = 1, aoe = 1, note = "On cooldown" },
-        { spellId = 8921,    st = 1, aoe = 1, note = "M+ filler" },
+        { spellId = 8921,    st = 1, aoe = 1, note = "M+ filler; Red Moon in raid" },
         { spellId = 192081,  st = 1, aoe = 1, note = "Active mitigation" },
         { spellId = 213771,  st = 2, aoe = 2, note = "Raid filler" },
         { spellId = 6807,    st = 2, aoe = 2, alt = { 400254 }, note = "Rage spender" },
-        { spellId = 1252871, st = 2, aoe = 2, note = "Raid, every ~30s" },
         { spellId = 204066,  st = 2, aoe = 2, note = "Every ~40s" },
         { spellId = 22842,   st = 2, aoe = 2, note = "Self-heal" },
         { spellId = 106839,  st = 2, aoe = 2, note = "Interrupt" },

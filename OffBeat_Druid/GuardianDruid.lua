@@ -183,18 +183,18 @@ OffBeat:RegisterProfile({
             { 74.0, 76.7, 79.1 }, { 12.8, 13.6, 14.5 }, { 17.1, 17.6, 18.1 }, { 12.2, 13.5, 14.9 }, { 26.7, 28.0, 29.4 }, nil } },
     },
 
-    -- /ob bars: role for role on the keys your other tanks use. 1-5, Q, G,
-    -- E and X go on the main bar and its Bear Form page (formBars), so they
-    -- work out of form too: Mangle (most pressed in raid) on 1, Thrash 2, Moonfire 3
-    -- (the M+ filler), Swipe 4 (the raid filler), Maul 5, Incarnation Q,
-    -- Lunar Beam G, Wild Guardian R, Stampeding Roar X, Growl Shift-F (the
-    -- taunt key on every tank). Red Moon, the raid talent, takes over
-    -- Moonfire's button (21 of 360 top raiders ever cast plain Moonfire),
-    -- so it has no key of its own; Ironfur (your active mitigation) takes E.
-    -- Survival Instincts on `, Barkskin Shift-1, Frenzied Regeneration
-    -- Shift-2. Interrupt Shift-E, Incapacitating Roar Shift-Q,
-    -- Wild Charge F. One layout for raid and M+: the spells a build lacks
-    -- are skipped.
+    -- /ob bars: role for role on the keys your other tanks use. 1-5, G, E
+    -- and X go on the main bar and its Bear Form page (formBars), so they
+    -- work out of form too: Mangle (most pressed in raid) on 1, Thrash 2,
+    -- Moonfire 3 (the M+ filler), Swipe 4 (the raid filler), Maul 5, Lunar
+    -- Beam G, Ironfur E (your active mitigation, ~21-28 a minute), Wild
+    -- Guardian R, Stampeding Roar X, Growl Shift-F (the taunt key on every
+    -- tank). Red Moon, the raid talent, takes over Moonfire's button (21 of
+    -- 360 top raiders ever cast plain Moonfire), so it has no key of its
+    -- own. Survival Instincts on `, Barkskin Shift-1, Frenzied Regeneration
+    -- Shift-2, Incarnation Shift-3 (every ~100s). Interrupt Shift-E,
+    -- Incapacitating Roar Shift-Q, Wild Charge F. Q is free. One layout for
+    -- raid and M+: the spells a build lacks are skipped.
     formBars = { "bear" },
     barLayout = {
         { slot = 1,   key = "1",       spellId = 33917,   note = "Mangle: on cooldown, at once on Gore" },
@@ -202,12 +202,12 @@ OffBeat:RegisterProfile({
         { slot = 3,   key = "3",       spellId = 8921,    note = "Moonfire: keep it up, the M+ filler (~14 a minute), on Galactic Guardian; Red Moon takes this button in raid (~every 30s)" },
         { slot = 4,   key = "4",       spellId = 213771,  note = "Swipe: the raid filler (~5 a minute)" },
         { slot = 5,   key = "5",       spellId = 6807,    note = "Maul (Raze): spend rage under 60 when you don't need Ironfur" },
-        { slot = 6,   key = "Q",       spellId = 102558,  note = "Incarnation: with trinket (~every 100s)" },
         { slot = 7,   key = "G",       spellId = 204066,  note = "Lunar Beam: on cooldown (~40s)" },
         { slot = 8,   key = "E",       spellId = 192081,  note = "Ironfur: active mitigation (~21-28 a minute), keep a stack up against physical damage" },
         { slot = 67,  key = "R",       spellId = 1269658, note = "Wild Guardian: right after Incarnation" },
         { slot = 12,  key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
         { slot = 61,  key = "Shift-1", spellId = 22812,   note = "Barkskin: your planned defensive (~1 a minute)" },
+        { slot = 63,  key = "Shift-3", spellId = 102558,  note = "Incarnation: with trinket (~every 100s)" },
         { slot = 62,  key = "Shift-2", spellId = 22842,   note = "Frenzied Regeneration: just before a hit (~3 a minute in M+)" },
         { slot = 64,  key = "Shift-4", spellId = 132469,  note = "Typhoon: knock a pack back (M+)" },
         { slot = 65,  key = "Shift-5", macro = { name = "OB VortexG", spells = { 102793 }, cursor = true },

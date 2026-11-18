@@ -190,9 +190,9 @@ OffBeat:RegisterProfile({
     -- Lunar Beam G, Wild Guardian R, Stampeding Roar X, Growl Shift-F (the
     -- taunt key on every tank). Red Moon, the raid talent, takes over
     -- Moonfire's button (21 of 360 top raiders ever cast plain Moonfire),
-    -- so it has no key of its own; Frenzied Regeneration takes E.
-    -- Survival Instincts on `, Barkskin Shift-1, Ironfur Shift-2 (your
-    -- active mitigation). Interrupt Shift-E, Incapacitating Roar Shift-Q,
+    -- so it has no key of its own; Ironfur (your active mitigation) takes E.
+    -- Survival Instincts on `, Barkskin Shift-1, Frenzied Regeneration
+    -- Shift-2. Interrupt Shift-E, Incapacitating Roar Shift-Q,
     -- Wild Charge F. One layout for raid and M+: the spells a build lacks
     -- are skipped.
     formBars = { "bear" },
@@ -204,11 +204,11 @@ OffBeat:RegisterProfile({
         { slot = 5,   key = "5",       spellId = 6807,    note = "Maul (Raze): spend rage under 60 when you don't need Ironfur" },
         { slot = 6,   key = "Q",       spellId = 102558,  note = "Incarnation: with trinket (~every 100s)" },
         { slot = 7,   key = "G",       spellId = 204066,  note = "Lunar Beam: on cooldown (~40s)" },
-        { slot = 8,   key = "E",       spellId = 22842,   note = "Frenzied Regeneration: just before a hit (~3 a minute in M+)" },
+        { slot = 8,   key = "E",       spellId = 192081,  note = "Ironfur: active mitigation (~21-28 a minute), keep a stack up against physical damage" },
         { slot = 67,  key = "R",       spellId = 1269658, note = "Wild Guardian: right after Incarnation" },
         { slot = 12,  key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
         { slot = 61,  key = "Shift-1", spellId = 22812,   note = "Barkskin: your planned defensive (~1 a minute)" },
-        { slot = 62,  key = "Shift-2", spellId = 192081,  note = "Ironfur: active mitigation (~21-28 a minute), keep a stack up against physical damage" },
+        { slot = 62,  key = "Shift-2", spellId = 22842,   note = "Frenzied Regeneration: just before a hit (~3 a minute in M+)" },
         { slot = 64,  key = "Shift-4", spellId = 132469,  note = "Typhoon: knock a pack back (M+)" },
         { slot = 65,  key = "Shift-5", macro = { name = "OB VortexG", spells = { 102793 }, cursor = true },
           note = "Ursol's Vortex at your cursor: pull a pack in (M+)" },

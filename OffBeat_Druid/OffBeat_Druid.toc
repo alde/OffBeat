@@ -8,3 +8,4 @@
 BalanceDruid.lua
 FeralDruid.lua
 GuardianDruid.lua
+RestorationDruid.lua

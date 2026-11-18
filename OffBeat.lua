@@ -31,6 +31,7 @@ local FEATURE_MODULES = {
     movingCasts    = { "Moving" },
     prep           = { "Prep" },
     failNudges     = { "FailNudge" },
+    upkeep         = { "Upkeep" },
     rotationSheet  = { "Sheet" },
     powerInfusion  = { "PowerInfusion" },
 }

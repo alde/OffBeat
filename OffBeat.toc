@@ -47,6 +47,7 @@ Pet.lua
 Moving.lua
 Prep.lua
 FailNudge.lua
+Upkeep.lua
 BarLayout.lua
 PowerInfusion.lua
 Sheet.lua

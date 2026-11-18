@@ -251,6 +251,16 @@ Healer specs get neither idle cooldown alerts nor the moving nudge below while y
 
 A profile can list spells that are worth casting on the move (`movingCasts = { { spellId = 264178, name = "Demonbolt" } }`). When you've been moving for 1.5 seconds without casting and one of them is instant and usable right now (Demonbolt with a Demonic Core), OffBeat flashes "Moving: Demonbolt is instant", once per stretch of movement. Delay, sound and on/off are on your spec's Alerts tab.
 
+### Keep it up
+
+A profile with `upkeep` nags when a buff you should keep up drops:
+
+```lua
+upkeep = { { aura = 192081, name = "Ironfur", tanking = true } }
+```
+
+In combat the buff counts as up when the game shows it on you, else by its `castAuras` model (see below), which the profile has to have. Once it has been down for a second, "Ironfur down: E" flashes with your key for it and a sound plays, then again every 3 seconds until it's back. `tanking` keeps it quiet unless you're tanking something (an off-tank in raid isn't nagged); when the game won't say, it nags. On/off and the sound are on your spec's Alerts tab. Filled in for Guardian Druid: the top Guardians keep Ironfur up 97% of the fight.
+
 ### Failed presses
 
 A profile with `failNudges` says what to press instead when a press fails, e.g. Obliterate with no runes:
@@ -323,7 +333,7 @@ castAuras = {
 }
 ```
 
-Casting `cast` puts `aura` up for `duration` seconds (a recast while it's up adds to what's left, at most `max` from now); while it's up each `extend` spell adds `by` seconds. It still counts as up for `grace` seconds past the estimate, so a rough estimate can hide a mistake but not invent one. `/ob auradebug` shows what the game reports and what the estimate says.
+Casting `cast` puts `aura` up for `duration` seconds (a recast while it's up adds to what's left, at most `max` from now); while it's up each `extend` spell adds `by` seconds. It still counts as up for `grace` seconds past the estimate, so a rough estimate can hide a mistake but not invent one. `talents = { { spell = 393611, by = 2 } }` lengthens `duration` and `max` while you know that talent (Guardian's Ironfur with Ursoc's Endurance). `/ob auradebug` shows what the game reports and what the estimate says.
 
 ## Mistake types
 

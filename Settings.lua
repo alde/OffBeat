@@ -62,7 +62,7 @@ local TABS = {
     { key = "overview", label = "Overview", show = function() return true end },
     { key = "alerts",   label = "Alerts",   show = function(p)
         return p and (p.keyCooldown or p.prep or (p.mistakes and #p.mistakes > 0) or p.procTracking
-            or p.failNudges or p.movingCasts or p.pet or (p.idleCooldowns and #p.idleCooldowns > 0)
+            or p.failNudges or p.upkeep or p.movingCasts or p.pet or (p.idleCooldowns and #p.idleCooldowns > 0)
             or p.trackedBuffs) and true or false end },
     { key = "training", label = "Training", show = function(p) return p and p.windows ~= nil end },
     { key = "keys",     label = "Keys & Bars", show = function(p) return p and (p.keyLayout or p.barLayout) and true or false end },
@@ -204,6 +204,7 @@ tabBuilders.overview = function(L)
             add(profile.prep, "Countdown before " .. (profile.prep and profile.prep.name or "the cooldown"))
             add(profile.mistakes and #profile.mistakes > 0, (profile.mistakes and #profile.mistakes or 0) .. " mistake check(s)")
             add(profile.failNudges, "What to press when a press fails")
+            add(profile.upkeep, "Nag when a buff you keep up drops")
             add(profile.procTracking, "Wasted proc warnings")
             add(profile.idleCooldowns and #profile.idleCooldowns > 0, "Idle cooldown nag")
             add(profile.movingCasts, "Instant-while-moving nudge")
@@ -324,6 +325,16 @@ tabBuilders.alerts = function(L)
             if #racials > 0 then
                 y = SpecToggle(p, y, "Racial Cooldowns", ss, "trackRacials", rebuild)
             end
+            return y
+        end)
+    end
+
+    if profile.upkeep then
+        L:Card("Keep it up", function(p, y)
+            local names = {}
+            for _, u in ipairs(profile.upkeep) do names[#names + 1] = u.name or tostring(u.aura) end
+            y = SpecToggle(p, y, table.concat(names, ", ") .. " Down", ss, "upkeepNag")
+            y = SpecSound(p, y, "Sound", ss, "upkeepNagSound")
             return y
         end)
     end

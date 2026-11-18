@@ -97,6 +97,9 @@ function OffBeat:GetDefaults()
             movingNudgeSound = "map_ping",
             movingNudgeSoundCustomId = "",
             failNudge = true,            -- "No runes: ..." when a press fails (profiles with failNudges)
+            upkeepNag = true,            -- "Ironfur down" while tanking (profiles with upkeep)
+            upkeepNagSound = "raid_warning",
+            upkeepNagSoundCustomId = "",
             piAuto = true,               -- pick the Power Infusion target between pulls (Priests)
             prepEnabled = true,          -- countdown to the main cooldown with what to hold (profiles with prep)
             prepLead = nil,              -- seconds before; nil = the profile's lead

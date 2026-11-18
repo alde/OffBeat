@@ -85,7 +85,9 @@ C.AurasHidden = AurasHidden
 -- Casting `cast` puts the buff up for `duration` (a recast while it's up
 -- adds to what's left, up to `max`); while it's up each `extend` spell adds
 -- `by` seconds. `grace` is how far past the estimate it still counts as up,
--- so a rough estimate misses a mistake rather than invents one.
+-- so a rough estimate misses a mistake rather than invents one. `talents =
+-- { { spell = 393611, by = 2 } }` lengthens duration and max by `by` while
+-- you know `spell` (Ursoc's Endurance on Ironfur).
 local models = {}      -- aura id -> model
 local modelUntil = {}  -- aura id -> GetTime() the estimate runs out
 
@@ -98,13 +100,25 @@ function C.SetCastAuras(list)
     end
 end
 
+-- Seconds the model's talents add while you know them.
+local function TalentBonus(m)
+    local bonus = 0
+    for _, t in ipairs(m.talents or {}) do
+        local ok, known = pcall(IsPlayerSpell, t.spell)
+        if ok and not IsSecret(known) and known then bonus = bonus + (t.by or 0) end
+    end
+    return bonus
+end
+
 NoteModels = function(spellId, now)
     for aura, m in pairs(models) do
         local untilT = modelUntil[aura]
         local up = untilT and untilT > now
         if spellId == m.cast then
-            local base = up and (untilT + m.duration) or (now + m.duration)
-            modelUntil[aura] = math.min(base, now + (m.max or m.duration))
+            local bonus = TalentBonus(m)
+            local duration = m.duration + bonus
+            local base = up and (untilT + duration) or (now + duration)
+            modelUntil[aura] = math.min(base, now + (m.max or m.duration) + bonus)
         elseif up then
             for _, e in ipairs(m.extend or {}) do
                 if e.spell == spellId then modelUntil[aura] = untilT + (e.by or 0) end

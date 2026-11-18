@@ -14,7 +14,7 @@ local VALID_SECTIONS = {
     "trackedBuffs", "alerts", "castWarnings",
     "rotationSpells", "mistakes", "trackedAuras",
     "keyCooldown", "idleCooldowns", "procTracking",
-    "statPriority", "heroStatPriorities", "contentStatPriorities", "keyLayout", "windows", "benchmarks", "pet", "movingCasts", "barLayout", "rotationSheet", "simpleSheet", "prep", "failNudges", "castAuras", "powerInfusion",
+    "statPriority", "heroStatPriorities", "contentStatPriorities", "keyLayout", "windows", "benchmarks", "pet", "movingCasts", "barLayout", "rotationSheet", "simpleSheet", "prep", "failNudges", "castAuras", "powerInfusion", "upkeep",
 }
 
 
@@ -68,6 +68,23 @@ local function ValidateFormBars(formBars, used)
             if used[slot] and used[slot + offset] then
                 return false, "formBars: slot " .. (slot + offset) .. " is filled from slot " .. slot .. " and directly"
             end
+        end
+    end
+    return true
+end
+
+-- Buffs to keep up (Upkeep.lua): each needs a castAuras model, since the
+-- game hides your buffs in combat.
+local function ValidateUpkeep(upkeep, castAuras)
+    if type(upkeep) ~= "table" or #upkeep == 0 then return false, "upkeep must be a non-empty list" end
+    local modelled = {}
+    for _, m in ipairs(castAuras or {}) do modelled[m.aura] = true end
+    for i, u in ipairs(upkeep) do
+        if type(u) ~= "table" or type(u.aura) ~= "number" then
+            return false, "upkeep[" .. i .. "].aura must be a spell ID"
+        end
+        if not modelled[u.aura] then
+            return false, "upkeep[" .. i .. "]: aura " .. u.aura .. " needs a castAuras model"
         end
     end
     return true
@@ -250,6 +267,11 @@ function OffBeat:ValidateProfile(profile)
             used[e.slot] = u and "both" or (e.content or "both")
         end
         local ok, err = ValidateFormBars(profile.formBars, used)
+        if not ok then return false, err end
+    end
+
+    if profile.upkeep ~= nil then
+        local ok, err = ValidateUpkeep(profile.upkeep, profile.castAuras)
         if not ok then return false, err end
     end
 

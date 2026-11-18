@@ -239,8 +239,6 @@ OffBeat:RegisterProfile({
           note = "Incarnation (M+) or Berserk (raid): with Tiger's Fury and trinket" },
         { slot = 62, key = "Shift-2", macro = { name = "OB RegrowthF", spells = { 8936 }, mouseover = true },
           note = "Regrowth (mouseover): instant on Predatory Swiftness" },
-        { slot = 63, key = "Shift-3", macro = { name = "OB RemoveCorr", spells = { 2782 }, mouseover = true },
-          note = "Remove Corruption (mouseover): curse and poison" },
         { slot = 64, key = "Shift-4", spellId = 132469, note = "Typhoon: knock a pack back (M+)" },
         { slot = 65, key = "Shift-5", macro = { name = "OB Vortex", spells = { 102793 }, cursor = true },
           note = "Ursol's Vortex at your cursor: pull a pack in (M+)" },

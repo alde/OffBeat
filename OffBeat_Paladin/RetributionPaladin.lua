@@ -210,8 +210,6 @@ OffBeat:RegisterProfile({
         { slot = 66, key = "Shift-Q", spellId = 853,    note = "Hammer of Justice: stun" },
         { slot = 70, key = "F",       macro = { name = "OB Freedom", spells = { 1044 }, mouseover = true },
           note = "Blessing of Freedom (mouseover); Divine Steed stays on your Meta-Q" },
-        { slot = 12, key = "X",       macro = { name = "OB CleanseT", spells = { 213644 }, mouseover = true },
-          note = "Cleanse Toxins (mouseover): poisons and diseases" },
         { slot = 64, key = "Shift-4", macro = { name = "OB BoP", spells = { 1022 }, mouseover = true },
           note = "Blessing of Protection (mouseover): not on the tank" },
         { slot = 65, key = "Shift-5", macro = { name = "OB LoH", spells = { 633 }, mouseover = true },

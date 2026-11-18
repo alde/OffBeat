@@ -203,8 +203,6 @@ OffBeat:RegisterProfile({
         { slot = 65, key = "Shift-5", spellId = 370,    note = "Purge: an enemy buff (M+)" },
         { slot = 50, key = "Shift-E", spellId = 57994,  note = "Wind Shear: interrupt" },
         { slot = 66, key = "Shift-Q", spellId = 192058, note = "Capacitor Totem: stun (95% of top M+ runs)" },
-        { slot = 12, key = "X",       macro = { name = "OB CleanseSpirit", spells = { 51886 }, mouseover = true },
-          note = "Cleanse Spirit (mouseover): curses" },
         { slot = 70, key = "F",       spellId = 58875,  note = "Spirit Walk: movement, breaks roots" },
         { slot = 25, key = "F5",      spellId = 32182,  alt = { 2825 }, note = "Heroism / Bloodlust: out of the way on purpose" },
         { slot = 55, key = "`",       spellId = 108271, note = "Astral Shift: defensive" },

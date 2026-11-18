@@ -203,8 +203,6 @@ OffBeat:RegisterProfile({
         { slot = 65, key = "Shift-5", spellId = 116844, note = "Ring of Peace (93% of top M+ runs)" },
         { slot = 66, key = "Shift-Q", spellId = 119381, note = "Leg Sweep: stun a pack" },
         { slot = 50, key = "Shift-E", spellId = 116705, note = "Spear Hand Strike: interrupt" },
-        { slot = 12, key = "X",       macro = { name = "OB DetoxWW", spells = { 218164 }, mouseover = true },
-          note = "Detox (mouseover): poison and disease" },
         { slot = 70, key = "F",       spellId = 109132, note = "Roll: movement" },
         { slot = 71, key = "Shift-F", spellId = 116841, note = "Tiger's Lust: movement, breaks roots" },
         { slot = 55, key = "`",       spellId = 115203, note = "Fortifying Brew: defensive" },

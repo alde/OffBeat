@@ -157,7 +157,8 @@ OffBeat:RegisterProfile({
     -- layout covers raid and M+: Rejuvenation / Sunfire on 1, Regrowth /
     -- Wrath 2, Swiftmend / Starsurge 3, Wild Growth / Starfire 4, Lifebloom
     -- / Moonfire 5. Nature's Swiftness Q, Convoke G, Ironbark E, Innervate
-    -- R, Nature's Cure X, Tranquility Shift-1, Rebirth F5, Dash Meta-Q.
+    -- R, Tranquility Shift-1, Rebirth F5, Dash Meta-Q. Nature's Cure is
+    -- left to your unit frames' click casting.
     barLayout = {
         { slot = 1,  key = "1",       macro = { name = "OB Rejuv", spells = { 774, 93402 }, mouseover = true },
           note = "Rejuvenation (mouseover): most pressed, 5+ out for Abundance; Sunfire on an enemy target" },
@@ -174,8 +175,6 @@ OffBeat:RegisterProfile({
         { slot = 8,  key = "E",       macro = { name = "OB Ironbark", spells = { 102342 }, mouseover = true },
           note = "Ironbark (mouseover): the tank, or whoever is about to take a hit" },
         { slot = 67, key = "R",       spellId = 29166,  note = "Innervate: early and often in M+" },
-        { slot = 12, key = "X",       macro = { name = "OB NaturesCure", spells = { 88423 }, mouseover = true },
-          note = "Nature's Cure (mouseover): magic, curse and poison" },
         { slot = 61, key = "Shift-1", spellId = 740,    note = "Tranquility: ramp Rejuvenations first, before the big hit" },
         { slot = 62, key = "Shift-2", macro = { name = "OB VortexR", spells = { 102793 }, cursor = true },
           note = "Ursol's Vortex at your cursor (72% of top M+ runs)" },
@@ -246,7 +245,6 @@ OffBeat:RegisterProfile({
         { spellId = 33763,  st = 1, aoe = 2, note = "Always up" },
         { spellId = 132158, st = 2, aoe = 2, note = "About once a minute" },
         { spellId = 391528, st = 2, aoe = 2, note = "About once a minute" },
-        { spellId = 88423,  st = 2, aoe = 2, note = "Dispel" },
         { spellId = 102342, st = 3,          note = "External" },
         { spellId = 740,             aoe = 3, note = "Raid cooldown" },
         { spellId = 29166,  st = 3, aoe = 3, note = "Mana" },

@@ -203,8 +203,6 @@ OffBeat:RegisterProfile({
         { slot = 108, key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
         { slot = 61,  key = "Shift-1", spellId = 22812,   note = "Barkskin: your planned defensive (~1 a minute)" },
         { slot = 62,  key = "Shift-2", spellId = 61336,   note = "Survival Instincts: don't overlap it with Barkskin" },
-        { slot = 63,  key = "Shift-3", macro = { name = "OB RemoveCorrG", spells = { 2782 }, mouseover = true },
-          note = "Remove Corruption (mouseover): curse and poison (84% of top M+ runs)" },
         { slot = 64,  key = "Shift-4", spellId = 132469,  note = "Typhoon: knock a pack back (M+)" },
         { slot = 65,  key = "Shift-5", macro = { name = "OB VortexG", spells = { 102793 }, cursor = true },
           note = "Ursol's Vortex at your cursor: pull a pack in (M+)" },

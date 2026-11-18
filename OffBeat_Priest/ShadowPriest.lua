@@ -173,9 +173,10 @@ OffBeat:RegisterProfile({
     -- the button turns into Void Volley and is pressed ~7 times a minute;
     -- Halo on G (just before it), Tentacle Slam on E (AoE). The rest sits
     -- where Discipline keeps it: Power Infusion on Shift-2, Dispel Magic
-    -- Shift-5, Psychic Scream Shift-Q, Purify Disease X, Fade F, Angelic
+    -- Shift-5, Psychic Scream Shift-Q, Fade F, Angelic
     -- Feather Shift-F, Desperate Prayer `. Silence on Shift-E, Dispersion
-    -- on Shift-`, Mass Dispel out of the way on F5. One layout for raid
+    -- on Shift-`, Mass Dispel out of the way on F5. Purify Disease is left
+    -- to your unit frames' click casting. One layout for raid
     -- and M+.
     barLayout = {
         { slot = 1,  key = "1",       spellId = 335467, note = "Shadow Word: Madness: the spender, most pressed (~9 a minute)" },
@@ -197,8 +198,6 @@ OffBeat:RegisterProfile({
         { slot = 65, key = "Shift-5", spellId = 528,    note = "Dispel Magic: purge an enemy (M+)" },
         { slot = 66, key = "Shift-Q", spellId = 8122,   note = "Psychic Scream (M+)" },
         { slot = 50, key = "Shift-E", spellId = 15487,  note = "Silence: interrupt" },
-        { slot = 12, key = "X",       macro = { name = "OB PurifyDisease", spells = { 213634 }, mouseover = true },
-          note = "Purify Disease (mouseover)" },
         { slot = 70, key = "F",       spellId = 586,    note = "Fade: short defensive, ~1.3 a minute in top M+ runs" },
         { slot = 71, key = "Shift-F", spellId = 121536, note = "Angelic Feather: movement" },
         { slot = 25, key = "F5",      macro = { name = "OB MassDispel", spells = { 32375 }, cursor = true },

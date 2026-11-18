@@ -314,7 +314,6 @@ OffBeat:RegisterProfile({
         { spellId = 116680,  st = 2, aoe = 1, note = "On Renewing Mist" },
         { spellId = 115294,  st = 2, aoe = 2, note = "When there's time, not at 20 stacks" },
         { spellId = 115175,  st = 2, aoe = 2, note = "While moving" },
-        { spellId = 115450,  st = 2, aoe = 2, note = "Dispel" },
         { spellId = 107428,  st = 1, aoe = 1, note = "M+: on cooldown, ~16 a minute" },
         { spellId = 101546,           aoe = 1, note = "M+ packs, ~9 a minute" },
         { spellId = 100780,  st = 1, aoe = 2, note = "M+: ~7 a minute, builds Teachings" },

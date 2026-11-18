@@ -243,7 +243,8 @@ OffBeat:RegisterProfile({
     -- raiders press them: Echo and Emerald Blossom ~11 a minute, then
     -- Temporal Anomaly / Dream Breath / Merithra's ~4. The M+ extras take
     -- the Shift row: Disintegrate (the top M+ players' most pressed spell,
-    -- but never in raid without Energy Loop) and Cauterizing Flame. Fire
+    -- but never in raid without Energy Loop). Naturalize and Cauterizing
+    -- Flame are left to your unit frames' click casting. Fire
     -- Breath, Tip the Scales, Hover, Quell and the defensives sit where
     -- Augmentation has them.
     barLayout = {
@@ -263,8 +264,6 @@ OffBeat:RegisterProfile({
           note = "Verdant Embrace (mouseover): stabilize, Lifebind" },
         { slot = 67, key = "R",       macro = { name = "OB Reversion", spells = { 366155 }, mouseover = true },
           note = "Reversion (mouseover): Echo it first on the tank" },
-        { slot = 12, key = "X",       macro = { name = "OB Naturalize", spells = { 360823 }, mouseover = true },
-          note = "Naturalize (mouseover): dispel" },
         { slot = 61, key = "Shift-1", macro = { name = "OB TimeDil", spells = { 357170 }, mouseover = true },
           note = "Time Dilation (mouseover): tank before a big hit" },
         { slot = 62, key = "Shift-2", spellId = 370553, note = "Tip the Scales: on Fire Breath (Augmentation's spot)" },
@@ -276,8 +275,6 @@ OffBeat:RegisterProfile({
         { slot = 56, key = "Shift-`", spellId = 374348, note = "Renewing Blaze: defensive" },
         { slot = 65, key = "Shift-5", spellId = 356995,
           note = "Disintegrate: M+ when nobody needs healing (banks Merithra's Blessing); raid only with Energy Loop" },
-        { slot = 66, key = "Shift-Q", macro = { name = "OB Cauterize", spells = { 374251 }, mouseover = true },
-          note = "Cauterizing Flame (mouseover): bleeds, poisons, curses, diseases" },
     },
 
     keyLayoutLabels = { st = "Single", aoe = "Group", stLong = "Single Target", aoeLong = "Group Healing" },
@@ -294,7 +291,6 @@ OffBeat:RegisterProfile({
         { spellId = 360995,  st = 1, aoe = 2, note = "Stabilize; Lifebind" },
         { spellId = 361469,  st = 2, aoe = 2, note = "Filler, Essence Burst" },
         { spellId = 357208,  st = 2, aoe = 2, note = "On cooldown, mostly max rank" },
-        { spellId = 360823,  st = 2, aoe = 2, note = "Dispel" },
         { spellId = 357170,  st = 3,          note = "Tank before a big hit" },
         { spellId = 370553,  st = 3, aoe = 3, note = "On Fire Breath" },
         { spellId = 370537,           aoe = 3, note = "Store Dream Breath x2 + Temporal Anomaly" },

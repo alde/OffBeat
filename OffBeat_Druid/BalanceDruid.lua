@@ -191,8 +191,6 @@ OffBeat:RegisterProfile({
         { slot = 115, key = "G",       spellId = 1233272, note = "Lunar Eclipse: before you cap charges" },
         { slot = 116, key = "E",       spellId = 190984,  note = "Wrath: Keeper of the Grove's filler in Solar Eclipse" },
         { slot = 67,  key = "R",       spellId = 1233346, note = "Solar Eclipse: Keeper of the Grove, with Force of Nature" },
-        { slot = 120, key = "X",       macro = { name = "OB RemoveCorrB", spells = { 2782 }, mouseover = true },
-          note = "Remove Corruption (mouseover): curse and poison" },
         { slot = 61,  key = "Shift-1", spellId = 102560,  note = "Incarnation: after Fury of Elune, outside Eclipse" },
         { slot = 62,  key = "Shift-2", spellId = 205636,  note = "Force of Nature: Keeper of the Grove, with Incarnation or Eclipse" },
         { slot = 63,  key = "Shift-3", spellId = 132469,  note = "Typhoon: knock a pack back" },

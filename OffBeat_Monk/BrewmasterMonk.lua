@@ -185,8 +185,6 @@ OffBeat:RegisterProfile({
         { slot = 67, key = "R",       spellId = 322109, note = "Touch of Death: execute" },
         { slot = 61, key = "Shift-1", spellId = 115203, note = "Fortifying Brew: your planned defensive" },
         { slot = 62, key = "Shift-2", spellId = 322101, note = "Expel Harm: self-heal (95% of top M+ runs)" },
-        { slot = 63, key = "Shift-3", macro = { name = "OB DetoxBM", spells = { 218164 }, mouseover = true },
-          note = "Detox (mouseover): poison and disease" },
         { slot = 64, key = "Shift-4", spellId = 115078, note = "Paralysis (M+)" },
         { slot = 65, key = "Shift-5", spellId = 116844, note = "Ring of Peace (all top M+ runs)" },
         { slot = 66, key = "Shift-Q", spellId = 119381, note = "Leg Sweep: stun a pack" },

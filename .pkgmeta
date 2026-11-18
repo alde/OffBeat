@@ -54,6 +54,7 @@ move-folders:
   OffBeat/OffBeat_Warlock: OffBeat_Warlock
   OffBeat/OffBeat_Priest: OffBeat_Priest
   OffBeat/OffBeat_Warrior: OffBeat_Warrior
+  OffBeat/OffBeat_Druid: OffBeat_Druid
 
 ignore:
   - download_deps.sh

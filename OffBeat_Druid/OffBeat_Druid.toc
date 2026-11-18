@@ -1,0 +1,8 @@
+## Interface: 120105
+## Title: OffBeat - Druid
+## Version: 1.0.0
+## Notes: Druid spec profiles for OffBeat
+## Author: Rickard Dybeck
+## Dependencies: OffBeat
+
+FeralDruid.lua

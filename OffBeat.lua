@@ -519,6 +519,7 @@ function OffBeat:OnSlashCommand(input)
     elseif cmd == "bars" then
         local _, a, b = self:GetArgs(input, 3)
         a, b = a and a:lower(), b and b:lower()
+        if a == "clear" then return self:ClearBars(b) end
         local content = (a == "raid" or a == "mythic" or a == "m+" or a == "dungeon") and a or nil
         self:ShowBarLayout(a == "apply" or b == "apply", content)
     elseif cmd == "report" then
@@ -545,6 +546,7 @@ function OffBeat:OnSlashCommand(input)
         self:Print("  /ob training     — Toggle cooldown window coaching (this session)")
         self:Print("  /ob report       — Show the last training report")
         self:Print("  /ob bars         — Show this spec's bar layout (/ob bars [raid|mythic] apply to place it)")
+        self:Print("  /ob bars clear   — Empty whole action bars: /ob bars clear 1-3")
         self:Print("  /ob sheet        — Show/hide this spec's rotation cheat sheet")
         self:Print("  /ob sheet simple — Switch between the full and the short learning sheet")
         self:Print("  /ob gear         — Check your enchants and gems against top players")

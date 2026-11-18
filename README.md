@@ -87,7 +87,7 @@ Panels ignore the mouse while OffBeat is locked, so clicks and camera drags go t
 | `/ob test` | Inject test data |
 | `/ob training` | Toggle cooldown window coaching (stays on through /reload) |
 | `/ob report` | Show the training report (the session so far while training is on) |
-| `/ob bars` | Show this spec's bar layout; `/ob bars apply` puts the spells on your bars (out of combat); `/ob bars raid` / `mythic` for specs with both |
+| `/ob bars` | Show this spec's bar layout; `/ob bars apply` puts the spells on your bars (out of combat); `/ob bars raid` / `mythic` for specs with both; `/ob bars clear 1-3` empties whole bars (Edit Mode numbers, 1-8; bar 1 with its form pages) |
 | `/ob sheet` | Show or hide this spec's rotation cheat sheet |
 | `/ob gear` | Check your enchants and gems against what top players of your spec use |
 | `/ob pi` | Priests: who Power Infusion is pointed at; `/ob pi <name>` locks an assignment, `/ob pi auto` goes back to picking |

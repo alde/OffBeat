@@ -430,6 +430,67 @@ function OffBeat:ShowBarLayout(apply, contentArg)
     end
 end
 
+-- Action bars by their Edit Mode number, as slot ranges. Bar 1 includes
+-- its form pages (Druid forms, Stealth), since its keys press those in a
+-- form; its second page (13-24) is left alone.
+local MAX_BAR = 8
+local BAR_SLOTS = {
+    [1] = { { 1, 12 }, { 73, 120 } },
+    [2] = { { 61, 72 } },
+    [3] = { { 49, 60 } },
+    [4] = { { 25, 36 } },
+    [5] = { { 37, 48 } },
+    [6] = { { 145, 156 } },
+    [7] = { { 157, 168 } },
+    [8] = { { 169, 180 } },
+}
+
+--- "1-3", "2" or "1,3" -> set of bar numbers, or nil when it isn't one.
+local function ParseBars(arg)
+    if not arg then return nil end
+    local bars = {}
+    for part in arg:gmatch("[^,]+") do
+        local from, to = part:match("^%s*(%d+)%s*%-%s*(%d+)%s*$")
+        from = tonumber(from or part:match("^%s*(%d+)%s*$"))
+        to = tonumber(to) or from
+        if not from or from < 1 or to > MAX_BAR or from > to then return nil end
+        for bar = from, to do bars[bar] = true end
+    end
+    return next(bars) and bars or nil
+end
+
+--- Empty every slot of the given bars; returns how many held something.
+local function ClearBarSlots(bars)
+    local cleared = 0
+    for bar in pairs(bars) do
+        for _, range in ipairs(BAR_SLOTS[bar]) do
+            for slot = range[1], range[2] do
+                if HasAction(slot) then
+                    PickupAction(slot)
+                    ClearCursor()
+                    cleared = cleared + 1
+                end
+            end
+        end
+    end
+    return cleared
+end
+
+--- /ob bars clear <bars>: empty whole action bars, e.g. before /ob bars apply.
+function OffBeat:ClearBars(arg)
+    local bars = ParseBars(arg)
+    if not bars then
+        self:Print("Which bars? /ob bars clear 1-3 (or 2, or 1,3; bars 1-" .. MAX_BAR .. ").")
+        return
+    end
+    if InCombatLockdown() then
+        self:Print("Can't change action bars in combat.")
+        return
+    end
+    ClearCursor()
+    self:Print(string.format("Cleared %d buttons from bars %s.", ClearBarSlots(bars), arg))
+end
+
 -- Offer the layout when the one on your bars doesn't match the content:
 -- entering a raid, a key or a delve, /ob mode, or swapping talent loadouts
 -- outside instances (profiles with contentTalents: Mistweaver's Yu'lon raid

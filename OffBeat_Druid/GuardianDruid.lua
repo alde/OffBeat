@@ -191,8 +191,8 @@ OffBeat:RegisterProfile({
     -- taunt key on every tank). Red Moon, the raid talent, takes over
     -- Moonfire's button (21 of 360 top raiders ever cast plain Moonfire),
     -- so it has no key of its own; Frenzied Regeneration takes E.
-    -- Survival Instincts on `, Ironfur on Shift-` (your active mitigation),
-    -- Barkskin Shift-1. Interrupt Shift-E, Incapacitating Roar Shift-Q,
+    -- Survival Instincts on `, Barkskin Shift-1, Ironfur Shift-2 (your
+    -- active mitigation). Interrupt Shift-E, Incapacitating Roar Shift-Q,
     -- Wild Charge F. One layout for raid and M+: the spells a build lacks
     -- are skipped.
     formBars = { "bear" },
@@ -208,6 +208,7 @@ OffBeat:RegisterProfile({
         { slot = 67,  key = "R",       spellId = 1269658, note = "Wild Guardian: right after Incarnation" },
         { slot = 12,  key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
         { slot = 61,  key = "Shift-1", spellId = 22812,   note = "Barkskin: your planned defensive (~1 a minute)" },
+        { slot = 62,  key = "Shift-2", spellId = 192081,  note = "Ironfur: active mitigation (~21-28 a minute), keep a stack up against physical damage" },
         { slot = 64,  key = "Shift-4", spellId = 132469,  note = "Typhoon: knock a pack back (M+)" },
         { slot = 65,  key = "Shift-5", macro = { name = "OB VortexG", spells = { 102793 }, cursor = true },
           note = "Ursol's Vortex at your cursor: pull a pack in (M+)" },
@@ -216,7 +217,6 @@ OffBeat:RegisterProfile({
         { slot = 70,  key = "F",       spellId = 102401,  note = "Wild Charge: movement" },
         { slot = 71,  key = "Shift-F", spellId = 6795,    note = "Growl: taunt" },
         { slot = 55,  key = "`",       spellId = 61336,   note = "Survival Instincts: the big defensive, don't overlap it with Barkskin" },
-        { slot = 56,  key = "Shift-`", spellId = 192081,  note = "Ironfur: active mitigation (~21-28 a minute), keep a stack up against physical damage" },
         -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key).
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
         { slot = 25,  key = "F5",      macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },

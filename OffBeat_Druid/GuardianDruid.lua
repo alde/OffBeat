@@ -18,8 +18,8 @@ local OffBeat = _G.OffBeat
 -- in any other 35s), the top M+ tanks 15 Thrashes and 10 Mangles, dropping
 -- Moonfire.
 --
--- The bars go on the Bear Form bar (97-108), which is what the main bar's
--- keys press in Bear Form.
+-- The main bar's keys go on caster form and Bear Form alike (formBars),
+-- so they press the same spell in either.
 OffBeat:RegisterProfile({
     meta = {
         name = "Guardian Druid",
@@ -180,9 +180,9 @@ OffBeat:RegisterProfile({
             { 74.0, 76.7, 79.1 }, { 12.8, 13.6, 14.5 }, { 17.1, 17.6, 18.1 }, { 12.2, 13.5, 14.9 }, { 26.7, 28.0, 29.4 }, nil } },
     },
 
-    -- /ob bars: role for role on the keys your other tanks use, placed on
-    -- the Bear Form bar (97-108), since that's what 1-5, Q, G, E and X press
-    -- in Bear Form: Mangle (most pressed in raid) on 1, Thrash 2, Moonfire 3
+    -- /ob bars: role for role on the keys your other tanks use. 1-5, Q, G,
+    -- E and X go on the main bar and its Bear Form page (formBars), so they
+    -- work out of form too: Mangle (most pressed in raid) on 1, Thrash 2, Moonfire 3
     -- (the M+ filler), Swipe 4 (the raid filler), Maul 5, Incarnation Q,
     -- Lunar Beam G, Red Moon E (raid builds), Wild Guardian R, Stampeding
     -- Roar X, Growl Shift-F (the taunt key on every tank).
@@ -190,17 +190,18 @@ OffBeat:RegisterProfile({
     -- Shift-`, Barkskin Shift-1, Survival Instincts Shift-2. Interrupt
     -- Shift-E, Incapacitating Roar Shift-Q, Wild Charge F. One layout for
     -- raid and M+: the spells a build lacks are skipped.
+    formBars = { "bear" },
     barLayout = {
-        { slot = 97,  key = "1",       spellId = 33917,   note = "Mangle: on cooldown, at once on Gore" },
-        { slot = 98,  key = "2",       spellId = 77758,   note = "Thrash: on cooldown, keep 3 stacks (more with Flashing Claws)" },
-        { slot = 99,  key = "3",       spellId = 8921,    note = "Moonfire: keep it up, the M+ filler (~14 a minute), on Galactic Guardian" },
-        { slot = 100, key = "4",       spellId = 213771,  note = "Swipe: the raid filler (~5 a minute)" },
-        { slot = 101, key = "5",       spellId = 6807,    note = "Maul (Raze): spend rage under 60 when you don't need Ironfur" },
-        { slot = 102, key = "Q",       spellId = 102558,  note = "Incarnation: with trinket (~every 100s)" },
-        { slot = 103, key = "G",       spellId = 204066,  note = "Lunar Beam: on cooldown (~40s)" },
-        { slot = 104, key = "E",       spellId = 1252871, note = "Red Moon: on cooldown in raid (~30s), Mangle extends it" },
+        { slot = 1,   key = "1",       spellId = 33917,   note = "Mangle: on cooldown, at once on Gore" },
+        { slot = 2,   key = "2",       spellId = 77758,   note = "Thrash: on cooldown, keep 3 stacks (more with Flashing Claws)" },
+        { slot = 3,   key = "3",       spellId = 8921,    note = "Moonfire: keep it up, the M+ filler (~14 a minute), on Galactic Guardian" },
+        { slot = 4,   key = "4",       spellId = 213771,  note = "Swipe: the raid filler (~5 a minute)" },
+        { slot = 5,   key = "5",       spellId = 6807,    note = "Maul (Raze): spend rage under 60 when you don't need Ironfur" },
+        { slot = 6,   key = "Q",       spellId = 102558,  note = "Incarnation: with trinket (~every 100s)" },
+        { slot = 7,   key = "G",       spellId = 204066,  note = "Lunar Beam: on cooldown (~40s)" },
+        { slot = 8,   key = "E",       spellId = 1252871, note = "Red Moon: on cooldown in raid (~30s), Mangle extends it" },
         { slot = 67,  key = "R",       spellId = 1269658, note = "Wild Guardian: right after Incarnation" },
-        { slot = 108, key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
+        { slot = 12,  key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
         { slot = 61,  key = "Shift-1", spellId = 22812,   note = "Barkskin: your planned defensive (~1 a minute)" },
         { slot = 62,  key = "Shift-2", spellId = 61336,   note = "Survival Instincts: don't overlap it with Barkskin" },
         { slot = 64,  key = "Shift-4", spellId = 132469,  note = "Typhoon: knock a pack back (M+)" },
@@ -212,17 +213,15 @@ OffBeat:RegisterProfile({
         { slot = 71,  key = "Shift-F", spellId = 6795,    note = "Growl: taunt" },
         { slot = 55,  key = "`",       spellId = 192081,  note = "Ironfur: active mitigation, keep a stack up against physical damage" },
         { slot = 56,  key = "Shift-`", spellId = 22842,   note = "Frenzied Regeneration: just before a hit (~3 a minute in M+)" },
-        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key),
-        -- forms on Meta-1 to Meta-4 (bar 4, buttons 5-8: it doesn't change
-        -- with your form).
+        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key).
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
         { slot = 25,  key = "F5",      macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },
           note = "Rebirth (mouseover): combat res" },
-        { slot = 29,  key = "Meta-1",  spellId = 5487,   note = "Bear Form" },
-        { slot = 30,  key = "Meta-2",  spellId = 768,    note = "Cat Form" },
-        { slot = 31,  key = "Meta-3",  spellId = 24858,  note = "Moonkin Form" },
-        { slot = 32,  key = "Meta-4",  spellId = 783,    note = "Travel Form" },
     },
+
+    -- Forms: Meta-1 to Meta-4 on the stance bar's first four buttons, which
+    -- the game fills with Bear, Cat, Travel, then Moonkin Form.
+    stanceKeys = { "Meta-1", "Meta-2", "Meta-3", "Meta-4" },
 
     -- The movable cheat sheet (/ob sheet). Method 12.1.5, Elune's Chosen.
     rotationSheet = {

@@ -185,17 +185,15 @@ OffBeat:RegisterProfile({
         { slot = 71, key = "Shift-F", spellId = 106898, note = "Stampeding Roar: group speed" },
         { slot = 55, key = "`",       spellId = 22812,  note = "Barkskin: defensive" },
         { slot = 56, key = "Shift-`", spellId = 22842,  note = "Frenzied Regeneration: in Bear Form (98% of top M+ runs use it)" },
-        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key),
-        -- forms on Meta-1 to Meta-4 (bar 4, buttons 5-8: it doesn't change
-        -- with your form).
+        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key).
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
         { slot = 25,  key = "F5",      macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },
           note = "Rebirth (mouseover): combat res" },
-        { slot = 29,  key = "Meta-1",  spellId = 5487,   note = "Bear Form" },
-        { slot = 30,  key = "Meta-2",  spellId = 768,    note = "Cat Form" },
-        { slot = 31,  key = "Meta-3",  spellId = 24858,  note = "Moonkin Form" },
-        { slot = 32,  key = "Meta-4",  spellId = 783,    note = "Travel Form" },
     },
+
+    -- Forms: Meta-1 to Meta-4 on the stance bar's first four buttons, which
+    -- the game fills with Bear, Cat, Travel, then Moonkin Form.
+    stanceKeys = { "Meta-1", "Meta-2", "Meta-3", "Meta-4" },
 
     -- The movable cheat sheet (/ob sheet). Method 12.1.5, Wildstalker.
     rotationSheet = {

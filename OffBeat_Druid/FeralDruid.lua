@@ -18,8 +18,8 @@ local OffBeat = _G.OffBeat
 -- ~5 in any other 25s. Raid is Shred and Ferocious Bite (~17 and ~13 a
 -- minute); M+ is Shred, Swipe, Ferocious Bite / Ravage and Primal Wrath.
 --
--- The bars go on the Cat Form bar (73-84) and the Prowl bar (85-96), which
--- is what the main bar's keys press in those forms.
+-- The main bar's keys go on caster form, Cat Form and Prowl alike
+-- (formBars), so they press the same spell whichever you're in.
 OffBeat:RegisterProfile({
     meta = {
         name = "Feral Druid",
@@ -194,46 +194,36 @@ OffBeat:RegisterProfile({
             { 47.4, 48.9, 50.5 }, { 8.3, 9.7, 11.0 }, { 12.2, 13.3, 14.1 }, { 5.7, 6.4, 7.3 }, { 1.0, 1.2, 1.4 }, { 8.3, 10.0, 11.6 }, { 4.0, 4.5, 5.1 } } },
     },
 
-    -- /ob bars: on the keys the other melee specs use, placed on the Cat
-    -- Form bar (73-84), since that's what 1-5, Q, G, E and X press in Cat
-    -- Form. Shred (most pressed) on 1, Ferocious Bite on 2 (Ravage shows up
+    -- /ob bars: on the keys the other melee specs use. 1-5, Q, G, E and X
+    -- go on the main bar and its Cat Form and Prowl pages (formBars), so
+    -- they work in caster form (Fluid Form shifts you), in Cat Form and from
+    -- stealth (the opener's Tiger's Fury and Rake). Shred (most pressed) on 1, Ferocious Bite on 2 (Ravage shows up
     -- there), Rake 3, Rip 4, Tiger's Fury Q, Primal Wrath G, Feral Frenzy E
     -- (Frantic Frenzy). 5 and X differ: raid has Moonfire (Lunar
     -- Inspiration, ~5 a minute) on 5 and Swipe on X; M+ has Swipe (~9 a
-    -- minute) on 5 and Soothe on X. The same keys go on the Prowl bar
-    -- (85-96), so the opener's Tiger's Fury and Rake work from stealth.
+    -- minute) on 5 and Soothe on X.
     -- Convoke on R (raid builds), Berserk / Incarnation on Shift-1.
     -- Interrupt Shift-E, Incapacitating Roar Shift-Q, Wild Charge F.
+    formBars = { "cat", "prowl" },
     barLayout = {
-        -- Cat Form
-        { slot = 73, key = "1",       spellId = 5221,   note = "Shred: most pressed; Sudden Ambush goes here, not on Rake" },
-        { slot = 74, key = "2",       spellId = 22568,  note = "Ferocious Bite at 5 combo points, at once on Apex Predator's Craving; Ravage shows up here" },
-        { slot = 75, key = "3",       spellId = 1822,   note = "Rake: in pandemic, or to upgrade it with Tiger's Fury" },
-        { slot = 76, key = "4",       spellId = 1079,   note = "Rip at 5 combo points, in pandemic only" },
-        { slot = 77, key = "5",       content = "raid", spellId = 8921,
+        -- Main bar, Cat Form and Prowl
+        { slot = 1,  key = "1",       spellId = 5221,   note = "Shred: most pressed; Sudden Ambush goes here, not on Rake" },
+        { slot = 2,  key = "2",       spellId = 22568,  note = "Ferocious Bite at 5 combo points, at once on Apex Predator's Craving; Ravage shows up here" },
+        { slot = 3,  key = "3",       spellId = 1822,   note = "Rake: in pandemic, or to upgrade it with Tiger's Fury" },
+        { slot = 4,  key = "4",       spellId = 1079,   note = "Rip at 5 combo points, in pandemic only" },
+        { slot = 5,  key = "5",       content = "raid", spellId = 8921,
           note = "Moonfire (Lunar Inspiration): keep it up, ~5 a minute" },
-        { slot = 77, key = "5",       content = "dungeon", spellId = 106785,
+        { slot = 5,  key = "5",       content = "dungeon", spellId = 106785,
           note = "Swipe: AoE builder, on Clearcasting and in Berserk (~9 a minute)" },
-        { slot = 78, key = "Q",       spellId = 5217,   note = "Tiger's Fury: on cooldown (~30s)" },
-        { slot = 79, key = "G",       spellId = 285381, note = "Primal Wrath: Rip on every target, 2+ targets" },
-        { slot = 80, key = "E",       spellId = 274837, note = "Feral Frenzy (Frantic Frenzy): on cooldown, half the time with Tiger's Fury" },
-        { slot = 84, key = "X",       content = "raid", spellId = 106785,
+        { slot = 6,  key = "Q",       spellId = 5217,   note = "Tiger's Fury: on cooldown (~30s)" },
+        { slot = 7,  key = "G",       spellId = 285381, note = "Primal Wrath: Rip on every target, 2+ targets" },
+        { slot = 8,  key = "E",       spellId = 274837, note = "Feral Frenzy (Frantic Frenzy): on cooldown, half the time with Tiger's Fury" },
+        { slot = 12, key = "X",       content = "raid", spellId = 106785,
           note = "Swipe: on cleave bosses" },
-        { slot = 84, key = "X",       content = "dungeon", spellId = 2908,
+        { slot = 12, key = "X",       content = "dungeon", spellId = 2908,
           note = "Soothe: enrage (75% of top M+ runs)" },
 
-        -- Prowl: the same keys
-        { slot = 85, key = "1",       spellId = 5221,   note = "Shred (from Prowl)" },
-        { slot = 86, key = "2",       spellId = 22568,  note = "Ferocious Bite (from Prowl)" },
-        { slot = 87, key = "3",       spellId = 1822,   note = "Rake from Prowl: stuns, Pouncing Strikes" },
-        { slot = 88, key = "4",       spellId = 1079,   note = "Rip (from Prowl)" },
-        { slot = 89, key = "5",       content = "raid", spellId = 8921, note = "Moonfire (from Prowl)" },
-        { slot = 89, key = "5",       content = "dungeon", spellId = 106785, note = "Swipe (from Prowl): AoE opener" },
-        { slot = 90, key = "Q",       spellId = 5217,   note = "Tiger's Fury before the pull (single target)" },
-        { slot = 91, key = "G",       spellId = 285381, note = "Primal Wrath (from Prowl)" },
-        { slot = 92, key = "E",       spellId = 274837, note = "Feral Frenzy (from Prowl)" },
-
-        -- Every form
+        -- Bars that don't change with your form
         { slot = 67, key = "R",       spellId = 391528, note = "Convoke the Spirits: inside Berserk, Tiger's Fury up, Rip won't drop (raid)" },
         { slot = 61, key = "Shift-1", spellId = 102543, alt = { 106951 },
           note = "Incarnation (M+) or Berserk (raid): with Tiger's Fury and trinket" },
@@ -248,17 +238,15 @@ OffBeat:RegisterProfile({
         { slot = 71, key = "Shift-F", spellId = 106898, note = "Stampeding Roar: group speed" },
         { slot = 55, key = "`",       spellId = 22812,  note = "Barkskin: your planned defensive (~1 a minute)" },
         { slot = 56, key = "Shift-`", spellId = 61336,  note = "Survival Instincts: the big one" },
-        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key),
-        -- forms on Meta-1 to Meta-4 (bar 4, buttons 5-8: it doesn't change
-        -- with your form).
+        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key).
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
         { slot = 25,  key = "F5",      macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },
           note = "Rebirth (mouseover): combat res" },
-        { slot = 29,  key = "Meta-1",  spellId = 5487,   note = "Bear Form" },
-        { slot = 30,  key = "Meta-2",  spellId = 768,    note = "Cat Form" },
-        { slot = 31,  key = "Meta-3",  spellId = 24858,  note = "Moonkin Form" },
-        { slot = 32,  key = "Meta-4",  spellId = 783,    note = "Travel Form" },
     },
+
+    -- Forms: Meta-1 to Meta-4 on the stance bar's first four buttons, which
+    -- the game fills with Bear, Cat, Travel, then Moonkin Form.
+    stanceKeys = { "Meta-1", "Meta-2", "Meta-3", "Meta-4" },
 
     -- The movable cheat sheet (/ob sheet). Method 12.1.5: Wildstalker
     -- (raid) when you know Convoke, Druid of the Claw (M+) otherwise.

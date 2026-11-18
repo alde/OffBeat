@@ -17,8 +17,8 @@ local OffBeat = _G.OffBeat
 -- Incarnation lasts 20s; in it the top players fit 9 Starsurges and
 -- Starfalls, against ~6 in any other 20s.
 --
--- The bars go on the Moonkin Form bar (109-120), which is what the main
--- bar's keys press in Moonkin Form.
+-- The main bar's keys go on caster form and Moonkin Form alike
+-- (formBars), so they press the same spell in either.
 OffBeat:RegisterProfile({
     meta = {
         name = "Balance Druid",
@@ -174,22 +174,23 @@ OffBeat:RegisterProfile({
             { 45.9, 47.4, 49.0 }, { 15.4, 16.8, 17.8 }, { 7.1, 8.1, 9.8 }, { 8.2, 9.2, 10.2 }, { 4.2, 4.8, 5.5 }, { 3.0, 3.4, 4.0 }, { 2.1, 2.3, 2.4 } } },
     },
 
-    -- /ob bars: on the keys the other casters use, placed on the Moonkin
-    -- Form bar (109-120), since that's what 1-5, Q, G, E and X press in
-    -- Moonkin Form. Starfire (most pressed) on 1, Starsurge 2, Starfall 3,
+    -- /ob bars: on the keys the other casters use. 1-5, Q, G, E and X go on
+    -- the main bar and its Moonkin Form page (formBars), so they work out of
+    -- form too. Starfire (most pressed) on 1, Starsurge 2, Starfall 3,
     -- Moonfire 4, Sunfire 5, Fury of Elune Q, Lunar Eclipse G, Wrath E
     -- (Keeper of the Grove's filler), Solar Eclipse R, Incarnation Shift-1,
     -- Force of Nature Shift-2 (Keeper). Solar Beam Shift-E, Barkskin `.
     -- One layout for raid and M+.
+    formBars = { "moonkin" },
     barLayout = {
-        { slot = 109, key = "1",       spellId = 194153,  note = "Starfire: most pressed (~17 a minute), Astral Power" },
-        { slot = 110, key = "2",       spellId = 78674,   note = "Starsurge: spender on one target, and on the move" },
-        { slot = 111, key = "3",       spellId = 191034,  note = "Starfall: spender on 2+ targets, and every Starweaver / Touch the Cosmos" },
-        { slot = 112, key = "4",       spellId = 8921,    note = "Moonfire: every target, refresh in pandemic" },
-        { slot = 113, key = "5",       spellId = 93402,   note = "Sunfire: keep it up, refresh in pandemic" },
-        { slot = 114, key = "Q",       spellId = 202770,  note = "Fury of Elune: on cooldown (~25s), with Incarnation" },
-        { slot = 115, key = "G",       spellId = 1233272, note = "Lunar Eclipse: before you cap charges" },
-        { slot = 116, key = "E",       spellId = 190984,  note = "Wrath: Keeper of the Grove's filler in Solar Eclipse" },
+        { slot = 1,   key = "1",       spellId = 194153,  note = "Starfire: most pressed (~17 a minute), Astral Power" },
+        { slot = 2,   key = "2",       spellId = 78674,   note = "Starsurge: spender on one target, and on the move" },
+        { slot = 3,   key = "3",       spellId = 191034,  note = "Starfall: spender on 2+ targets, and every Starweaver / Touch the Cosmos" },
+        { slot = 4,   key = "4",       spellId = 8921,    note = "Moonfire: every target, refresh in pandemic" },
+        { slot = 5,   key = "5",       spellId = 93402,   note = "Sunfire: keep it up, refresh in pandemic" },
+        { slot = 6,   key = "Q",       spellId = 202770,  note = "Fury of Elune: on cooldown (~25s), with Incarnation" },
+        { slot = 7,   key = "G",       spellId = 1233272, note = "Lunar Eclipse: before you cap charges" },
+        { slot = 8,   key = "E",       spellId = 190984,  note = "Wrath: Keeper of the Grove's filler in Solar Eclipse" },
         { slot = 67,  key = "R",       spellId = 1233346, note = "Solar Eclipse: Keeper of the Grove, with Force of Nature" },
         { slot = 61,  key = "Shift-1", spellId = 102560,  note = "Incarnation: after Fury of Elune, outside Eclipse" },
         { slot = 62,  key = "Shift-2", spellId = 205636,  note = "Force of Nature: Keeper of the Grove, with Incarnation or Eclipse" },
@@ -203,17 +204,15 @@ OffBeat:RegisterProfile({
         { slot = 71,  key = "Shift-F", spellId = 106898,  note = "Stampeding Roar: group speed (shifts you to Bear Form)" },
         { slot = 55,  key = "`",       spellId = 22812,   note = "Barkskin: your defensive, before the damage" },
         { slot = 56,  key = "Shift-`", spellId = 22842,   note = "Frenzied Regeneration: in Bear Form, the big defensive; costs you your damage" },
-        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key),
-        -- forms on Meta-1 to Meta-4 (bar 4, buttons 5-8: it doesn't change
-        -- with your form).
+        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key).
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
         { slot = 25,  key = "F5",      macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },
           note = "Rebirth (mouseover): combat res" },
-        { slot = 29,  key = "Meta-1",  spellId = 5487,   note = "Bear Form" },
-        { slot = 30,  key = "Meta-2",  spellId = 768,    note = "Cat Form" },
-        { slot = 31,  key = "Meta-3",  spellId = 24858,  note = "Moonkin Form" },
-        { slot = 32,  key = "Meta-4",  spellId = 783,    note = "Travel Form" },
     },
+
+    -- Forms: Meta-1 to Meta-4 on the stance bar's first four buttons, which
+    -- the game fills with Bear, Cat, Travel, then Moonkin Form.
+    stanceKeys = { "Meta-1", "Meta-2", "Meta-3", "Meta-4" },
 
     -- The movable cheat sheet (/ob sheet). Method 12.1.5: Keeper of the
     -- Grove when you know Force of Nature, Elune's Chosen (what the top

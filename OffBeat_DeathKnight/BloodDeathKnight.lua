@@ -154,7 +154,7 @@ OffBeat:RegisterProfile({
     -- use (binds are account-wide): Death Strike on 1, Blood Boil on 2,
     -- Heart Strike on 3 (it becomes Vampiric Strike), Marrowrend on 4,
     -- Death's Caress on 5, Dancing Rune Weapon on Q, Reaper's Mark on G,
-    -- Death and Decay on E, Vampiric Blood on Shift-1, Dark Command on X.
+    -- Death and Decay on E, Vampiric Blood on Shift-1, Dark Command on Shift-F.
     -- Interrupt Shift-E, Gorefiend's Grasp Shift-Q, defensives on ` /
     -- Shift-`, Death's Advance on F, Raise Ally on F5. One layout for raid
     -- and M+.
@@ -169,7 +169,7 @@ OffBeat:RegisterProfile({
         { slot = 8,  key = "E",       spellId = 43265,  note = "Death and Decay: keep it down (~every 13s)" },
         { slot = 61, key = "Shift-1", spellId = 55233,  note = "Vampiric Blood: your planned defensive" },
         { slot = 67, key = "R",       spellId = 46585,  note = "Raise Dead: with DRW" },
-        { slot = 12, key = "X",       spellId = 56222,  note = "Dark Command: taunt" },
+        { slot = 71, key = "Shift-F", spellId = 56222,  note = "Dark Command: taunt" },
         { slot = 62, key = "Shift-2", spellId = 51052,  note = "Anti-Magic Zone: group magic damage" },
         { slot = 63, key = "Shift-3", spellId = 49576,  note = "Death Grip: careful, it taunts" },
         { slot = 64, key = "Shift-4", spellId = 207167, note = "Blinding Sleet (M+)" },

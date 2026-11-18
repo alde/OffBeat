@@ -184,7 +184,8 @@ OffBeat:RegisterProfile({
     -- the Bear Form bar (97-108), since that's what 1-5, Q, G, E and X press
     -- in Bear Form: Mangle (most pressed in raid) on 1, Thrash 2, Moonfire 3
     -- (the M+ filler), Swipe 4 (the raid filler), Maul 5, Incarnation Q,
-    -- Lunar Beam G, Red Moon E (raid builds), Wild Guardian R, Growl X.
+    -- Lunar Beam G, Red Moon E (raid builds), Wild Guardian R, Stampeding
+    -- Roar X, Growl Shift-F (the taunt key on every tank).
     -- Ironfur on ` (your active mitigation), Frenzied Regeneration on
     -- Shift-`, Barkskin Shift-1, Survival Instincts Shift-2. Interrupt
     -- Shift-E, Incapacitating Roar Shift-Q, Wild Charge F. One layout for
@@ -199,7 +200,7 @@ OffBeat:RegisterProfile({
         { slot = 103, key = "G",       spellId = 204066,  note = "Lunar Beam: on cooldown (~40s)" },
         { slot = 104, key = "E",       spellId = 1252871, note = "Red Moon: on cooldown in raid (~30s), Mangle extends it" },
         { slot = 67,  key = "R",       spellId = 1269658, note = "Wild Guardian: right after Incarnation" },
-        { slot = 108, key = "X",       spellId = 6795,    note = "Growl: taunt" },
+        { slot = 108, key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
         { slot = 61,  key = "Shift-1", spellId = 22812,   note = "Barkskin: your planned defensive (~1 a minute)" },
         { slot = 62,  key = "Shift-2", spellId = 61336,   note = "Survival Instincts: don't overlap it with Barkskin" },
         { slot = 63,  key = "Shift-3", macro = { name = "OB RemoveCorrG", spells = { 2782 }, mouseover = true },
@@ -210,7 +211,7 @@ OffBeat:RegisterProfile({
         { slot = 66,  key = "Shift-Q", spellId = 99,      note = "Incapacitating Roar: stop a pack (95% of top M+ runs)" },
         { slot = 50,  key = "Shift-E", spellId = 106839,  note = "Skull Bash: interrupt" },
         { slot = 70,  key = "F",       spellId = 102401,  note = "Wild Charge: movement" },
-        { slot = 71,  key = "Shift-F", spellId = 106898,  note = "Stampeding Roar: group speed" },
+        { slot = 71,  key = "Shift-F", spellId = 6795,    note = "Growl: taunt" },
         { slot = 55,  key = "`",       spellId = 192081,  note = "Ironfur: active mitigation, keep a stack up against physical damage" },
         { slot = 56,  key = "Shift-`", spellId = 22842,   note = "Frenzied Regeneration: just before a hit (~3 a minute in M+)" },
     },

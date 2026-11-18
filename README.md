@@ -259,7 +259,7 @@ A profile with `upkeep` nags when a buff you should keep up drops:
 upkeep = { { aura = 192081, name = "Ironfur", tanking = true } }
 ```
 
-In combat the buff counts as up when the game shows it on you, else by its `castAuras` model (see below), which the profile has to have. Once it has been down for a second, "Ironfur down: E" flashes with your key for it and a sound plays, then again every 3 seconds until it's back. `tanking` keeps it quiet unless you're tanking something (an off-tank in raid isn't nagged); when the game won't say, it nags. On/off and the sound are on your spec's Alerts tab. Filled in for Guardian Druid: the top Guardians keep Ironfur up 97% of the fight.
+In combat the buff counts as up when the game shows it on you, else by its `castAuras` model (see below), which the profile has to have. Once it has been down for a second, "Ironfur down: E" flashes with your key for it and a sound plays, then again every 3 seconds until it's back. It only nags in a raid or a running Mythic+ key, so questing, dummies and normal dungeons stay quiet. `tanking` keeps it quiet unless you're tanking something (an off-tank in raid isn't nagged); when the game won't say, it nags. On/off and the sound are on your spec's Alerts tab. Filled in for Guardian Druid: the top Guardians keep Ironfur up 97% of the fight.
 
 ### Failed presses
 

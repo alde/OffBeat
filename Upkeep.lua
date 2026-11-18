@@ -11,7 +11,8 @@ local Upkeep = OffBeat:NewModule("Upkeep", "AceEvent-3.0")
 -- moment, "Ironfur down: E" flashes (with your key for it) and a sound
 -- plays, then again every few seconds until it's back. `tanking` keeps it
 -- quiet unless you're tanking something, so an off-tank isn't nagged; when
--- the game won't say, it nags.
+-- the game won't say, it nags. It only nags in a raid or a running
+-- Mythic+ key: questing, dummies and normal dungeons stay quiet.
 
 local TICK = 0.25
 local AFTER = 1          -- seconds down before the first nag
@@ -26,6 +27,11 @@ local function BuffUp(aura)
     local auras = OffBeat:GetModule("Auras", true)
     if auras and auras:IsEnabled() and auras:IsActive(aura) then return true end
     return OffBeat.Conditions.CastAuraUp(aura)
+end
+
+--- Somewhere a dropped buff matters: a raid or a running key.
+local function InContent()
+    return OffBeat:InRaidInstance() or OffBeat:KeystoneActive()
 end
 
 --- Tanking something, or the game won't say.
@@ -61,7 +67,7 @@ function Upkeep:PLAYER_REGEN_ENABLED()
 end
 
 function Upkeep:Tick()
-    if not OffBeat:GetSpecOr("upkeepNag") then return end
+    if not OffBeat:GetSpecOr("upkeepNag") or not InContent() then return end
     local now = GetTime()
     for _, u in ipairs(OffBeat.activeProfile and OffBeat.activeProfile.upkeep or {}) do
         self:Check(u, now)

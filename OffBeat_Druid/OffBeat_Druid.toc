@@ -6,3 +6,4 @@
 ## Dependencies: OffBeat
 
 FeralDruid.lua
+GuardianDruid.lua

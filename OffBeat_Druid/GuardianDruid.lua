@@ -190,11 +190,11 @@ OffBeat:RegisterProfile({
     -- Lunar Beam G, Wild Guardian R, Stampeding Roar X, Growl Shift-F (the
     -- taunt key on every tank). Red Moon, the raid talent, takes over
     -- Moonfire's button (21 of 360 top raiders ever cast plain Moonfire),
-    -- so it has no key of its own and E is free.
-    -- Ironfur on ` (your active mitigation), Frenzied Regeneration on
-    -- Shift-`, Barkskin Shift-1, Survival Instincts Shift-2. Interrupt
-    -- Shift-E, Incapacitating Roar Shift-Q, Wild Charge F. One layout for
-    -- raid and M+: the spells a build lacks are skipped.
+    -- so it has no key of its own; Frenzied Regeneration takes E.
+    -- Ironfur on ` (your active mitigation), Barkskin Shift-1, Survival
+    -- Instincts Shift-2. Interrupt Shift-E, Incapacitating Roar Shift-Q,
+    -- Wild Charge F. One layout for raid and M+: the spells a build lacks
+    -- are skipped.
     formBars = { "bear" },
     barLayout = {
         { slot = 1,   key = "1",       spellId = 33917,   note = "Mangle: on cooldown, at once on Gore" },
@@ -204,6 +204,7 @@ OffBeat:RegisterProfile({
         { slot = 5,   key = "5",       spellId = 6807,    note = "Maul (Raze): spend rage under 60 when you don't need Ironfur" },
         { slot = 6,   key = "Q",       spellId = 102558,  note = "Incarnation: with trinket (~every 100s)" },
         { slot = 7,   key = "G",       spellId = 204066,  note = "Lunar Beam: on cooldown (~40s)" },
+        { slot = 8,   key = "E",       spellId = 22842,   note = "Frenzied Regeneration: just before a hit (~3 a minute in M+)" },
         { slot = 67,  key = "R",       spellId = 1269658, note = "Wild Guardian: right after Incarnation" },
         { slot = 12,  key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
         { slot = 61,  key = "Shift-1", spellId = 22812,   note = "Barkskin: your planned defensive (~1 a minute)" },
@@ -216,7 +217,6 @@ OffBeat:RegisterProfile({
         { slot = 70,  key = "F",       spellId = 102401,  note = "Wild Charge: movement" },
         { slot = 71,  key = "Shift-F", spellId = 6795,    note = "Growl: taunt" },
         { slot = 55,  key = "`",       spellId = 192081,  note = "Ironfur: active mitigation, keep a stack up against physical damage" },
-        { slot = 56,  key = "Shift-`", spellId = 22842,   note = "Frenzied Regeneration: just before a hit (~3 a minute in M+)" },
         -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key).
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
         { slot = 25,  key = "F5",      macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },

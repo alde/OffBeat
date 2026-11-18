@@ -51,7 +51,8 @@ local OffBeat = _G.OffBeat
 -- Slots are Blizzard's: 1-12 main bar, 61-72 bottom left, 49-60 bottom right,
 -- 25-36 right, 37-48 left, 145-180 bars 5-7, and the main bar's form pages
 -- (Druids: Cat Form 73-84, Prowl 85-96, Bear Form 97-108, Moonkin Form
--- 109-120). `key` is only shown in the plan.
+-- 109-120; formBars puts main bar entries there too). `key` is only shown
+-- in the plan.
 -- /ob bars shows the plan, /ob bars apply places it (out of combat). What was
 -- in those slots is replaced; other slots are left alone. Spells you don't
 -- know are skipped.
@@ -277,6 +278,37 @@ local function RacialEntry(layout)
     return nil
 end
 
+-- A profile's formBars ({ "bear" }, { "cat", "prowl" }) put its main bar
+-- entries on those form pages too, so a key casts the same spell in caster
+-- form and in the form. Other bars don't page and are left as they are.
+local MAIN_BAR_LAST = 12
+
+--- The slots an entry goes in: its own, and the same button on each of the
+--- profile's form pages when it's on the main bar.
+local function EntrySlots(e)
+    local slots = { e.slot }
+    local forms = OffBeat.activeProfile and OffBeat.activeProfile.formBars
+    if forms and e.slot <= MAIN_BAR_LAST then
+        for _, form in ipairs(forms) do slots[#slots + 1] = e.slot + OffBeat.FORM_PAGES[form] end
+    end
+    return slots
+end
+
+--- Put what pickup() puts on the cursor in each of the entry's slots;
+--- false when pickup() can't.
+local function PlaceOnSlots(e, pickup)
+    for _, slot in ipairs(EntrySlots(e)) do
+        ClearCursor()
+        if not pickup() then
+            ClearCursor()
+            return false
+        end
+        PlaceAction(slot)
+        ClearCursor() -- drops whatever was in the slot before
+    end
+    return true
+end
+
 local function Entries(layout, content)
     local out = {}
     for _, e in ipairs(layout) do
@@ -382,14 +414,11 @@ function OffBeat:ShowBarLayout(apply, contentArg)
             if not apply then self:Print(string.format("  %-8s %s |cff888888(not known, skipped)|r",
                 e.key or ("slot " .. e.slot), SpellName(e.macro.spells[1]))) end
         elseif apply then
-            ClearCursor()
-            if PickupLayoutMacro(e.macro) then
-                PlaceAction(e.slot)
+            if PlaceOnSlots(e, function() return PickupLayoutMacro(e.macro) end) then
                 placed = placed + 1
             else
                 skipped[#skipped + 1] = e.macro.name .. " (no free macro slot)"
             end
-            ClearCursor()
         else
             self:Print(string.format("  |cffffd100%-10s|r %s", e.key or ("slot " .. e.slot),
                 e.note and (e.note .. " |cff888888(" .. MacroLabel(e.macro) .. ")|r") or MacroLabel(e.macro)))
@@ -404,15 +433,12 @@ function OffBeat:ShowBarLayout(apply, contentArg)
             skipped[#skipped + 1] = name
             if not apply then self:Print(string.format("  %-8s %s |cff888888(not known, skipped)|r", e.key or ("slot " .. e.slot), name)) end
         elseif apply then
-            ClearCursor()
-            PickupLayoutSpell(id)
-            if GetCursorInfo() == "spell" then
-                PlaceAction(e.slot)
+            local function pickup() PickupLayoutSpell(id); return GetCursorInfo() == "spell" end
+            if PlaceOnSlots(e, pickup) then
                 placed = placed + 1
             else
                 skipped[#skipped + 1] = name
             end
-            ClearCursor() -- drops whatever was in the slot before
         else
             self:Print(string.format("  |cffffd100%-10s|r %s", e.key or ("slot " .. e.slot), e.note or name))
         end
@@ -422,12 +448,41 @@ function OffBeat:ShowBarLayout(apply, contentArg)
     if apply then
         local ss = SpecSettings()
         if ss and content then ss.barLayoutContent = content end
-        self:Print(string.format("Placed %d spells on your bars%s.%s", placed, label,
+        local bound = self:ShowStanceKeys(true)
+        self:Print(string.format("Placed %d spells on your bars%s.%s%s", placed, label,
+            bound > 0 and (" Bound " .. bound .. " stance bar keys.") or "",
             #skipped > 0 and (" Skipped: " .. table.concat(skipped, ", ") .. ".") or ""))
     else
+        local forms = self.activeProfile.formBars
+        if forms then self:Print("  Main bar keys also go on your " .. table.concat(forms, " / ") .. " form bar.") end
+        self:ShowStanceKeys(false)
         self:Print("Type |cffffd100/ob bars " .. (contentArg and (contentArg .. " ") or "") .. "apply|r to put these on "
             .. "your bars (replaces what's in those slots).")
     end
+end
+
+-- Stance bar keys. The game fills the stance bar with the forms you know
+-- (Druid: Bear, Cat, Travel, then Moonkin), so a profile binds keys to its
+-- buttons rather than placing the forms: stanceKeys = { "Meta-1", ... }
+-- puts the first key on stance button 1 and so on, on /ob bars apply.
+local function StanceButtonName(i)
+    local ok, _, _, _, spellId = pcall(GetShapeshiftFormInfo, i)
+    return ok and spellId and SpellName(spellId) or ("stance button " .. i)
+end
+
+--- List the profile's stance keys, or bind them (apply); returns how many.
+function OffBeat:ShowStanceKeys(apply)
+    local keys = self.activeProfile and self.activeProfile.stanceKeys
+    if not keys then return 0 end
+    for i, key in ipairs(keys) do
+        if apply then
+            SetBinding(key:upper(), "SHAPESHIFTBUTTON" .. i)
+        else
+            self:Print(string.format("  |cffffd100%-10s|r %s (stance bar button %d)", key, StanceButtonName(i), i))
+        end
+    end
+    if apply then SaveBindings(GetCurrentBindingSet()) end
+    return #keys
 end
 
 -- Action bars by their Edit Mode number, as slot ranges. Bar 1 includes

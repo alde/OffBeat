@@ -280,7 +280,9 @@ end
 -- pages: in a form or stance its buttons show a bonus bar instead (Cat
 -- Form 73-84, Prowl 85-96, Bear Form 97-108, Moonkin Form 109-120), so a
 -- spell there is pressed with the main bar's key. Bars 6-8 are 145-180.
-local MAIN_BAR_PAGES = { 0, 72, 84, 96, 108 }
+OffBeat.FORM_PAGES = { cat = 72, prowl = 84, bear = 96, moonkin = 108 }
+local MAIN_BAR_PAGES = { 0 }
+for _, offset in pairs(OffBeat.FORM_PAGES) do MAIN_BAR_PAGES[#MAIN_BAR_PAGES + 1] = offset end
 local ACTION_BAR_BINDINGS = {
     { prefix = "ACTIONBUTTON",          offsets = MAIN_BAR_PAGES },
     { prefix = "MULTIACTIONBAR1BUTTON", offsets = { 60 } },

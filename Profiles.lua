@@ -53,6 +53,26 @@ local function ValidateSheet(sheet, name)
     return true
 end
 
+-- Main bar slots (1-12) also go on each form page named in formBars (see
+-- BarLayout.lua), so those copies mustn't land on a slot the layout fills.
+local MAIN_BAR_LAST = 12
+local function ValidateFormBars(formBars, used)
+    if formBars == nil then return true end
+    if type(formBars) ~= "table" or #formBars == 0 then
+        return false, "formBars must be a list like { \"bear\" }"
+    end
+    for _, form in ipairs(formBars) do
+        local offset = OffBeat.FORM_PAGES[form]
+        if not offset then return false, "formBars: unknown form bar '" .. tostring(form) .. "'" end
+        for slot = 1, MAIN_BAR_LAST do
+            if used[slot] and used[slot + offset] then
+                return false, "formBars: slot " .. (slot + offset) .. " is filled from slot " .. slot .. " and directly"
+            end
+        end
+    end
+    return true
+end
+
 function OffBeat:ValidateProfile(profile)
     if type(profile) ~= "table" then
         return false, "profile must be a table"
@@ -228,6 +248,19 @@ function OffBeat:ValidateProfile(profile)
                 return false, where .. ": slot " .. e.slot .. " is used twice"
             end
             used[e.slot] = u and "both" or (e.content or "both")
+        end
+        local ok, err = ValidateFormBars(profile.formBars, used)
+        if not ok then return false, err end
+    end
+
+    if profile.stanceKeys ~= nil then
+        if type(profile.stanceKeys) ~= "table" or #profile.stanceKeys == 0 then
+            return false, "stanceKeys must be a non-empty list of keys"
+        end
+        for i, key in ipairs(profile.stanceKeys) do
+            if type(key) ~= "string" then
+                return false, "stanceKeys[" .. i .. "] must be a key like \"Meta-1\""
+            end
         end
     end
 

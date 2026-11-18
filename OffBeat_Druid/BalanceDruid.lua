@@ -205,10 +205,16 @@ OffBeat:RegisterProfile({
         { slot = 71,  key = "Shift-F", spellId = 106898,  note = "Stampeding Roar: group speed (shifts you to Bear Form)" },
         { slot = 55,  key = "`",       spellId = 22812,   note = "Barkskin: your defensive, before the damage" },
         { slot = 56,  key = "Shift-`", spellId = 22842,   note = "Frenzied Regeneration: in Bear Form, the big defensive; costs you your damage" },
-        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key).
+        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key),
+        -- forms on Meta-1 to Meta-4 (bar 4, buttons 5-8: it doesn't change
+        -- with your form).
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
         { slot = 25,  key = "F5",      macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },
           note = "Rebirth (mouseover): combat res" },
+        { slot = 29,  key = "Meta-1",  spellId = 5487,   note = "Bear Form" },
+        { slot = 30,  key = "Meta-2",  spellId = 768,    note = "Cat Form" },
+        { slot = 31,  key = "Meta-3",  spellId = 24858,  note = "Moonkin Form" },
+        { slot = 32,  key = "Meta-4",  spellId = 783,    note = "Travel Form" },
     },
 
     -- The movable cheat sheet (/ob sheet). Method 12.1.5: Keeper of the

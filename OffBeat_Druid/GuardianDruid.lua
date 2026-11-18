@@ -214,15 +214,10 @@ OffBeat:RegisterProfile({
         { slot = 71,  key = "Shift-F", spellId = 6795,    note = "Growl: taunt" },
         { slot = 55,  key = "`",       spellId = 192081,  note = "Ironfur: active mitigation, keep a stack up against physical damage" },
         { slot = 56,  key = "Shift-`", spellId = 22842,   note = "Frenzied Regeneration: just before a hit (~3 a minute in M+)" },
-        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key),
-        -- forms on F1-F4 (bar 7, which doesn't change with your form).
+        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key).
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
         { slot = 25,  key = "F5",      macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },
           note = "Rebirth (mouseover): combat res" },
-        { slot = 157, key = "F1",      spellId = 5487,   note = "Bear Form" },
-        { slot = 158, key = "F2",      spellId = 768,    note = "Cat Form" },
-        { slot = 159, key = "F3",      spellId = 24858,  note = "Moonkin Form" },
-        { slot = 160, key = "F4",      spellId = 783,    note = "Travel Form" },
     },
 
     -- The movable cheat sheet (/ob sheet). Method 12.1.5, Elune's Chosen.

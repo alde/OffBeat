@@ -157,8 +157,7 @@ OffBeat:RegisterProfile({
     -- layout covers raid and M+: Rejuvenation / Sunfire on 1, Regrowth /
     -- Wrath 2, Swiftmend / Starsurge 3, Wild Growth / Starfire 4, Lifebloom
     -- / Moonfire 5. Nature's Swiftness Q, Convoke G, Ironbark E, Innervate
-    -- R, Nature's Cure X, Tranquility Shift-1, Rebirth F5, Dash Meta-Q, forms on
-    -- F1-F4.
+    -- R, Nature's Cure X, Tranquility Shift-1, Rebirth F5, Dash Meta-Q.
     barLayout = {
         { slot = 1,  key = "1",       macro = { name = "OB Rejuv", spells = { 774, 93402 }, mouseover = true },
           note = "Rejuvenation (mouseover): most pressed, 5+ out for Abundance; Sunfire on an enemy target" },
@@ -186,16 +185,11 @@ OffBeat:RegisterProfile({
         { slot = 70, key = "F",       spellId = 102401, note = "Wild Charge: movement" },
         { slot = 71, key = "Shift-F", spellId = 106898, note = "Stampeding Roar: group speed" },
         { slot = 55, key = "`",       spellId = 22812,  note = "Barkskin: defensive" },
-        { slot = 56, key = "Shift-`", spellId = 22842,  note = "Frenzied Regeneration: in Bear Form (F1, 98% of top M+ runs use it)" },
-        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key),
-        -- forms on F1-F4 (bar 7, which doesn't change with your form).
+        { slot = 56, key = "Shift-`", spellId = 22842,  note = "Frenzied Regeneration: in Bear Form (98% of top M+ runs use it)" },
+        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key).
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
         { slot = 25,  key = "F5",      macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },
           note = "Rebirth (mouseover): combat res" },
-        { slot = 157, key = "F1",      spellId = 5487,   note = "Bear Form" },
-        { slot = 158, key = "F2",      spellId = 768,    note = "Cat Form" },
-        { slot = 159, key = "F3",      spellId = 24858,  note = "Moonkin Form" },
-        { slot = 160, key = "F4",      spellId = 783,    note = "Travel Form" },
     },
 
     -- The movable cheat sheet (/ob sheet). Method 12.1.5, Wildstalker.

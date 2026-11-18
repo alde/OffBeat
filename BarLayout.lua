@@ -49,7 +49,9 @@ local OffBeat = _G.OffBeat
 -- your bars (see below). Or pick one: /ob bars raid | mythic [apply].
 --
 -- Slots are Blizzard's: 1-12 main bar, 61-72 bottom left, 49-60 bottom right,
--- 25-36 right, 37-48 left, 145-180 bars 5-7. `key` is only shown in the plan.
+-- 25-36 right, 37-48 left, 145-180 bars 5-7, and the main bar's form pages
+-- (Druids: Cat Form 73-84, Prowl 85-96, Bear Form 97-108, Moonkin Form
+-- 109-120). `key` is only shown in the plan.
 -- /ob bars shows the plan, /ob bars apply places it (out of combat). What was
 -- in those slots is replaced; other slots are left alone. Spells you don't
 -- know are skipped.

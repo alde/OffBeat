@@ -276,16 +276,20 @@ function OffBeat:InvalidateKeybindCache()
     keybindCacheDirty = true
 end
 
+-- Each binding's button, by the action slots it can show. The main bar
+-- pages: in a form or stance its buttons show a bonus bar instead (Cat
+-- Form 73-84, Prowl 85-96, Bear Form 97-108, Moonkin Form 109-120), so a
+-- spell there is pressed with the main bar's key. Bars 6-8 are 145-180.
+local MAIN_BAR_PAGES = { 0, 72, 84, 96, 108 }
 local ACTION_BAR_BINDINGS = {
-    { prefix = "ACTIONBUTTON",          offset = 0 },
-    { prefix = "MULTIACTIONBAR1BUTTON", offset = 60 },
-    { prefix = "MULTIACTIONBAR2BUTTON", offset = 48 },
-    { prefix = "MULTIACTIONBAR3BUTTON", offset = 24 },
-    { prefix = "MULTIACTIONBAR4BUTTON", offset = 36 },
-    { prefix = "MULTIACTIONBAR5BUTTON", offset = 72 },
-    { prefix = "MULTIACTIONBAR6BUTTON", offset = 84 },
-    { prefix = "MULTIACTIONBAR7BUTTON", offset = 96 },
-    { prefix = "MULTIACTIONBAR8BUTTON", offset = 108 },
+    { prefix = "ACTIONBUTTON",          offsets = MAIN_BAR_PAGES },
+    { prefix = "MULTIACTIONBAR1BUTTON", offsets = { 60 } },
+    { prefix = "MULTIACTIONBAR2BUTTON", offsets = { 48 } },
+    { prefix = "MULTIACTIONBAR3BUTTON", offsets = { 24 } },
+    { prefix = "MULTIACTIONBAR4BUTTON", offsets = { 36 } },
+    { prefix = "MULTIACTIONBAR5BUTTON", offsets = { 144 } },
+    { prefix = "MULTIACTIONBAR6BUTTON", offsets = { 156 } },
+    { prefix = "MULTIACTIONBAR7BUTTON", offsets = { 168 } },
 }
 
 local keybindNameCache = {}
@@ -390,7 +394,9 @@ local function RebuildKeybindCache()
     for _, bar in ipairs(ACTION_BAR_BINDINGS) do
         for i = 1, 12 do
             local key = GetBindingKey(bar.prefix .. i)
-            if key then CacheSlot(bar.offset + i, key) end
+            if key then
+                for _, offset in ipairs(bar.offsets) do CacheSlot(offset + i, key) end
+            end
         end
     end
     keybindCacheDirty = false

@@ -176,18 +176,13 @@ end
 
 -- Fights
 
-local function InRaid()
-    local ok, inInstance, kind = pcall(IsInInstance)
-    return ok and inInstance and kind == "raid"
-end
-
 local function PetWanted()
     local pet = OffBeat:GetModule("Pet", true)
     return pet and pet:IsEnabled() and pet:Wanted() or false
 end
 
 local function NewFight()
-    return { start = GetTime(), inRaid = InRaid(), casts = {}, rotation = 0, results = {}, petWanted = PetWanted(),
+    return { start = GetTime(), inRaid = OffBeat:InRaidInstance(), casts = {}, rotation = 0, results = {}, petWanted = PetWanted(),
              encounterId = encounter and encounter.id, encounterName = encounter and encounter.name,
              content = OffBeat:ContentMode() }
 end
@@ -251,12 +246,6 @@ end
 -- abandoned. Profiles with `benchmarks.dungeons` compare it with the top
 -- runs of that dungeon, per minute in combat.
 
-local function KeyActive()
-    if not (C_ChallengeMode and C_ChallengeMode.IsChallengeModeActive) then return false end
-    local ok, on = pcall(C_ChallengeMode.IsChallengeModeActive)
-    return ok and on and true or false
-end
-
 local function KeyName()
     local name, level
     local ok, mapId = pcall(C_ChallengeMode.GetActiveChallengeMapID)
@@ -317,7 +306,7 @@ end
 
 -- Left the dungeon (or reloaded outside it) with the run still open.
 function Windows:PLAYER_ENTERING_WORLD()
-    if run and not KeyActive() then self:FinishRun("abandoned") end
+    if run and not OffBeat:KeystoneActive() then self:FinishRun("abandoned") end
 end
 
 function Windows:ENCOUNTER_START(_, encounterId, encounterName)
@@ -333,7 +322,7 @@ function Windows:ENCOUNTER_END(_, _, _, _, _, success)
 end
 
 local function StartFight()
-    if KeyActive() then
+    if OffBeat:KeystoneActive() then
         if not run then StartRun() end
         run.combatStart = GetTime()
         return run
@@ -371,7 +360,7 @@ function Windows:OnTrainingChanged(_, on, resumed)
         local open = session.openRun -- a run parked across a /reload
         session.openRun = nil
         if open then
-            if KeyActive() then run = open else self:FoldFight(open) end
+            if OffBeat:KeystoneActive() then run = open else self:FoldFight(open) end
         end
         if UnitAffectingCombat("player") then fight = StartFight() end -- count from now
         return

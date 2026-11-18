@@ -157,8 +157,7 @@ function Core:PLAYER_ENTERING_WORLD()
     OffBeat:InvalidateKeybindCache()
 
     if OffBeat.db.profile.keystoneTracking
-        and C_ChallengeMode and C_ChallengeMode.IsChallengeModeActive
-        and C_ChallengeMode.IsChallengeModeActive()
+        and OffBeat:KeystoneActive()
         and not OffBeat.state.keystone then
         local encounters = OffBeat:GetModule("Encounters", true)
         if encounters and encounters:IsEnabled() then

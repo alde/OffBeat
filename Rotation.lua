@@ -597,8 +597,7 @@ function Rotation:CHALLENGE_MODE_RESET()
 end
 
 function Rotation:PLAYER_ENTERING_WORLD()
-    if C_ChallengeMode and C_ChallengeMode.IsChallengeModeActive
-        and C_ChallengeMode.IsChallengeModeActive()
+    if OffBeat:KeystoneActive()
         and not OffBeat.state.rotationKeystone then
         OffBeat.state.rotationKeystone = NewCombatStats()
     end

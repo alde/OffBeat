@@ -278,6 +278,19 @@ function OffBeat:ContentMode()
     return self:TalentContent() -- outside instances: your build, if the profile can tell
 end
 
+--- In a raid instance (any difficulty).
+function OffBeat:InRaidInstance()
+    local ok, inInstance, kind = pcall(IsInInstance)
+    return ok and inInstance and kind == "raid" or false
+end
+
+--- A Mythic+ key is running.
+function OffBeat:KeystoneActive()
+    if not (C_ChallengeMode and C_ChallengeMode.IsChallengeModeActive) then return false end
+    local ok, on = pcall(C_ChallengeMode.IsChallengeModeActive)
+    return ok and on and true or false
+end
+
 --- "raid" / "dungeon" when your talents match only one side of the active
 --- profile's contentTalents, else nil.
 function OffBeat:TalentContent()

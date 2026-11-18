@@ -245,7 +245,7 @@ function PI:OnEnable()
     self:RegisterEvent("PLAYER_REGEN_ENABLED", function()
         local boss = bossPull
         bossPull = false
-        if not boss and select(2, IsInInstance()) == "raid" then return end -- raid trash
+        if not boss and OffBeat:InRaidInstance() then return end -- raid trash
         -- the meter settles a moment after combat drops
         C_Timer.After(1.5, function() PI:Update("pull") end)
     end)

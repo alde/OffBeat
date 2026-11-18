@@ -144,7 +144,7 @@ Profiles can be exported as `!OB1!` strings from the settings panel and shared i
 
 `/ob bars` shows a profile's `barLayout` (which spell goes on which key) and `/ob bars apply` puts them on your bars. An entry can be a macro that picks between spells two builds don't share, so one key works for both: `{ slot = 67, key = "R", macro = { name = "OB Havoc/Cata", spells = { 80240, 152108 } } }` becomes a per-character macro `/cast [known:Havoc] Havoc; Cataclysm`. Add `cursor = true` to cast at the mouse (`[@cursor]`), e.g. `macro = { name = "OB Rain", spells = { 5740 }, cursor = true }`.
 
-Druid forms swap the main bar for a form bar (Cat Form 73-84, Prowl 85-96, Bear Form 97-108, Moonkin Form 109-120), so a Druid layout puts its 1-5 / Q / G / E spells there; the sheet and Key Layout read those slots under the main bar's keys.
+Druid forms swap the main bar for a form bar (Cat Form 73-84, Prowl 85-96, Bear Form 97-108, Moonkin Form 109-120), so a Druid layout puts its 1-5 / Q / G / E spells there; the sheet and Key Layout read those slots under the main bar's keys. Every Druid layout also puts Dash on Meta-Q, Rebirth on F5 and the forms on F1-F4 (Bear, Cat, Moonkin, Travel), on bar 7, which stays put whatever form you're in.
 
 Every layout also puts your race's active racial on T (slot 68, bottom left bar button 8) unless the profile uses that slot; Gift of the Naaru goes there as a mouseover macro, like the heals below.
 

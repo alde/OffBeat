@@ -175,7 +175,7 @@ OffBeat:RegisterProfile({
     -- where Discipline keeps it: Power Infusion on Shift-2, Dispel Magic
     -- Shift-5, Psychic Scream Shift-Q, Fade F, Angelic
     -- Feather Shift-F, Desperate Prayer `. Silence on Shift-E, Dispersion
-    -- on Shift-`, Mass Dispel out of the way on F5. Purify Disease is left
+    -- on Shift-`, Mass Dispel on F11 (mouse 5). Purify Disease is left
     -- to your unit frames' click casting. One layout for raid
     -- and M+.
     barLayout = {
@@ -200,8 +200,8 @@ OffBeat:RegisterProfile({
         { slot = 50, key = "Shift-E", spellId = 15487,  note = "Silence: interrupt" },
         { slot = 70, key = "F",       spellId = 586,    note = "Fade: short defensive, ~1.3 a minute in top M+ runs" },
         { slot = 71, key = "Shift-F", spellId = 121536, note = "Angelic Feather: movement" },
-        { slot = 25, key = "F5",      macro = { name = "OB MassDispel", spells = { 32375 }, cursor = true },
-          note = "Mass Dispel at the cursor: out of the way on purpose" },
+        { slot = 59, key = "F11",     macro = { name = "OB MassDispel", spells = { 32375 }, cursor = true },
+          note = "Mass Dispel at the cursor: F11, on mouse 5" },
         { slot = 55, key = "`",       spellId = 19236,  note = "Desperate Prayer: defensive" },
         { slot = 56, key = "Shift-`", spellId = 47585,  note = "Dispersion: the big defensive" },
     },

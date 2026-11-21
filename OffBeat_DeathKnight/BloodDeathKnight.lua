@@ -177,7 +177,7 @@ OffBeat:RegisterProfile({
         { slot = 66, key = "Shift-Q", spellId = 108199, note = "Gorefiend's Grasp: pull a pack together" },
         { slot = 50, key = "Shift-E", spellId = 47528,  note = "Mind Freeze: interrupt" },
         { slot = 70, key = "F",       spellId = 48265,  note = "Death's Advance: movement" },
-        { slot = 25, key = "F5",      spellId = 61999,  note = "Raise Ally: combat rez" },
+        { slot = 161, key = "F5",     spellId = 61999,  note = "Raise Ally: combat rez" },
         { slot = 55, key = "`",       spellId = 48792,  note = "Icebound Fortitude: long defensive, don't overlap" },
         { slot = 56, key = "Shift-`", spellId = 48707,  note = "Anti-Magic Shell: before magic damage" },
     },

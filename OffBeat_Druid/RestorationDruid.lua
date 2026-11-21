@@ -187,7 +187,7 @@ OffBeat:RegisterProfile({
         { slot = 56, key = "Shift-`", spellId = 22842,  note = "Frenzied Regeneration: in Bear Form (98% of top M+ runs use it)" },
         -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key).
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
-        { slot = 25,  key = "F5",      macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },
+        { slot = 161, key = "F5",     macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },
           note = "Rebirth (mouseover): combat res" },
     },
 

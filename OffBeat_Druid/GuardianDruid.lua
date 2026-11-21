@@ -266,7 +266,7 @@ OffBeat:RegisterProfile({
         { slot = 55,  key = "`",       spellId = 61336,   note = "Survival Instincts: the big defensive, don't overlap it with Barkskin" },
         -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key).
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
-        { slot = 25,  key = "F5",      macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },
+        { slot = 161, key = "F5",     macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },
           note = "Rebirth (mouseover): combat res" },
     },
 

@@ -163,7 +163,7 @@ OffBeat:RegisterProfile({
         { slot = 8,  key = "E",       spellId = 172,     note = "Corruption: keep it up (Seed spreads it on packs)" },
         { slot = 50, key = "Shift-E", spellId = 119898,  note = "Command Demon: Spell Lock (interrupt)" },
         { slot = 70, key = "F",       spellId = 111400,  note = "Burning Rush: movement" },
-        { slot = 25, key = "F5",      spellId = 20707,   note = "Soulstone: combat rez" },
+        { slot = 161, key = "F5",     spellId = 20707,   note = "Soulstone: combat rez" },
         { slot = 55, key = "`",       spellId = 104773,  note = "Unending Resolve: long defensive" },
         { slot = 56, key = "Shift-`", spellId = 108416,  note = "Dark Pact: short defensive" },
     },

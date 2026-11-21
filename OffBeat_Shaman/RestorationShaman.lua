@@ -227,7 +227,7 @@ OffBeat:RegisterProfile({
         { slot = 66, key = "Shift-Q", spellId = 192058, note = "Capacitor Totem: stun (93% of top M+ runs)" },
         { slot = 70, key = "F",       macro = { name = "OB SWalk/Gust", spells = { 58875, 192063 } },
           note = "Spirit Walk (Gust of Wind if you took that): movement" },
-        { slot = 25, key = "F5",      spellId = 32182,  alt = { 2825 }, note = "Heroism / Bloodlust: out of the way on purpose" },
+        { slot = 161, key = "F5",     spellId = 32182,  alt = { 2825 }, note = "Heroism / Bloodlust: out of the way on purpose" },
         { slot = 55, key = "`",       spellId = 108271, note = "Astral Shift: defensive" },
         { slot = 56, key = "Shift-`", spellId = 198103, note = "Earth Elemental: more health (Primordial Bond)" },
 

@@ -196,7 +196,7 @@ OffBeat:RegisterProfile({
         { slot = 50, key = "Shift-E", spellId = 2139,   note = "Counterspell: interrupt" },
         { slot = 70, key = "F",       spellId = 212653, alt = { 1953 }, note = "Shimmer / Blink: movement, you keep casting" },
         { slot = 71, key = "Shift-F", spellId = 110959, note = "Greater Invisibility: drops threat, less damage taken (87% of top M+ runs)" },
-        { slot = 25, key = "F5",      spellId = 80353,  note = "Time Warp: out of the way on purpose" },
+        { slot = 161, key = "F5",     spellId = 80353,  note = "Time Warp: out of the way on purpose" },
         { slot = 55, key = "`",       spellId = 414658, alt = { 45438 }, note = "Ice Cold (Ice Block): long defensive, you keep casting" },
         { slot = 56, key = "Shift-`", spellId = 11426,  note = "Ice Barrier: on cooldown in M+ (~1.9 a minute)" },
     },

@@ -131,7 +131,7 @@ OffBeat:RegisterProfile({
         { slot = 63, key = "Shift-3", spellId = 42650,   note = "Army of the Dead: summon cooldown (Imp Lord's spot)" },
         { slot = 50, key = "Shift-E", spellId = 47528,   note = "Mind Freeze: interrupt" },
         { slot = 70, key = "F",       spellId = 48265,   note = "Death's Advance: movement (Burning Rush's spot)" },
-        { slot = 25, key = "F5",      spellId = 61999,   note = "Raise Ally: combat rez (soulstone's spot)" },
+        { slot = 161, key = "F5",     spellId = 61999,   note = "Raise Ally: combat rez (soulstone's spot)" },
         { slot = 55, key = "`",       spellId = 48792,   note = "Icebound Fortitude: long defensive" },
         { slot = 56, key = "Shift-`", spellId = 48707,   note = "Anti-Magic Shell: short defensive, top players use it a lot" },
         { slot = 12, key = "X",       spellId = 51052,   note = "Anti-Magic Zone (swap in your macro)" },

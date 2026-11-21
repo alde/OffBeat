@@ -96,7 +96,7 @@ OffBeat:RegisterProfile({
         { slot = 66, key = "Shift-Q", spellId = 8122,  note = "Psychic Scream: M+ (64% of top runs)" },
         { slot = 70, key = "F",       spellId = 586,   note = "Fade" },
         { slot = 71, key = "Shift-F", spellId = 121536, note = "Angelic Feather: movement" },
-        { slot = 25, key = "F5",      macro = { name = "OB Leap", spells = { 73325 }, mouseover = true },
+        { slot = 161, key = "F5",     macro = { name = "OB Leap", spells = { 73325 }, mouseover = true },
           note = "Leap of Faith (mouseover): out of the way, so it isn't cast by accident" },
         { slot = 55, key = "`",       spellId = 19236, note = "Desperate Prayer: defensive" },
     },

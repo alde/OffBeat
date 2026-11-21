@@ -251,6 +251,13 @@ OffBeat:RegisterProfile({
         { slot = 76,  key = "4",       spellId = 1079,    note = "Rip at 5 combo points, if talented" },
         { slot = 77,  key = "5",       spellId = 213764,  note = "Swipe: AoE" },
         { slot = 84,  key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
+        -- Prowl: the Cat Form bar again, so stealth doesn't blank it
+        { slot = 85,  key = "1",       spellId = 5221,    note = "Shred" },
+        { slot = 86,  key = "2",       spellId = 22568,   note = "Ferocious Bite at 5 combo points" },
+        { slot = 87,  key = "3",       spellId = 1822,    note = "Rake: keep it up" },
+        { slot = 88,  key = "4",       spellId = 1079,    note = "Rip at 5 combo points, if talented" },
+        { slot = 89,  key = "5",       spellId = 213764,  note = "Swipe: AoE" },
+        { slot = 96,  key = "X",       spellId = 106898,  note = "Stampeding Roar: group speed" },
 
         -- Every form
         { slot = 67,  key = "R",       spellId = 1269658, note = "Wild Guardian: right after Incarnation" },
@@ -264,8 +271,9 @@ OffBeat:RegisterProfile({
         { slot = 70,  key = "F",       spellId = 102401,  note = "Wild Charge: movement" },
         { slot = 71,  key = "Shift-F", spellId = 6795,    note = "Growl: taunt" },
         { slot = 55,  key = "`",       spellId = 61336,   note = "Survival Instincts: the big defensive, don't overlap it with Barkskin" },
-        -- Every Druid: Dash on Meta-Q. Rebirth is a Shift-click on unit frames.
+        -- Every Druid: Dash on Meta-Q, Prowl on Meta-E. Rebirth is a Shift-click on unit frames.
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
+        { slot = 53,  key = "Meta-E",  spellId = 5215,   note = "Prowl: open from stealth" },
     },
 
     -- Forms: Meta-1 to Meta-4 on the stance bar's first four buttons, which

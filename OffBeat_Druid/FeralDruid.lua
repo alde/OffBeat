@@ -238,8 +238,9 @@ OffBeat:RegisterProfile({
         { slot = 71, key = "Shift-F", spellId = 106898, note = "Stampeding Roar: group speed" },
         { slot = 55, key = "`",       spellId = 22812,  note = "Barkskin: your planned defensive (~1 a minute)" },
         { slot = 56, key = "Shift-`", spellId = 61336,  note = "Survival Instincts: the big one" },
-        -- Every Druid: Dash on Meta-Q. Rebirth is a Shift-click on unit frames.
+        -- Every Druid: Dash on Meta-Q, Prowl on Meta-E. Rebirth is a Shift-click on unit frames.
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
+        { slot = 53,  key = "Meta-E",  spellId = 5215,   note = "Prowl: open from stealth" },
     },
 
     -- Forms: Meta-1 to Meta-4 on the stance bar's first four buttons, which

@@ -72,6 +72,9 @@ OffBeat:RegisterProfile({
     -- Benediction 24 / 14, Serenity 8.3 / 5.3, Prayer of Mending 7.4 / 8.8,
     -- Holy Fire 0.5 / 7.1, Smite 1.2 / 3.4, Chastise 0.5 / 2.6. Nobody casts
     -- Prayer of Healing or Halo. The damage keys matter more in keys.
+    -- Holy Nova sits on Shift-4; Leap of Faith is on F5, away from the
+    -- keys you hit in a hurry, since a stray Leap yanks someone into
+    -- whatever they were standing clear of.
     barLayout = {
         { slot = 1,  key = "1",       macro = { name = "OB Flash Heal", spells = { 2061 }, mouseover = true },
           note = "Flash Heal (mouseover): most pressed; Benediction right after a Holy Word" },
@@ -82,19 +85,19 @@ OffBeat:RegisterProfile({
         { slot = 4,  key = "4",       spellId = 14914, note = "Holy Fire: M+ damage, ~7 a minute" },
         { slot = 5,  key = "5",       spellId = 585,   note = "Smite: filler" },
         { slot = 6,  key = "Q",       spellId = 200183, note = "Apotheosis" },
-        { slot = 7,  key = "G",       spellId = 132157, note = "Holy Nova: packs" },
         { slot = 8,  key = "E",       spellId = 88625, note = "Holy Word: Chastise: M+ damage, ~2.6 a minute" },
         { slot = 67, key = "R",       spellId = 64843, note = "Divine Hymn: raid cooldown" },
         { slot = 62, key = "Shift-2", macro = { name = "OB PI", spells = { 10060 }, mouseover = true },
           note = "Power Infusion (mouseover): on a DPS with their cooldowns, every 2 min" },
         { slot = 63, key = "Shift-3", macro = { name = "OB MassDispel", spells = { 32375 }, cursor = true },
           note = "Mass Dispel at your cursor: 3 in 4 top M+ priests use it" },
-        { slot = 64, key = "Shift-4", macro = { name = "OB Leap", spells = { 73325 }, mouseover = true },
-          note = "Leap of Faith (mouseover)" },
+        { slot = 64, key = "Shift-4", spellId = 132157, note = "Holy Nova: packs" },
         { slot = 65, key = "Shift-5", spellId = 528,   note = "Dispel Magic: purge an enemy (M+)" },
         { slot = 66, key = "Shift-Q", spellId = 8122,  note = "Psychic Scream: M+ (64% of top runs)" },
         { slot = 70, key = "F",       spellId = 586,   note = "Fade" },
         { slot = 71, key = "Shift-F", spellId = 121536, note = "Angelic Feather: movement" },
+        { slot = 25, key = "F5",      macro = { name = "OB Leap", spells = { 73325 }, mouseover = true },
+          note = "Leap of Faith (mouseover): out of the way, so it isn't cast by accident" },
         { slot = 55, key = "`",       spellId = 19236, note = "Desperate Prayer: defensive" },
     },
 

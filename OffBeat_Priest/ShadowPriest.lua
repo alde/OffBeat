@@ -238,7 +238,8 @@ OffBeat:RegisterProfile({
         } },
         { title = "Voidform (20s)", lines = {
             { spellId = 335467,  text = "5 Shadow Word: Madness" },
-            { spellId = 1242173, text = "5 Void Volleys" },
+            { spellId = 1242173, text = "5 Void Volleys (3, +2 Improved Voidform)" },
+            { spellId = 1242173, text = "After it: one more Void Volley within 30s (Crushing Void)" },
             { text = "Dots out before it, not inside it" },
         } },
         { title = "AoE and M+", lines = {

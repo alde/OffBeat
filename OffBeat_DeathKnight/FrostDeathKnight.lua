@@ -215,8 +215,9 @@ OffBeat:RegisterProfile({
     -- /ob bars: role for role on the warlock's keys (binds are account-wide):
     -- spender on 1, AoE spender on 2, filler on 3, big cooldown on Q,
     -- debuff on Shift-1, short cooldown on Shift-2, big summon/channel on
-    -- Shift-3, interrupt Shift-E, movement F, combat rez F5, long / short
-    -- defensive on ` / Shift-`, Anti-Magic Zone on X. E (potion), F1/F2,
+    -- Shift-3, interrupt Shift-E, movement F, long / short defensive on
+    -- ` / Shift-` (combat rez: Shift-click on unit frames), Anti-Magic
+    -- Zone on X. E (potion), F1/F2,
     -- Shift-4, Shift-5, G and R are left alone, as are T (your Death Grip) and
     -- F11 (your Death and Decay macro, on a mouse button). Exterminate takes over the
     -- Obliterate button, so it gets no slot. Shift-1 holds your cooldown
@@ -235,7 +236,6 @@ OffBeat:RegisterProfile({
         { slot = 62, key = "Shift-2", spellId = 47568,   note = "Empower Rune Weapon: ~5 a minute, twice per Pillar" },
         { slot = 50, key = "Shift-E", spellId = 47528,   note = "Mind Freeze: interrupt" },
         { slot = 70, key = "F",       spellId = 48265,   note = "Death's Advance: movement (every top player uses it)" },
-        { slot = 161, key = "F5",     spellId = 61999,   note = "Raise Ally: combat rez (soulstone's spot)" },
         { slot = 55, key = "`",       spellId = 48792,   note = "Icebound Fortitude: long defensive" },
         { slot = 56, key = "Shift-`", spellId = 48707,   note = "Anti-Magic Shell: short defensive (every top player uses it)" },
         { slot = 12, key = "X",       spellId = 51052,   note = "Anti-Magic Zone (swap in your macro)" },

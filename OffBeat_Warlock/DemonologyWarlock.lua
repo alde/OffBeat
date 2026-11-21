@@ -246,7 +246,8 @@ OffBeat:RegisterProfile({
     -- 5, Summon Demonic Tyrant on Q, Grimoire: Imp Lord on Shift-3,
     -- Soulburn on R, Shadowfury at the cursor on Shift-Q. Interrupt
     -- Shift-E, defensives on ` / Shift-`, Burning Rush on F, Demonic Circle
-    -- teleport on Shift-F, Soulstone on F5. One layout for raid and M+
+    -- teleport on Shift-F; Soulstone is a Shift-click on unit frames. One
+    -- layout for raid and M+
     -- (Diabolist: every top player, Oct 2026).
     barLayout = {
         { slot = 1,  key = "1",       spellId = 105174,  note = "Hand of Gul'dan: at 3+ Soul Shards (~15 a minute in raid)" },
@@ -264,7 +265,6 @@ OffBeat:RegisterProfile({
         { slot = 50, key = "Shift-E", spellId = 119898,  note = "Command Demon: Spell Lock (interrupt)" },
         { slot = 70, key = "F",       spellId = 111400,  note = "Burning Rush: movement" },
         { slot = 71, key = "Shift-F", spellId = 48020,   note = "Demonic Circle: Teleport" },
-        { slot = 161, key = "F5",     spellId = 20707,   note = "Soulstone: combat rez" },
         { slot = 55, key = "`",       spellId = 104773,  note = "Unending Resolve: long defensive" },
         { slot = 56, key = "Shift-`", spellId = 108416,  note = "Dark Pact: short defensive" },
     },

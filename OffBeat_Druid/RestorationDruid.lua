@@ -157,7 +157,7 @@ OffBeat:RegisterProfile({
     -- layout covers raid and M+: Rejuvenation / Sunfire on 1, Regrowth /
     -- Wrath 2, Swiftmend / Starsurge 3, Wild Growth / Starfire 4, Lifebloom
     -- / Moonfire 5. Nature's Swiftness Q, Convoke G, Ironbark E, Innervate
-    -- R, Tranquility Shift-1, Rebirth F5, Dash Meta-Q. Nature's Cure is
+    -- R, Tranquility Shift-1, Dash Meta-Q. Nature's Cure and Rebirth are
     -- left to your unit frames' click casting.
     barLayout = {
         { slot = 1,  key = "1",       macro = { name = "OB Rejuv", spells = { 774, 93402 }, mouseover = true },
@@ -185,10 +185,8 @@ OffBeat:RegisterProfile({
         { slot = 71, key = "Shift-F", spellId = 106898, note = "Stampeding Roar: group speed" },
         { slot = 55, key = "`",       spellId = 22812,  note = "Barkskin: defensive" },
         { slot = 56, key = "Shift-`", spellId = 22842,  note = "Frenzied Regeneration: in Bear Form (98% of top M+ runs use it)" },
-        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key).
+        -- Every Druid: Dash on Meta-Q. Rebirth is a Shift-click on unit frames.
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
-        { slot = 161, key = "F5",     macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },
-          note = "Rebirth (mouseover): combat res" },
     },
 
     -- Forms: Meta-1 to Meta-4 on the stance bar's first four buttons, which

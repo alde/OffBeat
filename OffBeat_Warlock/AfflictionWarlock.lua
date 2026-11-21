@@ -145,7 +145,8 @@ OffBeat:RegisterProfile({
     -- cooldown on 2, filler on 3, AoE spender on 4, DoT on 5, big cooldown on
     -- Q, second cooldown on Shift-3, the other DoT on E (your pick: G is a
     -- stretch), interrupt Shift-E,
-    -- movement F, soulstone F5, long / short defensive on ` / Shift-`. Your
+    -- movement F, long / short defensive on ` / Shift-` (Soulstone:
+    -- Shift-click on unit frames). Your
     -- curses (Shift-1, Shift-2), Shadowfury (Shift-4), Drain Life (Shift-5),
     -- F1/F2, G, R and Shift-Q are left alone. Drain Soul (Kalamazi's
     -- builds take it) replaces Shadow Bolt, so key 3 gets whichever you
@@ -163,7 +164,6 @@ OffBeat:RegisterProfile({
         { slot = 8,  key = "E",       spellId = 172,     note = "Corruption: keep it up (Seed spreads it on packs)" },
         { slot = 50, key = "Shift-E", spellId = 119898,  note = "Command Demon: Spell Lock (interrupt)" },
         { slot = 70, key = "F",       spellId = 111400,  note = "Burning Rush: movement" },
-        { slot = 161, key = "F5",     spellId = 20707,   note = "Soulstone: combat rez" },
         { slot = 55, key = "`",       spellId = 104773,  note = "Unending Resolve: long defensive" },
         { slot = 56, key = "Shift-`", spellId = 108416,  note = "Dark Pact: short defensive" },
     },

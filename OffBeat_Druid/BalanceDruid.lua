@@ -207,10 +207,8 @@ OffBeat:RegisterProfile({
         { slot = 71,  key = "Shift-F", spellId = 106898,  note = "Stampeding Roar: group speed (shifts you to Bear Form)" },
         { slot = 55,  key = "`",       spellId = 22812,   note = "Barkskin: your defensive, before the damage" },
         { slot = 56,  key = "Shift-`", spellId = 22842,   note = "Frenzied Regeneration: in Bear Form, the big defensive; costs you your damage" },
-        -- Every Druid: Dash on Meta-Q, Rebirth on F5 (the combat res key).
+        -- Every Druid: Dash on Meta-Q. Rebirth is a Shift-click on unit frames.
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
-        { slot = 161, key = "F5",     macro = { name = "OB Rebirth", spells = { 20484 }, mouseover = true },
-          note = "Rebirth (mouseover): combat res" },
     },
 
     -- Forms: Meta-1 to Meta-4 on the stance bar's first four buttons, which

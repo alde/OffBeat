@@ -156,8 +156,8 @@ OffBeat:RegisterProfile({
     -- Death's Caress on 5, Dancing Rune Weapon on Q, Reaper's Mark on G,
     -- Death and Decay on E, Vampiric Blood on Shift-1, Dark Command on Shift-F.
     -- Interrupt Shift-E, Gorefiend's Grasp Shift-Q, defensives on ` /
-    -- Shift-`, Death's Advance on F, Raise Ally on F5. One layout for raid
-    -- and M+.
+    -- Shift-`, Death's Advance on F. Raise Ally is left to your unit
+    -- frames (Shift-click). One layout for raid and M+.
     barLayout = {
         { slot = 1,  key = "1",       spellId = 49998,  note = "Death Strike: above 75 Runic Power, or to live (~17-19 a minute)" },
         { slot = 2,  key = "2",       spellId = 50842,  note = "Blood Boil: don't cap charges, spend Boiling Point" },
@@ -177,7 +177,6 @@ OffBeat:RegisterProfile({
         { slot = 66, key = "Shift-Q", spellId = 108199, note = "Gorefiend's Grasp: pull a pack together" },
         { slot = 50, key = "Shift-E", spellId = 47528,  note = "Mind Freeze: interrupt" },
         { slot = 70, key = "F",       spellId = 48265,  note = "Death's Advance: movement" },
-        { slot = 161, key = "F5",     spellId = 61999,  note = "Raise Ally: combat rez" },
         { slot = 55, key = "`",       spellId = 48792,  note = "Icebound Fortitude: long defensive, don't overlap" },
         { slot = 56, key = "Shift-`", spellId = 48707,  note = "Anti-Magic Shell: before magic damage" },
     },

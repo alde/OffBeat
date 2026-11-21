@@ -188,7 +188,8 @@ OffBeat:RegisterProfile({
     -- /ob bars: role for role on your Demonology keys. Spender on 1, short
     -- cooldown on 2, filler on 3, second spender on 4, DoT on 5, big
     -- cooldown on Q, second cooldown on Shift-3, interrupt Shift-E, movement
-    -- F, soulstone F5, long / short defensive on ` / Shift-`. G, R and
+    -- F, long / short defensive on ` / Shift-` (Soulstone: Shift-click on
+    -- unit frames). G, R and
     -- Shift-Q get Soul Fire / Cataclysm, Havoc and Rain of Fire. Your curses
     -- (Shift-1, Shift-2), Shadowfury (Shift-4), Drain Life (Shift-5), potion
     -- (E) and F1/F2 are left alone.
@@ -224,7 +225,6 @@ OffBeat:RegisterProfile({
           note = "Rain of Fire at your cursor: M+ spender at 3+ targets" },
         { slot = 50, key = "Shift-E", spellId = 119898, note = "Command Demon: Spell Lock (interrupt)" },
         { slot = 70, key = "F",       spellId = 111400, note = "Burning Rush: movement" },
-        { slot = 161, key = "F5",     spellId = 20707,  note = "Soulstone: combat rez" },
         { slot = 55, key = "`",       spellId = 104773, note = "Unending Resolve: long defensive" },
         { slot = 56, key = "Shift-`", spellId = 108416, note = "Dark Pact: short defensive" },
     },

@@ -185,6 +185,19 @@ OffBeat:RegisterProfile({
         { slot = 71, key = "Shift-F", spellId = 106898, note = "Stampeding Roar: group speed" },
         { slot = 55, key = "`",       spellId = 22812,  note = "Barkskin: defensive" },
         { slot = 56, key = "Shift-`", spellId = 22842,  note = "Frenzied Regeneration: in Bear Form (98% of top M+ runs use it)" },
+        -- Bear Form: survive a hit, as Guardian's bear bar does
+        { slot = 97,  key = "1",       spellId = 33917,  note = "Mangle" },
+        { slot = 98,  key = "2",       spellId = 77758,  note = "Thrash" },
+        { slot = 99,  key = "3",       spellId = 8921,   note = "Moonfire" },
+        { slot = 100, key = "4",       spellId = 213771, note = "Swipe: AoE" },
+        { slot = 102, key = "Q",       spellId = 22842,  note = "Frenzied Regeneration: heal yourself through a hit" },
+        { slot = 104, key = "E",       spellId = 192081, note = "Ironfur: against physical damage" },
+        -- Cat Form: as Feral's cat bar
+        { slot = 73,  key = "1",       spellId = 5221,   note = "Shred" },
+        { slot = 74,  key = "2",       spellId = 22568,  note = "Ferocious Bite at 5 combo points" },
+        { slot = 75,  key = "3",       spellId = 1822,   note = "Rake: keep it up" },
+        { slot = 76,  key = "4",       spellId = 1079,   note = "Rip at 5 combo points, if talented" },
+        { slot = 77,  key = "5",       spellId = 213764, note = "Swipe: AoE" },
         -- Every Druid: Dash on Meta-Q. Rebirth is a Shift-click on unit frames.
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },
     },

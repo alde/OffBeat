@@ -188,41 +188,48 @@ OffBeat:RegisterProfile({
             { 38.7, 40.2, 42.1 }, { 7.0, 8.1, 9.2 }, { 8.0, 8.7, 9.4 }, { 4.8, 5.9, 7.2 }, { 3.9, 4.3, 4.6 }, { 2.1, 2.2, 2.2 }, { 0.8, 0.8, 0.9 }, { 6.1, 7.6, 9.2 }, { 1.6, 2.0, 2.2 } } },
     },
 
-    -- Bars: same keys as the other OffBeat specs (1-5, Q, G, E, R, X, the
-    -- Shift row, F, `). Riptide stays on 1; Chain Heal (the most pressed
-    -- heal) takes 2, where Healing Surge used to be (no top Resto presses
-    -- it any more), Healing Wave stays on 3, Healing Stream Totem on 4
-    -- (Stormstream Totem shows up on that button). Heals and Earth Shield
-    -- are mouseover macros; Surging Totem / Healing Rain, Spirit Link,
-    -- Totemic Projection and Wind Rush go at the cursor. Both hero trees
-    -- work: the Surging Totem key casts Healing Rain on Farseer, Nature's
-    -- Swiftness is Ancestral Swiftness. One layout for raid and one for M+
-    -- / delves: Ascendance becomes Healing Tide Totem on Shift-1, and M+
-    -- puts the damage spells on R and G. Heroism / Bloodlust sits on F5, out
-    -- of the way so you don't press it by accident.
+    -- Bars: same keys as the other OffBeat specs (1-5, Q, E, R, the Shift
+    -- row, F, `, F5, F11 on mouse 5, Meta-E), and one layout for raid and
+    -- M+ / delves so every key does the same thing in both. 1-3 heal
+    -- whoever is under the mouse and hit your target when it's an enemy:
+    -- Riptide / Flame Shock, Chain Heal / Chain Lightning, Healing Wave /
+    -- Lava Burst. Healing Stream Totem stays on 4 (Stormstream Totem shows
+    -- up on that button). Surging Totem / Healing Rain, Spirit Link,
+    -- Totemic Projection, Earthgrab and Wind Rush go at the cursor. Both
+    -- hero trees work: the Surging Totem key casts Healing Rain on
+    -- Farseer, Nature's Swiftness is Ancestral Swiftness. Shift-1 holds
+    -- whichever of Healing Tide Totem (M+) and Ascendance (raid) you took.
+    -- Heroism / Bloodlust sits on F5, out of the way so you don't press it
+    -- by accident.
     barLayout = {
-        -- both
-        { slot = 1,  key = "1",       macro = { name = "OB Riptide", spells = { 61295 }, mouseover = true },
-          note = "Riptide (mouseover): on every charge, players without it first" },
-        { slot = 2,  key = "2",       macro = { name = "OB ChainHeal", spells = { 1064 }, mouseover = true },
-          note = "Chain Heal (mouseover): most pressed in raid, ~19 a minute" },
-        { slot = 3,  key = "3",       macro = { name = "OB HWave", spells = { 77472 }, mouseover = true },
-          note = "Healing Wave (mouseover): single target, ~6 a minute in M+" },
+        -- heal on mouseover, damage on an enemy target, else heal yourself
+        { slot = 1,  key = "1",       macro = { name = "OB Riptide", spells = { 61295, 188389 }, mouseover = true },
+          note = "Riptide: on every charge, players without it first / Flame Shock" },
+        { slot = 2,  key = "2",       macro = { name = "OB ChainHeal", spells = { 1064, 188443 }, mouseover = true },
+          note = "Chain Heal: most pressed in raid, ~19 a minute / Chain Lightning: packs" },
+        { slot = 3,  key = "3",       macro = { name = "OB HWave", spells = { 77472, 51505 }, mouseover = true },
+          note = "Healing Wave: single target / Lava Burst: on Lava Surge, the top M+ players' damage button" },
+        { slot = 53, key = "Meta-E",  macro = { name = "OB EarthShield", spells = { 974 }, mouseover = true },
+          note = "Earth Shield (mouseover): on the tank (81% of top M+ runs)" },
+
         { slot = 4,  key = "4",       spellId = 5394,   note = "Healing Stream Totem: on cooldown; Stormstream Totem shows up here" },
         { slot = 5,  key = "5",       macro = { name = "OB Surging/Rain", spells = { 444995, 73920 }, cursor = true },
           note = "Surging Totem at your cursor, every ~27s (Healing Rain on Farseer)" },
         { slot = 6,  key = "Q",       spellId = 378081, alt = { 443454 },
           note = "Nature's Swiftness (Ancestral Swiftness on Farseer): every ~64s, then Chain Heal" },
-        { slot = 8,  key = "E",       spellId = 188389, note = "Flame Shock: damage between heals (M+ ~2 a minute)" },
+        { slot = 8,  key = "E",       macro = { name = "OB TotemProj", spells = { 108287 }, cursor = true },
+          note = "Totemic Projection at your cursor: move your totems to the group" },
+        { slot = 67, key = "R",       spellId = 79206,  note = "Spiritwalker's Grace: Chain Heal while moving (83% of top raid kills)" },
+        { slot = 61, key = "Shift-1", spellId = 108280, alt = { 114052 },
+          note = "Healing Tide Totem (M+) / Ascendance (raid, on assignment, 7 Chain Heals in it)" },
         { slot = 62, key = "Shift-2", macro = { name = "OB SLT", spells = { 98008 }, cursor = true },
           note = "Spirit Link Totem at your cursor: a tight group about to take damage" },
         { slot = 63, key = "Shift-3", spellId = 73685,  note = "Unleash Life: on cooldown in M+ (every ~26s), raid builds skip it" },
-        { slot = 64, key = "Shift-4", macro = { name = "OB TotemProj", spells = { 108287 }, cursor = true },
-          note = "Totemic Projection at your cursor: move your totems to the group" },
-        { slot = 65, key = "Shift-5", macro = { name = "OB WindRush", spells = { 192077 }, cursor = true },
+        { slot = 64, key = "Shift-4", macro = { name = "OB Earthgrab", spells = { 51485 }, cursor = true },
+          note = "Earthgrab Totem at your cursor: root a pack" },
+        { slot = 65, key = "Shift-5", spellId = 383013, note = "Poison Cleansing Totem" },
+        { slot = 59, key = "F11",     macro = { name = "OB WindRush", spells = { 192077 }, cursor = true },
           note = "Wind Rush Totem at your cursor (83% of top M+ runs)" },
-        { slot = 71, key = "Shift-F", macro = { name = "OB EarthShield", spells = { 974 }, mouseover = true },
-          note = "Earth Shield (mouseover): on the tank (81% of top M+ runs)" },
         { slot = 50, key = "Shift-E", spellId = 57994,  note = "Wind Shear: interrupt" },
         { slot = 66, key = "Shift-Q", spellId = 192058, note = "Capacitor Totem: stun (93% of top M+ runs)" },
         { slot = 70, key = "F",       macro = { name = "OB SWalk/Gust", spells = { 58875, 192063 } },
@@ -230,22 +237,6 @@ OffBeat:RegisterProfile({
         { slot = 161, key = "F5",     spellId = 32182,  alt = { 2825 }, note = "Heroism / Bloodlust: out of the way on purpose" },
         { slot = 55, key = "`",       spellId = 108271, note = "Astral Shift: defensive" },
         { slot = 56, key = "Shift-`", spellId = 198103, note = "Earth Elemental: more health (Primordial Bond)" },
-
-        -- raid: Ascendance, Spiritwalker's Grace, Lava Burst
-        { slot = 61, key = "Shift-1", content = "raid", spellId = 114052,
-          note = "Ascendance: raid damage on assignment (~every 3 min), 7 Chain Heals in it" },
-        { slot = 67, key = "R",       content = "raid", spellId = 79206,
-          note = "Spiritwalker's Grace: Chain Heal while moving (83% of top raid kills)" },
-        { slot = 7,  key = "G",       content = "raid", spellId = 51505,
-          note = "Lava Burst: on Lava Surge when nobody needs healing" },
-
-        -- M+ / delves: Healing Tide Totem, damage
-        { slot = 61, key = "Shift-1", content = "dungeon", spellId = 108280,
-          note = "Healing Tide Totem: group damage (98% of top M+ runs take it over Ascendance)" },
-        { slot = 67, key = "R",       content = "dungeon", spellId = 51505,
-          note = "Lava Burst: the top M+ players' damage button, ~2.5 a minute" },
-        { slot = 7,  key = "G",       content = "dungeon", spellId = 188443,
-          note = "Chain Lightning: packs, ~2 a minute" },
     },
 
     -- The movable cheat sheet (/ob sheet). Method 12.1.5 (Totemic), checked

@@ -31,7 +31,8 @@ local OffBeat = _G.OffBeat
 -- Palm; [@player] Vivify". Add `aoe = true` when the damage spell needs no
 -- target (Spinning Crane Kick): it's cast whenever no friend is under the
 -- mouse or targeted, "/cast [@mouseover,help,nodead][help,nodead]
--- Enveloping Mist; Spinning Crane Kick". `mouseover = { ids }` casts
+-- Enveloping Mist; Spinning Crane Kick". `alt = { ids }` stands in for the
+-- heal when you don't know it (Shadow Mend for Flash Heal). `mouseover = { ids }` casts
 -- those only on a friendly mouseover, else the next spell: "/cast
 -- [@mouseover,help,nodead,known:Intercept] Intercept; Charge" for
 -- spells = { 198304, 100 }, mouseover = { 198304 }. Spell names come
@@ -148,15 +149,36 @@ local function SpellSet(option, spells)
     return set
 end
 
+--- The name a macro has to cast: what a talent turned the spell into
+--- (Word of Glory is Eternal Flame for Herald), else its own.
+local function CastName(spellId)
+    if FindSpellOverrideByID then
+        local ok, override = pcall(FindSpellOverrideByID, spellId)
+        if ok and override and override ~= spellId then return SpellName(override) end
+    end
+    return SpellName(spellId)
+end
+
+--- A mouseover macro's heal: its first spell, or the first of `alt` you
+--- know instead (Oracle's Shadow Mend in place of Flash Heal).
+local function MacroHeal(m)
+    if not Known(m.spells[1]) then
+        for _, id in ipairs(m.alt or {}) do
+            if Known(id) then return id end
+        end
+    end
+    return m.spells[1]
+end
+
 local function MacroBody(m)
     if m.mouseover == true then
-        local heal = SpellName(m.spells[1])
+        local heal = CastName(MacroHeal(m))
         if m.spells[2] and m.aoe then
             return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead] " .. heal
-                .. "; " .. SpellName(m.spells[2])
+                .. "; " .. CastName(m.spells[2])
         elseif m.spells[2] then
             return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead] " .. heal
-                .. "; [harm,nodead] " .. SpellName(m.spells[2]) .. "; [@player] " .. heal
+                .. "; [harm,nodead] " .. CastName(m.spells[2]) .. "; [@player] " .. heal
         end
         return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead][@player] " .. heal
     end
@@ -164,7 +186,7 @@ local function MacroBody(m)
     local onMouseover = SpellSet(m.mouseover, m.spells)
     local parts = {}
     for i, id in ipairs(m.spells) do
-        local name = SpellName(id)
+        local name = CastName(id)
         local cond = {}
         if atCursor[id] then cond[#cond + 1] = "@cursor" end
         if onMouseover[id] then cond[#cond + 1] = "@mouseover,help,nodead" end
@@ -206,6 +228,7 @@ end
 -- know none of its spells (a heal macro you aren't talented for).
 local function MacroKnown(m)
     for _, id in ipairs(m.spells) do if Known(id) then return true end end
+    for _, id in ipairs(m.alt or {}) do if Known(id) then return true end end
     return false
 end
 

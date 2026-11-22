@@ -184,25 +184,38 @@ OffBeat:RegisterProfile({
             { 45.7, 47.0, 48.2 }, { 5.1, 6.2, 7.2 }, { 5.7, 6.8, 7.9 }, { 8.0, 9.0, 10.0 }, { 6.1, 6.6, 7.2 }, { 8.9, 10.0, 11.3 }, { 2.8, 3.3, 3.8 }, { 1.3, 1.6, 1.9 }, nil, nil, nil, { 2.1, 2.3, 2.3 } } },
     },
 
-    -- Bars: same keys as the other OffBeat specs (1-5, Q, G, E, R, X, the
-    -- Shift row, F, `), one layout for raid and one for M+ / delves like
-    -- Mistweaver, since the builds' busiest buttons differ (raid: Holy
-    -- Shock 13, Eternal Flame 12, Flash of Light 10 a minute; M+: Shield of
-    -- the Righteous 10, Flash of Light 9, Word of Glory 7, Judgment 7).
-    -- Heals and externals are mouseover macros. Keys that hold the same
-    -- spell in both stay put; the swap is offered when you enter a raid, a
-    -- key or a delve (/ob mode). Hammer of Wrath has no button: it is
-    -- Judgment during Avenging Wrath (top logs: no Judgment inside wings,
-    -- Hammer instead). F is Blessing of Freedom; Divine Steed
-    -- stays on your Meta-Q and isn't touched.
+    -- Bars: same keys as the other OffBeat specs (1-5, Q, G, E, R, the
+    -- Shift row, F, `), and one layout for raid and M+ / delves so every
+    -- key does the same thing in both. The builds' busiest buttons differ
+    -- (raid Herald: Holy Shock 13, Eternal Flame 12, Flash of Light 10 a
+    -- minute; M+ Lightsmith: Shield of the Righteous 10, Flash of Light 9,
+    -- Word of Glory 7, Judgment 7), so 2 heals on mouseover (Word of Glory,
+    -- or Eternal Flame on Herald) and is Shield of the Righteous on an enemy
+    -- target. Each build's own spells keep their keys and the other build
+    -- skips them: Beacon of Virtue, Divine Toll and Light of Dawn for raid,
+    -- Holy Armaments and Holy Light for M+. Heals and externals are
+    -- mouseover macros. Hammer of Wrath has no button: it is Judgment
+    -- during Avenging Wrath (top logs: no Judgment inside wings, Hammer
+    -- instead). F is Blessing of Freedom; Divine Steed stays on your
+    -- Meta-Q and isn't touched.
     barLayout = {
-        -- both
         { slot = 1,  key = "1",       macro = { name = "OB HShock", spells = { 20473 }, mouseover = true },
           note = "Holy Shock (mouseover): most pressed in raid, on every charge" },
+        { slot = 2,  key = "2",       macro = { name = "OB WoG", spells = { 85673, 415091 }, mouseover = true },
+          note = "Word of Glory / Eternal Flame (Herald): the spender, ~12 a minute in raid / "
+              .. "Shield of the Righteous: the top M+ players' most pressed button" },
         { slot = 3,  key = "3",       macro = { name = "OB FoL", spells = { 19750 }, mouseover = true },
           note = "Flash of Light (mouseover): Infusion of Light procs" },
         { slot = 4,  key = "4",       spellId = 275773, note = "Judgment: builds Holy Power, on cooldown in M+; Hammer of Wrath during wings" },
+        { slot = 5,  key = "5",       macro = { name = "OB BoV", spells = { 200025 }, mouseover = true },
+          note = "Beacon of Virtue (mouseover): on cooldown, every ~16s (raid)" },
         { slot = 6,  key = "Q",       spellId = 31884, note = "Avenging Wrath: on cooldown in raid (2 min)" },
+        { slot = 8,  key = "E",       spellId = 375576, note = "Divine Toll: right after Beacon of Virtue, every ~33s (raid)" },
+        { slot = 7,  key = "G",       spellId = 85222, note = "Light of Dawn: when Eternal Flame would overheal (raid)" },
+        { slot = 67, key = "R",       spellId = 432459, alt = { 432472 },
+          note = "Holy Armaments: Holy Bulwark / Sacred Weapon, ~2 a minute (M+)" },
+        { slot = 61, key = "Shift-1", macro = { name = "OB HLight", spells = { 82326 }, mouseover = true },
+          note = "Holy Light (mouseover): ~3 a minute in M+, when there's no Holy Power or Infusion" },
         { slot = 62, key = "Shift-2", spellId = 31821, note = "Aura Mastery: before raid-wide damage" },
         { slot = 63, key = "Shift-3", macro = { name = "OB LoH", spells = { 633 }, mouseover = true },
           note = "Lay on Hands (mouseover)" },
@@ -212,24 +225,6 @@ OffBeat:RegisterProfile({
           note = "Blessing of Freedom (mouseover); Divine Steed stays on your Meta-Q" },
         { slot = 55, key = "`",       spellId = 498, note = "Divine Protection: defensive" },
         { slot = 56, key = "Shift-`", spellId = 642, note = "Divine Shield" },
-
-        -- raid (Herald): Eternal Flame, Beacon of Virtue, Divine Toll, Light of Dawn
-        { slot = 2,  key = "2",       content = "raid", macro = { name = "OB EFlame", spells = { 156322 }, mouseover = true },
-          note = "Eternal Flame (mouseover): the spender, ~12 a minute" },
-        { slot = 5,  key = "5",       content = "raid", macro = { name = "OB BoV", spells = { 200025 }, mouseover = true },
-          note = "Beacon of Virtue (mouseover): on cooldown, every ~16s" },
-        { slot = 8,  key = "E",       content = "raid", spellId = 375576, note = "Divine Toll: right after Beacon of Virtue, every ~33s" },
-        { slot = 7,  key = "G",       content = "raid", spellId = 85222, note = "Light of Dawn: when Eternal Flame would overheal" },
-
-        -- M+ / delves (Lightsmith): Shield of the Righteous, Word of Glory, Holy Light, Armaments
-        { slot = 2,  key = "2",       content = "dungeon", spellId = 415091,
-          note = "Shield of the Righteous: the top M+ players' most pressed button, Holy Power on damage" },
-        { slot = 5,  key = "5",       content = "dungeon", macro = { name = "OB WoG", spells = { 85673 }, mouseover = true },
-          note = "Word of Glory (mouseover): Holy Power where it's needed" },
-        { slot = 8,  key = "E",       content = "dungeon", macro = { name = "OB HLight", spells = { 82326 }, mouseover = true },
-          note = "Holy Light (mouseover): ~3 a minute, when there's no Holy Power or Infusion" },
-        { slot = 67, key = "R",       content = "dungeon", spellId = 432459, alt = { 432472 },
-          note = "Holy Armaments: Holy Bulwark / Sacred Weapon, ~2 a minute" },
     },
 
     -- The movable cheat sheet (/ob sheet). Raid: Method, checked against the

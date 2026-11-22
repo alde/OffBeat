@@ -183,8 +183,8 @@ OffBeat:RegisterProfile({
     -- as mouseover macros (the unit under the mouse, else your target).
     -- Shield on 1, Penance on 2, Smite on 3 (Void Blast in Entropic Rift),
     -- Mind Blast on 4, Shadow Word: Pain on 5, Evangelism on Q, Shadow
-    -- Word: Death on G, Radiance on E, Void Shield on R; Flash Heal (raid)
-    -- or Shadow Mend (M+) on Shift-1. Utility on the Shift keys, Fade on F,
+    -- Word: Death on G, Radiance on E, Void Shield on R; Flash Heal, or
+    -- Shadow Mend if you took it, on Shift-1 in raid and M+ alike. Utility on the Shift keys, Fade on F,
     -- Angelic Feather on Shift-F.
     barLayout = {
         { slot = 1,  key = "1",       macro = { name = "OB PWShield", spells = { 17 }, mouseover = true },
@@ -198,10 +198,8 @@ OffBeat:RegisterProfile({
         { slot = 8,  key = "E",       spellId = 194509, note = "Power Word: Radiance: 2 per ramp, instant after Evangelism" },
         { slot = 67, key = "R",       macro = { name = "OB VoidShield", spells = { 1253593 }, mouseover = true },
           note = "Void Shield (mouseover): your big shield (~6 a minute)" },
-        { slot = 61, key = "Shift-1", content = "raid", macro = { name = "OB FlashHeal", spells = { 2061 }, mouseover = true },
-          note = "Flash Heal (mouseover): Atonement on yourself at ramp start" },
-        { slot = 61, key = "Shift-1", content = "dungeon", macro = { name = "OB ShadowMend", spells = { 186263 }, mouseover = true },
-          note = "Shadow Mend (mouseover): single-target heal (~5 a minute in M+)" },
+        { slot = 61, key = "Shift-1", macro = { name = "OB FlashHeal", spells = { 2061 }, alt = { 186263 }, mouseover = true },
+          note = "Flash Heal (mouseover): Atonement on yourself at ramp start / Shadow Mend if you took it (~5 a minute in M+)" },
         { slot = 63, key = "Shift-3", spellId = 421453, note = "Ultimate Penitence: every ~4 min, after Mind Blast" },
         { slot = 62, key = "Shift-2", macro = { name = "OB PI", spells = { 10060 }, mouseover = true },
           note = "Power Infusion (mouseover): a DPS's cooldowns" },

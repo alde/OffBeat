@@ -199,9 +199,9 @@ OffBeat:RegisterProfile({
     -- they work in caster form (Fluid Form shifts you), in Cat Form and from
     -- stealth (the opener's Tiger's Fury and Rake). Shred (most pressed) on 1, Ferocious Bite on 2 (Ravage shows up
     -- there), Rake 3, Rip 4, Tiger's Fury Q, Primal Wrath G, Feral Frenzy E
-    -- (Frantic Frenzy). 5 and X differ: raid has Moonfire (Lunar
-    -- Inspiration, ~5 a minute) on 5 and Swipe on X; M+ has Swipe (~9 a
-    -- minute) on 5 and Soothe on X.
+    -- (Frantic Frenzy), Swipe 5 (~9 a minute in M+, cleave in raid),
+    -- Moonfire X (Lunar Inspiration, ~5 a minute in raid). One layout for
+    -- raid and M+; Soothe sits on Shift-3.
     -- Convoke on R (raid builds), Berserk / Incarnation on Shift-1.
     -- Interrupt Shift-E, Incapacitating Roar Shift-Q, Wild Charge F.
     formBars = { "cat", "prowl" },
@@ -211,17 +211,13 @@ OffBeat:RegisterProfile({
         { slot = 2,  key = "2",       spellId = 22568,  note = "Ferocious Bite at 5 combo points, at once on Apex Predator's Craving; Ravage shows up here" },
         { slot = 3,  key = "3",       spellId = 1822,   note = "Rake: in pandemic, or to upgrade it with Tiger's Fury" },
         { slot = 4,  key = "4",       spellId = 1079,   note = "Rip at 5 combo points, in pandemic only" },
-        { slot = 5,  key = "5",       content = "raid", spellId = 8921,
-          note = "Moonfire (Lunar Inspiration): keep it up, ~5 a minute" },
-        { slot = 5,  key = "5",       content = "dungeon", spellId = 106785,
-          note = "Swipe: AoE builder, on Clearcasting and in Berserk (~9 a minute)" },
+        { slot = 5,  key = "5",       spellId = 106785,
+          note = "Swipe: AoE builder, on Clearcasting and in Berserk (~9 a minute in M+), cleave bosses" },
         { slot = 6,  key = "Q",       spellId = 5217,   note = "Tiger's Fury: on cooldown (~30s)" },
         { slot = 7,  key = "G",       spellId = 285381, note = "Primal Wrath: Rip on every target, 2+ targets" },
         { slot = 8,  key = "E",       spellId = 274837, note = "Feral Frenzy (Frantic Frenzy): on cooldown, half the time with Tiger's Fury" },
-        { slot = 12, key = "X",       content = "raid", spellId = 106785,
-          note = "Swipe: on cleave bosses" },
-        { slot = 12, key = "X",       content = "dungeon", spellId = 2908,
-          note = "Soothe: enrage (75% of top M+ runs)" },
+        { slot = 12, key = "X",       spellId = 8921,
+          note = "Moonfire (Lunar Inspiration): keep it up, ~5 a minute (raid)" },
 
         -- Bars that don't change with your form
         { slot = 67, key = "R",       spellId = 391528, note = "Convoke the Spirits: inside Berserk, Tiger's Fury up, Rip won't drop (raid)" },
@@ -229,6 +225,7 @@ OffBeat:RegisterProfile({
           note = "Incarnation (M+) or Berserk (raid): with Tiger's Fury and trinket" },
         { slot = 62, key = "Shift-2", macro = { name = "OB RegrowthF", spells = { 8936 }, mouseover = true },
           note = "Regrowth (mouseover): instant on Predatory Swiftness" },
+        { slot = 63, key = "Shift-3", spellId = 2908,   note = "Soothe: enrage (75% of top M+ runs)" },
         { slot = 64, key = "Shift-4", spellId = 132469, note = "Typhoon: knock a pack back (M+)" },
         { slot = 65, key = "Shift-5", macro = { name = "OB Vortex", spells = { 102793 }, cursor = true },
           note = "Ursol's Vortex at your cursor: pull a pack in (M+)" },

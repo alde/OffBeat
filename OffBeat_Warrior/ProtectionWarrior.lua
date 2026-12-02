@@ -186,7 +186,7 @@ OffBeat:RegisterProfile({
     -- Demolish on Shift-2 as on Arms. Taunt on Ctrl-F; the Charge macro
     -- is on Shift-1, Avatar on X and Heroic Throw on Shift-F, as on Arms.
     -- Interrupt Shift-E, Disrupting Shout Ctrl-E, Berserker Rage Meta-E,
-    -- Wrecking Throw Ctrl-D, Storm Bolt Shift-Q, Shield Wall on ` (the
+    -- Wrecking Throw F11, Storm Bolt Shift-Q, Shield Wall on ` (the
     -- long defensive), Rallying Cry on Shift-`. One layout for raid and M+.
     barLayout = {
         { slot = 1,  key = "1",       spellId = 23922,  note = "Shield Slam: on cooldown, most pressed (~17 a minute)" },
@@ -208,7 +208,8 @@ OffBeat:RegisterProfile({
         { slot = 50, key = "Shift-E", spellId = 6552,   note = "Pummel: interrupt" },
         { slot = 53, key = "Meta-E",  spellId = 18499,  note = "Berserker Rage: breaks fear, sap and incapacitate" },
         { slot = 51, key = "Ctrl-E",  spellId = 386071, note = "Disrupting Shout: AoE interrupt and taunt (65% of top M+ runs)" },
-        { slot = 60, key = "Ctrl-D",  spellId = 384110, alt = { 64382 }, note = "Wrecking Throw (Shattering Throw): breaks shields" },
+        { slot = 59, key = "F11",     macro = { name = "OB Wrecking", spells = { 384110 }, alt = { 64382 }, mouseover = "harm" },
+          note = "Wrecking Throw (Shattering Throw): breaks shields; enemy mouseover, else target" },
         { slot = 70, key = "F",       spellId = 6544,   note = "Heroic Leap: movement" },
         { slot = 71, key = "Shift-F", spellId = 57755,  note = "Heroic Throw: pulls and ranged taps (99% of top M+ runs)" },
         { slot = 58, key = "Ctrl-F",  spellId = 355,    note = "Taunt" },

@@ -32,7 +32,10 @@ local OffBeat = _G.OffBeat
 -- target (Spinning Crane Kick): it's cast whenever no friend is under the
 -- mouse or targeted, "/cast [@mouseover,help,nodead][help,nodead]
 -- Enveloping Mist; Spinning Crane Kick". `alt = { ids }` stands in for the
--- heal when you don't know it (Shadow Mend for Flash Heal). `mouseover = { ids }` casts
+-- heal when you don't know it (Shadow Mend for Flash Heal).
+-- `mouseover = "harm"` is for enemies: "/cast [@mouseover,harm,nodead][]
+-- Wrecking Throw", the enemy under the mouse, else your target (`alt`
+-- works here too). `mouseover = { ids }` casts
 -- those only on a friendly mouseover, else the next spell: "/cast
 -- [@mouseover,help,nodead,known:Intercept] Intercept; Charge" for
 -- spells = { 198304, 100 }, mouseover = { 198304 }. Spell names come
@@ -160,7 +163,8 @@ local function CastName(spellId)
 end
 
 --- A mouseover macro's spell: its first, or the first of `alt` you know
---- instead (Oracle's Shadow Mend in place of Flash Heal).
+--- instead (Oracle's Shadow Mend in place of Flash Heal, Shattering Throw
+--- in place of Wrecking Throw).
 local function MacroSpell(m)
     if not Known(m.spells[1]) then
         for _, id in ipairs(m.alt or {}) do
@@ -184,6 +188,11 @@ local function HealMacroBody(m)
     return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead][@player] " .. heal
 end
 
+-- mouseover = "harm": on an enemy under the mouse, else your target.
+local function HarmMacroBody(m)
+    return "#showtooltip\n/cast [@mouseover,harm,nodead][] " .. CastName(MacroSpell(m))
+end
+
 -- The first spell you know wins; per-spell cursor, friendly mouseover and
 -- self conditions.
 local function KnownChainBody(m)
@@ -204,6 +213,7 @@ end
 
 local function MacroBody(m)
     if m.mouseover == true then return HealMacroBody(m) end
+    if m.mouseover == "harm" then return HarmMacroBody(m) end
     return KnownChainBody(m)
 end
 OffBeat.BarLayoutMacroBody = MacroBody
@@ -227,6 +237,9 @@ local function MacroLabel(m)
     if m.mouseover == true and m.spells[2] then
         return "macro: " .. SpellName(m.spells[1]) .. " on mouseover, " .. SpellName(m.spells[2])
             .. (m.aoe and " otherwise" or " on an enemy target")
+    end
+    if m.mouseover == "harm" then
+        return "macro: " .. SpellName(MacroSpell(m)) .. " on an enemy mouseover, else your target"
     end
     local names = {}
     for _, id in ipairs(m.spells) do names[#names + 1] = SpellName(id) end

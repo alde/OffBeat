@@ -191,7 +191,7 @@ OffBeat:RegisterProfile({
     -- Overpower on 3, Execute on 4, Slam (Heroic Strike) on 5, Colossus
     -- Smash on Q, Bladestorm on G (right after it), Sweeping Strikes on E,
     -- Shockwave on R, Avatar on X. Interrupt Shift-E, Berserker Rage
-    -- Meta-E and Wrecking Throw Ctrl-D (as on Prot), stun Shift-Q,
+    -- Meta-E and Wrecking Throw F11 (as on Prot), stun Shift-Q,
     -- defensives on ` / Shift-`,
     -- Impending Victory on Shift-5 (Blood's
     -- self-heal spot), Heroic Leap on F, Charge on Shift-1 and Heroic
@@ -215,7 +215,8 @@ OffBeat:RegisterProfile({
         { slot = 66, key = "Shift-Q", spellId = 107570, note = "Storm Bolt: stun" },
         { slot = 50, key = "Shift-E", spellId = 6552,   note = "Pummel: interrupt" },
         { slot = 53, key = "Meta-E",  spellId = 18499,  note = "Berserker Rage: breaks fear, sap and incapacitate" },
-        { slot = 60, key = "Ctrl-D",  spellId = 384110, alt = { 64382 }, note = "Wrecking Throw (Shattering Throw): breaks shields" },
+        { slot = 59, key = "F11",     macro = { name = "OB Wrecking", spells = { 384110 }, alt = { 64382 }, mouseover = "harm" },
+          note = "Wrecking Throw (Shattering Throw): breaks shields; enemy mouseover, else target" },
         { slot = 70, key = "F",       spellId = 6544,   note = "Heroic Leap: movement" },
         { slot = 71, key = "Shift-F", spellId = 57755,  note = "Heroic Throw: ranged pull or tap" },
         { slot = 61, key = "Shift-1", macro = { name = "OB Charge", spells = { 198304, 100 }, mouseover = { 198304 } },

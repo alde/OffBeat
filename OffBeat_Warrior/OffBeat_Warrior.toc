@@ -6,3 +6,4 @@
 ## Dependencies: OffBeat
 
 ArmsWarrior.lua
+ProtectionWarrior.lua

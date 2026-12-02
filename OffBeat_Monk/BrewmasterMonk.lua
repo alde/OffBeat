@@ -169,7 +169,7 @@ OffBeat:RegisterProfile({
     -- Exploding Keg at the cursor on G (Spinning Crane Kick without it),
     -- Black Ox Brew on E, Touch of Death on R, Fortifying Brew on Shift-1,
     -- Purifying Brew on ` (your active mitigation), Celestial Infusion on
-    -- Shift-`, Provoke on Shift-F (the taunt key on every tank), Tiger's
+    -- Shift-`, Provoke on Ctrl-F (the taunt key on every tank), Tiger's
     -- Lust on X. Interrupt Shift-E, stun Shift-Q, Roll on F. One layout for
     -- raid and M+.
     barLayout = {
@@ -189,7 +189,7 @@ OffBeat:RegisterProfile({
         { slot = 65, key = "Shift-5", spellId = 116844, note = "Ring of Peace (all top M+ runs)" },
         { slot = 66, key = "Shift-Q", spellId = 119381, note = "Leg Sweep: stun a pack" },
         { slot = 50, key = "Shift-E", spellId = 116705, note = "Spear Hand Strike: interrupt" },
-        { slot = 71, key = "Shift-F", spellId = 115546, note = "Provoke: taunt" },
+        { slot = 52, key = "Ctrl-F",  spellId = 115546, note = "Provoke: taunt" },
         { slot = 70, key = "F",       spellId = 109132, note = "Roll: movement" },
         { slot = 12, key = "X",       spellId = 116841, note = "Tiger's Lust: movement, breaks roots" },
         { slot = 55, key = "`",       spellId = 119582, note = "Purifying Brew: active mitigation (~8 a minute)" },

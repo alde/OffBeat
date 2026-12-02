@@ -217,7 +217,7 @@ OffBeat:RegisterProfile({
     -- Shred 1, Ferocious Bite 2, Rake 3 (every top Guardian), Rip 4 (when
     -- talented), Swipe 5, Stampeding Roar X.
     --
-    -- Every form: Wild Guardian R, Growl Shift-F (the taunt key on every
+    -- Every form: Wild Guardian R, Growl Ctrl-F (the taunt key on every
     -- tank), Survival Instincts `, Barkskin Shift-1, Incarnation Shift-3
     -- (every ~100s). Interrupt Shift-E, Incapacitating Roar Shift-Q, Wild
     -- Charge F. One layout for raid and M+: the spells a build lacks are
@@ -269,7 +269,7 @@ OffBeat:RegisterProfile({
         { slot = 66,  key = "Shift-Q", spellId = 99,      note = "Incapacitating Roar: stop a pack (95% of top M+ runs)" },
         { slot = 50,  key = "Shift-E", spellId = 106839,  note = "Skull Bash: interrupt" },
         { slot = 70,  key = "F",       spellId = 102401,  note = "Wild Charge: movement" },
-        { slot = 71,  key = "Shift-F", spellId = 6795,    note = "Growl: taunt" },
+        { slot = 52,  key = "Ctrl-F",  spellId = 6795,    note = "Growl: taunt" },
         { slot = 55,  key = "`",       spellId = 61336,   note = "Survival Instincts: the big defensive, don't overlap it with Barkskin" },
         -- Every Druid: Dash on Meta-Q, Prowl on Meta-E. Rebirth is a Shift-click on unit frames.
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },

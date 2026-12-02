@@ -159,9 +159,9 @@ local function CastName(spellId)
     return SpellName(spellId)
 end
 
---- A mouseover macro's heal: its first spell, or the first of `alt` you
---- know instead (Oracle's Shadow Mend in place of Flash Heal).
-local function MacroHeal(m)
+--- A mouseover macro's spell: its first, or the first of `alt` you know
+--- instead (Oracle's Shadow Mend in place of Flash Heal).
+local function MacroSpell(m)
     if not Known(m.spells[1]) then
         for _, id in ipairs(m.alt or {}) do
             if Known(id) then return id end
@@ -170,18 +170,23 @@ local function MacroHeal(m)
     return m.spells[1]
 end
 
-local function MacroBody(m)
-    if m.mouseover == true then
-        local heal = CastName(MacroHeal(m))
-        if m.spells[2] and m.aoe then
-            return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead] " .. heal
-                .. "; " .. CastName(m.spells[2])
-        elseif m.spells[2] then
-            return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead] " .. heal
-                .. "; [harm,nodead] " .. CastName(m.spells[2]) .. "; [@player] " .. heal
-        end
-        return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead][@player] " .. heal
+-- mouseover = true: a heal on a friend under the mouse, else a friendly
+-- target, else you; a second spell is the damage for an enemy target
+-- (aoe: whenever no friend is picked).
+local function HealMacroBody(m)
+    local heal = CastName(MacroSpell(m))
+    local friend = "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead] "
+    if m.spells[2] and m.aoe then
+        return friend .. heal .. "; " .. CastName(m.spells[2])
+    elseif m.spells[2] then
+        return friend .. heal .. "; [harm,nodead] " .. CastName(m.spells[2]) .. "; [@player] " .. heal
     end
+    return "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead][@player] " .. heal
+end
+
+-- The first spell you know wins; per-spell cursor, friendly mouseover and
+-- self conditions.
+local function KnownChainBody(m)
     local atCursor = SpellSet(m.cursor, m.spells)
     local onMouseover = SpellSet(m.mouseover, m.spells)
     local parts = {}
@@ -195,6 +200,11 @@ local function MacroBody(m)
         parts[#parts + 1] = (#cond > 0 and ("[" .. table.concat(cond, ",") .. "] ") or "") .. name
     end
     return "#showtooltip\n/cast " .. table.concat(parts, "; ")
+end
+
+local function MacroBody(m)
+    if m.mouseover == true then return HealMacroBody(m) end
+    return KnownChainBody(m)
 end
 OffBeat.BarLayoutMacroBody = MacroBody
 

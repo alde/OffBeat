@@ -184,9 +184,9 @@ OffBeat:RegisterProfile({
     -- Ignore Pain on 5, Shield Block on E (keep it up, like Death and
     -- Decay), Demoralizing Shout on Q, Shield Charge on G, Shockwave on R,
     -- Demolish on Shift-2 as on Arms. Taunt on Ctrl-F; the Charge macro
-    -- is on Shift-1 and Avatar on X, as on Arms. Interrupt Shift-E, Storm
-    -- Bolt Shift-Q, Shield Wall on ` (the long defensive), Rallying Cry on
-    -- Shift-`. One layout for raid and M+.
+    -- is on Shift-1, Avatar on X and Heroic Throw on Shift-F, as on Arms.
+    -- Interrupt Shift-E, Storm Bolt Shift-Q, Shield Wall on ` (the long
+    -- defensive), Rallying Cry on Shift-`. One layout for raid and M+.
     barLayout = {
         { slot = 1,  key = "1",       spellId = 23922,  note = "Shield Slam: on cooldown, most pressed (~17 a minute)" },
         { slot = 2,  key = "2",       spellId = 6343,   note = "Thunder Clap: becomes Thunder Blast (Mountain Thane)" },
@@ -206,6 +206,7 @@ OffBeat:RegisterProfile({
         { slot = 66, key = "Shift-Q", spellId = 107570, note = "Storm Bolt: stun" },
         { slot = 50, key = "Shift-E", spellId = 6552,   note = "Pummel: interrupt" },
         { slot = 70, key = "F",       spellId = 6544,   note = "Heroic Leap: movement" },
+        { slot = 71, key = "Shift-F", spellId = 57755,  note = "Heroic Throw: pulls and ranged taps (99% of top M+ runs)" },
         { slot = 58, key = "Ctrl-F",  spellId = 355,    note = "Taunt" },
         { slot = 61, key = "Shift-1", macro = { name = "OB Charge", spells = { 198304, 100 }, mouseover = { 198304 } },
           note = "Intercept on a friendly mouseover if you know it, else Charge" },

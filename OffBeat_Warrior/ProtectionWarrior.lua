@@ -183,8 +183,8 @@ OffBeat:RegisterProfile({
     -- Thunder Clap (AoE) on 2, Revenge on 3, Execute on 4 as on Arms,
     -- Ignore Pain on 5, Shield Block on E (keep it up, like Death and
     -- Decay), Demoralizing Shout on Q, Shield Charge on G, Shockwave on R,
-    -- Avatar on Shift-1 and Demolish on Shift-2 as on Arms. Taunt on
-    -- Shift-F, so the Charge macro moves to X. Interrupt Shift-E, Storm
+    -- Demolish on Shift-2 as on Arms. Taunt on Shift-F; the Charge macro
+    -- is on Shift-1 and Avatar on X, as on Arms. Interrupt Shift-E, Storm
     -- Bolt Shift-Q, Shield Wall on ` (the long defensive), Rallying Cry on
     -- Shift-`. One layout for raid and M+.
     barLayout = {
@@ -197,7 +197,7 @@ OffBeat:RegisterProfile({
         { slot = 7,  key = "G",       spellId = 385952, note = "Shield Charge: every ~48s, in Avatar or Demoralizing Shout" },
         { slot = 8,  key = "E",       spellId = 2565,   note = "Shield Block: keep it up while tanking (~6 a minute)" },
         { slot = 67, key = "R",       spellId = 46968,  note = "Shockwave: stun a pack (99% of top M+ runs)" },
-        { slot = 61, key = "Shift-1", spellId = 107574, note = "Avatar: every ~56s" },
+        { slot = 12, key = "X",       spellId = 107574, note = "Avatar: every ~56s" },
         { slot = 62, key = "Shift-2", spellId = 436358, note = "Demolish (Colossus): every ~32s, in Avatar" },
         { slot = 63, key = "Shift-3", spellId = 23920,  note = "Spell Reflection: 20% magic damage reduction, reflects casts" },
         { slot = 64, key = "Shift-4", macro = { name = "OB Intervene", spells = { 3411 }, mouseover = true },
@@ -207,7 +207,7 @@ OffBeat:RegisterProfile({
         { slot = 50, key = "Shift-E", spellId = 6552,   note = "Pummel: interrupt" },
         { slot = 70, key = "F",       spellId = 6544,   note = "Heroic Leap: movement" },
         { slot = 71, key = "Shift-F", spellId = 355,    note = "Taunt" },
-        { slot = 12, key = "X",       macro = { name = "OB Charge", spells = { 198304, 100 }, mouseover = { 198304 } },
+        { slot = 61, key = "Shift-1", macro = { name = "OB Charge", spells = { 198304, 100 }, mouseover = { 198304 } },
           note = "Intercept on a friendly mouseover if you know it, else Charge" },
         { slot = 55, key = "`",       spellId = 871,    note = "Shield Wall: 40% less damage, use it often (~85s)" },
         { slot = 56, key = "Shift-`", spellId = 97462,  note = "Rallying Cry: raid / group defensive" },

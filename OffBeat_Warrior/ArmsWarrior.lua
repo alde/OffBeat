@@ -190,10 +190,10 @@ OffBeat:RegisterProfile({
     -- (binds are account-wide): Mortal Strike on 1, Cleave (AoE) on 2,
     -- Overpower on 3, Execute on 4, Slam (Heroic Strike) on 5, Colossus
     -- Smash on Q, Bladestorm on G (right after it), Sweeping Strikes on E,
-    -- Shockwave on R, Avatar on Shift-1. Interrupt Shift-E, stun Shift-Q,
+    -- Shockwave on R, Avatar on X. Interrupt Shift-E, stun Shift-Q,
     -- defensives on ` / Shift-`, Impending Victory on Shift-5 (Blood's
-    -- self-heal spot), Heroic Leap on F, Charge on X (as on Prot, where
-    -- Shift-F is Taunt). One layout for raid and M+: the top players
+    -- self-heal spot), Heroic Leap on F, Charge on Shift-1 (as on Prot,
+    -- where Shift-F is Taunt). One layout for raid and M+: the top players
     -- press the same buttons.
     barLayout = {
         { slot = 1,  key = "1",       spellId = 12294,  note = "Mortal Strike: most pressed (~19 a minute in raid)" },
@@ -205,7 +205,7 @@ OffBeat:RegisterProfile({
         { slot = 7,  key = "G",       spellId = 446035, alt = { 227847 }, note = "Bladestorm: right after Colossus Smash (~2.6s)" },
         { slot = 8,  key = "E",       spellId = 260708, note = "Sweeping Strikes: 2+ targets" },
         { slot = 67, key = "R",       spellId = 46968,  note = "Shockwave: stun a pack (91% of top M+ runs)" },
-        { slot = 61, key = "Shift-1", spellId = 107574, note = "Avatar: every ~60s, pressed with Colossus Smash" },
+        { slot = 12, key = "X",       spellId = 107574, note = "Avatar: every ~60s, pressed with Colossus Smash" },
         { slot = 62, key = "Shift-2", spellId = 436358, note = "Demolish (Colossus): after Mortal Strike, at 5 Colossal Might" },
         { slot = 63, key = "Shift-3", spellId = 23920,  note = "Spell Reflection: 20% magic damage reduction, reflects casts" },
         { slot = 64, key = "Shift-4", macro = { name = "OB Intervene", spells = { 3411 }, mouseover = true },
@@ -213,7 +213,7 @@ OffBeat:RegisterProfile({
         { slot = 66, key = "Shift-Q", spellId = 107570, note = "Storm Bolt: stun" },
         { slot = 50, key = "Shift-E", spellId = 6552,   note = "Pummel: interrupt" },
         { slot = 70, key = "F",       spellId = 6544,   note = "Heroic Leap: movement" },
-        { slot = 12, key = "X",       macro = { name = "OB Charge", spells = { 198304, 100 }, mouseover = { 198304 } },
+        { slot = 61, key = "Shift-1", macro = { name = "OB Charge", spells = { 198304, 100 }, mouseover = { 198304 } },
           note = "Intercept on a friendly mouseover if you know it, else Charge: back in, 20 Rage (Charge weaving)" },
         { slot = 65, key = "Shift-5", spellId = 202168, note = "Impending Victory: 30% self-heal, 25s (Method: use it often)" },
         { slot = 55, key = "`",       spellId = 118038, note = "Die by the Sword: defensive" },

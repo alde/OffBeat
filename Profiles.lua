@@ -241,11 +241,13 @@ function OffBeat:ValidateProfile(profile)
                 if m.cursor ~= nil and m.cursor ~= true and type(m.cursor) ~= "table" then
                     return false, where .. ".macro.cursor must be true or a list of spell IDs"
                 end
-                if m.mouseover ~= nil and m.mouseover ~= true and type(m.mouseover) ~= "table" then
-                    return false, where .. ".macro.mouseover must be true or a list of spell IDs"
+                if m.mouseover ~= nil and m.mouseover ~= true and m.mouseover ~= "harm"
+                    and type(m.mouseover) ~= "table" then
+                    return false, where .. ".macro.mouseover must be true, \"harm\" or a list of spell IDs"
                 end
                 -- one spell at the cursor or on mouseover; otherwise it picks between builds
-                local minSpells = (m.cursor == true or m.mouseover == true) and 1 or 2
+                local single = m.cursor == true or m.mouseover == true or m.mouseover == "harm"
+                local minSpells = single and 1 or 2
                 if type(m.spells) ~= "table" or #m.spells < minSpells then
                     return false, where .. ".macro needs at least " .. minSpells .. " spell(s)"
                 end

@@ -185,9 +185,9 @@ OffBeat:RegisterProfile({
     -- Decay), Demoralizing Shout on Q, Shield Charge on G, Shockwave on R,
     -- Demolish on Shift-2 as on Arms. Taunt on Ctrl-F; the Charge macro
     -- is on Shift-1, Avatar on X and Heroic Throw on Shift-F, as on Arms.
-    -- Interrupt Shift-E, Disrupting Shout Ctrl-E, Wrecking Throw Ctrl-D,
-    -- Storm Bolt Shift-Q, Shield Wall on ` (the long defensive), Rallying
-    -- Cry on Shift-`. One layout for raid and M+.
+    -- Interrupt Shift-E, Disrupting Shout Ctrl-E, Berserker Rage Meta-E,
+    -- Wrecking Throw Ctrl-D, Storm Bolt Shift-Q, Shield Wall on ` (the
+    -- long defensive), Rallying Cry on Shift-`. One layout for raid and M+.
     barLayout = {
         { slot = 1,  key = "1",       spellId = 23922,  note = "Shield Slam: on cooldown, most pressed (~17 a minute)" },
         { slot = 2,  key = "2",       spellId = 6343,   note = "Thunder Clap: becomes Thunder Blast (Mountain Thane)" },
@@ -206,6 +206,7 @@ OffBeat:RegisterProfile({
         { slot = 65, key = "Shift-5", spellId = 202168, note = "Impending Victory: self-heal, resets on a kill" },
         { slot = 66, key = "Shift-Q", spellId = 107570, note = "Storm Bolt: stun" },
         { slot = 50, key = "Shift-E", spellId = 6552,   note = "Pummel: interrupt" },
+        { slot = 53, key = "Meta-E",  spellId = 18499,  note = "Berserker Rage: breaks fear, sap and incapacitate" },
         { slot = 51, key = "Ctrl-E",  spellId = 386071, note = "Disrupting Shout: AoE interrupt and taunt (65% of top M+ runs)" },
         { slot = 60, key = "Ctrl-D",  spellId = 384110, alt = { 64382 }, note = "Wrecking Throw (Shattering Throw): breaks shields" },
         { slot = 70, key = "F",       spellId = 6544,   note = "Heroic Leap: movement" },

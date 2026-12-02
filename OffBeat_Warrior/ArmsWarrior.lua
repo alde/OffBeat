@@ -190,8 +190,9 @@ OffBeat:RegisterProfile({
     -- (binds are account-wide): Mortal Strike on 1, Cleave (AoE) on 2,
     -- Overpower on 3, Execute on 4, Slam (Heroic Strike) on 5, Colossus
     -- Smash on Q, Bladestorm on G (right after it), Sweeping Strikes on E,
-    -- Shockwave on R, Avatar on X. Interrupt Shift-E, Wrecking Throw
-    -- Ctrl-D (as on Prot), stun Shift-Q, defensives on ` / Shift-`,
+    -- Shockwave on R, Avatar on X. Interrupt Shift-E, Berserker Rage
+    -- Meta-E and Wrecking Throw Ctrl-D (as on Prot), stun Shift-Q,
+    -- defensives on ` / Shift-`,
     -- Impending Victory on Shift-5 (Blood's
     -- self-heal spot), Heroic Leap on F, Charge on Shift-1 and Heroic
     -- Throw on Shift-F (as on Prot). One layout for raid and M+: the top
@@ -213,6 +214,7 @@ OffBeat:RegisterProfile({
           note = "Intervene (mouseover)" },
         { slot = 66, key = "Shift-Q", spellId = 107570, note = "Storm Bolt: stun" },
         { slot = 50, key = "Shift-E", spellId = 6552,   note = "Pummel: interrupt" },
+        { slot = 53, key = "Meta-E",  spellId = 18499,  note = "Berserker Rage: breaks fear, sap and incapacitate" },
         { slot = 60, key = "Ctrl-D",  spellId = 384110, alt = { 64382 }, note = "Wrecking Throw (Shattering Throw): breaks shields" },
         { slot = 70, key = "F",       spellId = 6544,   note = "Heroic Leap: movement" },
         { slot = 71, key = "Shift-F", spellId = 57755,  note = "Heroic Throw: ranged pull or tap" },

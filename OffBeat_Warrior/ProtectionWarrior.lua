@@ -206,7 +206,7 @@ OffBeat:RegisterProfile({
         { slot = 66, key = "Shift-Q", spellId = 107570, note = "Storm Bolt: stun" },
         { slot = 50, key = "Shift-E", spellId = 6552,   note = "Pummel: interrupt" },
         { slot = 70, key = "F",       spellId = 6544,   note = "Heroic Leap: movement" },
-        { slot = 52, key = "Ctrl-F",  spellId = 355,    note = "Taunt" },
+        { slot = 58, key = "Ctrl-F",  spellId = 355,    note = "Taunt" },
         { slot = 61, key = "Shift-1", macro = { name = "OB Charge", spells = { 198304, 100 }, mouseover = { 198304 } },
           note = "Intercept on a friendly mouseover if you know it, else Charge" },
         { slot = 55, key = "`",       spellId = 871,    note = "Shield Wall: 40% less damage, use it often (~85s)" },

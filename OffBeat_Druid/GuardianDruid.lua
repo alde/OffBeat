@@ -269,7 +269,7 @@ OffBeat:RegisterProfile({
         { slot = 66,  key = "Shift-Q", spellId = 99,      note = "Incapacitating Roar: stop a pack (95% of top M+ runs)" },
         { slot = 50,  key = "Shift-E", spellId = 106839,  note = "Skull Bash: interrupt" },
         { slot = 70,  key = "F",       spellId = 102401,  note = "Wild Charge: movement" },
-        { slot = 52,  key = "Ctrl-F",  spellId = 6795,    note = "Growl: taunt" },
+        { slot = 58,  key = "Ctrl-F",  spellId = 6795,    note = "Growl: taunt" },
         { slot = 55,  key = "`",       spellId = 61336,   note = "Survival Instincts: the big defensive, don't overlap it with Barkskin" },
         -- Every Druid: Dash on Meta-Q, Prowl on Meta-E. Rebirth is a Shift-click on unit frames.
         { slot = 54,  key = "Meta-Q",  spellId = 1850,   alt = { 252216 }, note = "Dash (Tiger Dash if talented): movement" },

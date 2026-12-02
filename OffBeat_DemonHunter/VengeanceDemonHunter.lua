@@ -157,7 +157,7 @@ OffBeat:RegisterProfile({
         { slot = 67, key = "R",       spellId = 187827, note = "Metamorphosis: at 0-1 Voidfall or as Untethered Rage ends (~every 12s)" },
         { slot = 61, key = "Shift-1", macro = { name = "OB Spite", spells = { 390163 }, cursor = true },
           note = "Sigil of Spite at your cursor: on cooldown (~62s)" },
-        { slot = 52, key = "Ctrl-F",  spellId = 185245, note = "Torment: taunt" },
+        { slot = 58, key = "Ctrl-F",  spellId = 185245, note = "Torment: taunt" },
         { slot = 63, key = "Shift-3", macro = { name = "OB Misery", spells = { 207684 }, cursor = true },
           note = "Sigil of Misery at your cursor: fear a pack (M+)" },
         { slot = 64, key = "Shift-4", macro = { name = "OB Chains", spells = { 202138 }, cursor = true },

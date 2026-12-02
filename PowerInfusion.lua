@@ -99,6 +99,19 @@ local function SpecFromIcon(icon)
     return iconToSpec[icon]
 end
 
+-- 12.1.7 made the meter's spec icon secret even out of combat. Then the
+-- group role says whether they're DPS, and the inspect cache (0 when
+-- nobody has inspected them) or the last spec seen gives the spec.
+local function SourceSpec(src)
+    local icon = src.specIconID
+    if not IsSecret(icon) then return SpecFromIcon(icon) end
+    local ok, role = pcall(UnitGroupRolesAssigned, src.name)
+    if not ok or IsSecret(role) or role ~= "DAMAGER" then return nil end
+    local okSpec, specId = pcall(GetInspectSpecialization, src.name)
+    local known = okSpec and not IsSecret(specId) and type(specId) == "number" and specId > 0
+    return { id = known and specId or state.specs[src.name], role = role }
+end
+
 local function SpecName(specId)
     if not specId or not GetSpecializationInfoByID then return nil end
     local _, name, _, _, _, classFile = GetSpecializationInfoByID(specId)
@@ -130,7 +143,7 @@ local function ReadMeter()
         local name, total, isMe = src.name, src.totalAmount, src.isLocalPlayer
         if not isMe and type(name) == "string" and not IsSecret(name)
             and type(total) == "number" and not IsSecret(total) then
-            local spec = SpecFromIcon(src.specIconID)
+            local spec = SourceSpec(src)
             if spec and spec.role == "DAMAGER" then
                 local dps = total / dur
                 local prev = state.dps[name]

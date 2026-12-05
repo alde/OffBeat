@@ -181,8 +181,9 @@ OffBeat:RegisterProfile({
     -- /ob bars: the Arms keys where the role matches (binds are
     -- account-wide), the Blood keys where it's tanking. Shield Slam on 1,
     -- Thunder Clap (AoE) on 2, Revenge on 3, Execute on 4 as on Arms,
-    -- Ignore Pain on 5, Shield Block on E (keep it up, like Death and
-    -- Decay), Demoralizing Shout on Q, Shield Charge on G, Shockwave on R,
+    -- Demoralizing Shout on 5, Ignore Pain on Q (pressed ~10x as often),
+    -- Shield Block on E (keep it up, like Death and Decay), Shield Charge
+    -- on G, Shockwave on R,
     -- Demolish on Shift-2 as on Arms. Taunt on Ctrl-F; the Charge macro
     -- is on Shift-1, Avatar on X and Heroic Throw on Shift-F, as on Arms.
     -- Interrupt Shift-E, Disrupting Shout Ctrl-E, Berserker Rage Meta-E,
@@ -193,8 +194,8 @@ OffBeat:RegisterProfile({
         { slot = 2,  key = "2",       spellId = 6343,   note = "Thunder Clap: becomes Thunder Blast (Mountain Thane)" },
         { slot = 3,  key = "3",       spellId = 6572,   note = "Revenge: spend Rage, Revenge! procs are free" },
         { slot = 4,  key = "4",       spellId = 163201, alt = { 281000 }, note = "Execute: ~8 a minute in raid, rare in M+" },
-        { slot = 5,  key = "5",       spellId = 190456, note = "Ignore Pain: spend Rage before it caps (~19 a minute in M+)" },
-        { slot = 6,  key = "Q",       spellId = 1160,   note = "Demoralizing Shout: every ~35s, 20% less damage taken" },
+        { slot = 5,  key = "5",       spellId = 1160,   note = "Demoralizing Shout: every ~35s, 20% less damage taken" },
+        { slot = 6,  key = "Q",       spellId = 190456, note = "Ignore Pain: spend Rage before it caps (~19 a minute in M+)" },
         { slot = 7,  key = "G",       spellId = 385952, note = "Shield Charge: every ~48s, in Avatar or Demoralizing Shout" },
         { slot = 8,  key = "E",       spellId = 2565,   note = "Shield Block: keep it up while tanking (~6 a minute)" },
         { slot = 67, key = "R",       spellId = 46968,  note = "Shockwave: stun a pack (99% of top M+ runs)" },

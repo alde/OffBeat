@@ -190,13 +190,13 @@ OffBeat:RegisterProfile({
     -- (binds are account-wide): Mortal Strike on 1, Cleave (AoE) on 2,
     -- Overpower on 3, Execute on 4, Slam (Heroic Strike) on 5, Colossus
     -- Smash on Q, Bladestorm on G (right after it), Sweeping Strikes on E,
-    -- Shockwave on R, Avatar on X. Interrupt Shift-E, Berserker Rage
-    -- Meta-E and Wrecking Throw F11 (as on Prot), stun Shift-Q,
-    -- defensives on ` / Shift-`,
-    -- Impending Victory on Shift-5 (Blood's
-    -- self-heal spot), Heroic Leap on F, Charge on Shift-1 and Heroic
-    -- Throw on Shift-F (as on Prot). One layout for raid and M+: the top
-    -- players press the same buttons.
+    -- Shockwave on R. As on Prot: Charge on Shift-1, Avatar on Shift-2,
+    -- Storm Bolt on Shift-4, Intervene on X, Heroic Throw on Shift-F,
+    -- Berserker Rage on Meta-E, Wrecking Throw on F11. Interrupt Shift-E,
+    -- defensives on ` / Shift-`, Impending Victory on Shift-5 (Blood's
+    -- self-heal spot), Heroic Leap on F. No Demolish: every top player
+    -- is Slayer. One layout for raid and M+: the top players press the
+    -- same buttons.
     barLayout = {
         { slot = 1,  key = "1",       spellId = 12294,  note = "Mortal Strike: most pressed (~19 a minute in raid)" },
         { slot = 2,  key = "2",       spellId = 845,    note = "Cleave: AoE, ~9 a minute in M+" },
@@ -207,12 +207,11 @@ OffBeat:RegisterProfile({
         { slot = 7,  key = "G",       spellId = 446035, alt = { 227847 }, note = "Bladestorm: right after Colossus Smash (~2.6s)" },
         { slot = 8,  key = "E",       spellId = 260708, note = "Sweeping Strikes: 2+ targets" },
         { slot = 67, key = "R",       spellId = 46968,  note = "Shockwave: stun a pack (91% of top M+ runs)" },
-        { slot = 12, key = "X",       spellId = 107574, note = "Avatar: every ~60s, pressed with Colossus Smash" },
-        { slot = 62, key = "Shift-2", spellId = 436358, note = "Demolish (Colossus): after Mortal Strike, at 5 Colossal Might" },
+        { slot = 62, key = "Shift-2", spellId = 107574, note = "Avatar: every ~60s, pressed with Colossus Smash" },
         { slot = 63, key = "Shift-3", spellId = 23920,  note = "Spell Reflection: 20% magic damage reduction, reflects casts" },
-        { slot = 64, key = "Shift-4", macro = { name = "OB Intervene", spells = { 3411 }, mouseover = true },
+        { slot = 12, key = "X",       macro = { name = "OB Intervene", spells = { 3411 }, mouseover = true },
           note = "Intervene (mouseover)" },
-        { slot = 66, key = "Shift-Q", spellId = 107570, note = "Storm Bolt: stun" },
+        { slot = 64, key = "Shift-4", spellId = 107570, note = "Storm Bolt: stun" },
         { slot = 50, key = "Shift-E", spellId = 6552,   note = "Pummel: interrupt" },
         { slot = 53, key = "Meta-E",  spellId = 18499,  note = "Berserker Rage: breaks fear, sap and incapacitate" },
         { slot = 59, key = "F11",     macro = { name = "OB Wrecking", spells = { 384110 }, alt = { 64382 }, mouseover = "harm" },

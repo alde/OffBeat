@@ -183,12 +183,14 @@ OffBeat:RegisterProfile({
     -- Thunder Clap (AoE) on 2, Revenge on 3, Execute on 4 as on Arms,
     -- Demoralizing Shout on 5, Ignore Pain on Q (pressed ~10x as often),
     -- Shield Block on E (keep it up, like Death and Decay), Shield Charge
-    -- on G, Shockwave on R,
-    -- Demolish on Shift-2 as on Arms. Taunt on Ctrl-F; the Charge macro
-    -- is on Shift-1, Avatar on X and Heroic Throw on Shift-F, as on Arms.
-    -- Interrupt Shift-E, Disrupting Shout Ctrl-E, Berserker Rage Meta-E,
-    -- Wrecking Throw F11, Storm Bolt Shift-Q, Shield Wall on ` (the
-    -- long defensive), Rallying Cry on Shift-`. One layout for raid and M+.
+    -- on G, Shockwave on R. As on Arms: Charge on Shift-1, Avatar on
+    -- Shift-2, Storm Bolt on Shift-4, Intervene on X, Heroic Throw on
+    -- Shift-F, Berserker Rage on Meta-E, Wrecking Throw on F11. Taunt on
+    -- Shift-Q (the other tanks use Ctrl-F). Interrupt Shift-E, Disrupting
+    -- Shout Ctrl-E, Shield Wall on ` (the long defensive), Rallying Cry
+    -- on Shift-`. Demolish has no key: every top M+ run is Mountain
+    -- Thane (the sheet still covers Colossus). One layout for raid and
+    -- M+.
     barLayout = {
         { slot = 1,  key = "1",       spellId = 23922,  note = "Shield Slam: on cooldown, most pressed (~17 a minute)" },
         { slot = 2,  key = "2",       spellId = 6343,   note = "Thunder Clap: becomes Thunder Blast (Mountain Thane)" },
@@ -199,13 +201,12 @@ OffBeat:RegisterProfile({
         { slot = 7,  key = "G",       spellId = 385952, note = "Shield Charge: every ~48s, in Avatar or Demoralizing Shout" },
         { slot = 8,  key = "E",       spellId = 2565,   note = "Shield Block: keep it up while tanking (~6 a minute)" },
         { slot = 67, key = "R",       spellId = 46968,  note = "Shockwave: stun a pack (99% of top M+ runs)" },
-        { slot = 12, key = "X",       spellId = 107574, note = "Avatar: every ~56s" },
-        { slot = 62, key = "Shift-2", spellId = 436358, note = "Demolish (Colossus): every ~32s, in Avatar" },
+        { slot = 62, key = "Shift-2", spellId = 107574, note = "Avatar: every ~56s" },
         { slot = 63, key = "Shift-3", spellId = 23920,  note = "Spell Reflection: 20% magic damage reduction, reflects casts" },
-        { slot = 64, key = "Shift-4", macro = { name = "OB Intervene", spells = { 3411 }, mouseover = true },
+        { slot = 12, key = "X",       macro = { name = "OB Intervene", spells = { 3411 }, mouseover = true },
           note = "Intervene (mouseover)" },
         { slot = 65, key = "Shift-5", spellId = 202168, note = "Impending Victory: self-heal, resets on a kill" },
-        { slot = 66, key = "Shift-Q", spellId = 107570, note = "Storm Bolt: stun" },
+        { slot = 64, key = "Shift-4", spellId = 107570, note = "Storm Bolt: stun" },
         { slot = 50, key = "Shift-E", spellId = 6552,   note = "Pummel: interrupt" },
         { slot = 53, key = "Meta-E",  spellId = 18499,  note = "Berserker Rage: breaks fear, sap and incapacitate" },
         { slot = 51, key = "Ctrl-E",  spellId = 386071, note = "Disrupting Shout: AoE interrupt and taunt (65% of top M+ runs)" },
@@ -213,7 +214,7 @@ OffBeat:RegisterProfile({
           note = "Wrecking Throw (Shattering Throw): breaks shields; enemy mouseover, else target" },
         { slot = 70, key = "F",       spellId = 6544,   note = "Heroic Leap: movement" },
         { slot = 71, key = "Shift-F", spellId = 57755,  note = "Heroic Throw: pulls and ranged taps (99% of top M+ runs)" },
-        { slot = 58, key = "Ctrl-F",  spellId = 355,    note = "Taunt" },
+        { slot = 66, key = "Shift-Q", spellId = 355,    note = "Taunt" },
         { slot = 61, key = "Shift-1", macro = { name = "OB Charge", spells = { 198304, 100 }, mouseover = { 198304 } },
           note = "Intercept on a friendly mouseover if you know it, else Charge" },
         { slot = 55, key = "`",       spellId = 871,    note = "Shield Wall: 40% less damage, use it often (~85s)" },
